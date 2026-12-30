@@ -14,20 +14,20 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
  `;
  // 12 blade silhouettes, each with five individually scaled instances, nicking, colour and roll.
  const types=[
-  {len:1.65,w:.19,curve:0,profile:[.93,.91,.85,.68,.39,0],handle:.34,guard:.29},
-  {len:1.51,w:.28,curve:.01,profile:[.62,.86,1.12,.99,.53,0],handle:.36,guard:.32},
-  {len:1.82,w:.115,curve:0,profile:[1,.91,.78,.56,.35,0],handle:.40,guard:.22},
-  {len:1.50,w:.235,curve:.22,profile:[.88,1.05,1,.89,.58,0],handle:.37,guard:.23},
-  {len:1.80,w:.20,curve:-.18,profile:[.96,.91,.85,.76,.60,0],handle:.36,guard:.35},
-  {len:1.31,w:.34,curve:.025,profile:[.78,.98,1.06,.82,.53,0],handle:.32,guard:.36},
-  {len:1.68,w:.155,curve:.11,profile:[.72,.93,.82,.98,.49,0],handle:.43,guard:.28},
-  {len:1.39,w:.25,curve:-.05,profile:[.61,1.04,.89,.74,.40,0],handle:.34,guard:.27},
-  {len:1.97,w:.136,curve:.01,profile:[1,.92,.81,.62,.26,0],handle:.43,guard:.34},
-  {len:1.47,w:.30,curve:.14,profile:[.85,.84,.98,1.02,.63,0],handle:.34,guard:.27},
-  {len:1.70,w:.19,curve:-.065,profile:[.83,1.03,.72,.9,.52,0],handle:.40,guard:.31},
-  {len:1.55,w:.24,curve:.07,profile:[1.03,.90,.93,.65,.30,0],handle:.38,guard:.40},
+  {len:1.65,w:.125,curve:0,profile:[.93,.91,.85,.68,.39,0],handle:.34,guard:.29},
+  {len:1.51,w:.185,curve:.01,profile:[.62,.86,1.12,.99,.53,0],handle:.36,guard:.32},
+  {len:1.82,w:.076,curve:0,profile:[1,.91,.78,.56,.35,0],handle:.40,guard:.22},
+  {len:1.50,w:.155,curve:.22,profile:[.88,1.05,1,.89,.58,0],handle:.37,guard:.23},
+  {len:1.80,w:.132,curve:-.18,profile:[.96,.91,.85,.76,.60,0],handle:.36,guard:.35},
+  {len:1.31,w:.224,curve:.025,profile:[.78,.98,1.06,.82,.53,0],handle:.32,guard:.36},
+  {len:1.68,w:.102,curve:.11,profile:[.72,.93,.82,.98,.49,0],handle:.43,guard:.28},
+  {len:1.39,w:.165,curve:-.05,profile:[.61,1.04,.89,.74,.40,0],handle:.34,guard:.27},
+  {len:1.97,w:.090,curve:.01,profile:[1,.92,.81,.62,.26,0],handle:.43,guard:.34},
+  {len:1.47,w:.198,curve:.14,profile:[.85,.84,.98,1.02,.63,0],handle:.34,guard:.27},
+  {len:1.70,w:.125,curve:-.065,profile:[.83,1.03,.72,.9,.52,0],handle:.40,guard:.31},
+  {len:1.55,w:.158,curve:.07,profile:[1.03,.90,.93,.65,.30,0],handle:.38,guard:.40},
  ];
- const masterType={len:2.25,w:.255,curve:0,profile:[1.06,.94,.9,.78,.47,0],handle:.46,guard:.43};
+ const masterType={len:2.25,w:.168,curve:0,profile:[1.06,.94,.9,.78,.47,0],handle:.46,guard:.43};
  function swordGeometry(type,kind,master=false){
   const pos=[],zone=[];
   const tri=(a,b,c,z)=>{pos.push(...a,...b,...c);zone.push(z,z,z);},quad=(a,b,c,d,z)=>{tri(a,b,c,z);tri(a,c,d,z);};
