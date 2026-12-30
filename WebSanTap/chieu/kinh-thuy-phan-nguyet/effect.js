@@ -186,12 +186,19 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
     float dry=smoothstep(2.88,3.40,t);float shore=.87-.13*dry*(1.2+.8*sin(5.*a+1.))+.038*sin(3.*a+1.2)+.032*sin(7.*a-2.1)+.019*sin(11.*a+.5)+.010*sin(17.*a+1.8);
     float rim=hump(r-shore+.016,.011),mask=1.-smoothstep(shore-.012,shore+.007,r);
     vec2 pos=v-vec2(-.12,-.05);float w=sin(12.*pos.y+.9*sin(pos.x*7.-.4*t)+t*5.)+.42*sin(24.*pos.y-4.*t);
-    float rag=(1.-smoothstep(1.91,2.82,t));vec2 moon=vec2(pos.x+.17*rag*sin(27.*pos.y+t*6.8)+.012*w,pos.y+.024*rag*w);
+    // Only the puddle reflection: softly warp its analytic lunar silhouette with
+    // broad travelling water ripples; rippled image coheres over the original time window.
+    float rag=(1.-smoothstep(1.91,2.82,t));
+    float broad=sin(9.*pos.y+1.3*sin(pos.x*5.4-.32*t)+t*3.8);
+    float fine=sin(17.*pos.y-5.4*pos.x+t*4.2);
+    vec2 moon=pos+vec2((.040*rag+.012)*broad+.012*rag*fine+.010*w,
+      (.022*rag+.009)*sin(pos.x*8.1-pos.y*5.2-t*3.1)+.012*w);
     moon*=mat2(.94,-.34,.34,.94);
     float mr=length(moon*vec2(.90,1.27));
-    float disk=1.-smoothstep(.40,.426,mr);
-    float shade=smoothstep(.32,.37,length((moon-vec2(.14,.112))*vec2(.94,1.22)));
-    float image=disk*shade*(.75+.25*cos(2.*moon.y))*(1.-rag*.87*smoothstep(.02,.63,sin(33.*pos.y+t*7.)));
+    float disk=1.-smoothstep(.354,.452,mr);
+    float shade=smoothstep(.255,.397,length((moon-vec2(.14,.112))*vec2(.94,1.22)));
+    float brokenLight=1.-rag*.34*(.5+.5*sin(13.*pos.y+t*4.7+.8*broad));
+    float image=disk*shade*(.75+.25*cos(2.*moon.y))*brokenLight;
     float wave=0.;for(int i=0;i<5;i++){
       float fi=float(i),clock=t-1.43-fi*.14;if(clock>0.){
        vec2 ctr=vec2(sin(3.2*fi+.26)*.32,cos(6.2*fi+.13)*.23);float rr=length((v-ctr)*vec2(1.,.89)),rring=clock*(.91+.08*fi);
@@ -201,8 +208,11 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
     vec3 ink=vec3(.004,.017,.040),body=vec3(.021,.071,.147);
     float silk=.5+.5*sin(v.y*9.+1.7*sin(v.x*3.)+.32*w);
     vec3 col=mix(ink,body,silk*.87)+vec3(.15,.27,.42)*(rim*.68+.50*wave);
-    col=mix(col,vec3(.48,.69,.83),image*(.68+.13*silk+.10*sin(pos.y*16.+.5*w)));float age=smoothstep(1.28,1.71,t)*(1.-smoothstep(2.88,3.43,t));
-    gl_FragColor=vec4(col,mask*age*(.62+.23*image+.09*rim));${shaderEnd}}`});
+    // Half the original reflected energy; a cool, pearl-blue body rather than a white decal.
+    vec3 lunar=mix(vec3(.18,.30,.44),vec3(.33,.50,.67),.37+.34*silk+.17*(.5+.5*broad));
+    float reflection=.50*image*(.68+.13*silk+.10*sin(pos.y*16.+.5*w));
+    col=mix(col,lunar,reflection);float age=smoothstep(1.28,1.71,t)*(1.-smoothstep(2.88,3.43,t));
+    gl_FragColor=vec4(col,mask*age*(.62+.115*image+.09*rim));${shaderEnd}}`});
  // The membrane yields under its own weight. A torn curtain replaces it (not merely an alpha fade).
  const curtainMat=mWater(4);const curtain=waterGrid(58,22,curtainMat,`
  vec3 shape(float u,float v,float t){float x=(u-.5)*2.54,top=(.17+1.02*sqrt(max(0.,1.-(x/1.29)*(x/1.29))))*(1.-.20*smoothstep(1.31,1.68,t));
