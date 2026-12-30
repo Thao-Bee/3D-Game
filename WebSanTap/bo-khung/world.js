@@ -34,7 +34,7 @@ function oldMannequin(color, jointColor) {
    {y:nâng cả người, z:lao tới, xoay:xoay cả người, cui:cúi trước, van:vặn thân, nghieng, cuiDau,
     vaiP:[truoc,dang,xoay], khuyuP, vaiT:[...], khuyuT, duiP, goiP, duiT, goiT}
    vai truoc: 0 buông thõng, -1.57 đưa thẳng ra trước, -3.1 giơ lên đầu. dang: dương = dang ra ngoài. */
-function mannequin(color, jointColor) {
+export function mannequin(color, jointColor) {
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const shell = mat(color, .12, .6), joint = mat(jointColor, .06, .72), j = {};
   const sphere = new THREE.SphereGeometry(1, 20, 14), cap = new THREE.CapsuleGeometry(1, 1, 5, 12);
@@ -86,6 +86,7 @@ export function createEnv() {
   const fill = new THREE.DirectionalLight(0x9bb6e4, .45); fill.position.set(9, 5, -5); g.add(fill, fill.target);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), mat(0x2b3038, 0, .92)); ground.rotation.x = -Math.PI / 2; ground.position.y = -.004; ground.receiveShadow = true; g.add(ground);
   const fm = mat(0x5b626d, 0, .84); fm.map = floorTexture(); const floor = new THREE.Mesh(new THREE.CircleGeometry(11, 96), fm); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; g.add(floor);
+  g.userData = { key, fill, floor, ground };
   return g;
 }
 

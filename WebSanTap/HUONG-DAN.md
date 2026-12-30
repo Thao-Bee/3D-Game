@@ -49,7 +49,7 @@ Tiên hiệp, sáng và trong, có thần thái tranh thuỷ mặc: nét to nh�
 ## Mười luật
 1. **Ba tầng hình.** Hình chính (một khối đọc được khi thu ảnh còn 160 px), hình phụ (2 đến 3 thứ đỡ cho hình chính), chi tiết nhỏ (hạt, tàn, bụi). Khoảng 60, 30, 10 phần trăm diện tích. Hình chính luôn có trước.
 2. **Bốn pha.** Gom (năng lượng đi VÀO), phóng, chạm, dư âm. Trước cú mạnh nhất luôn có một nhịp lặng: chuyển động ngừng, sáng giảm.
-3. **Khối phải có thể tích.** Lửa, nước, đá, băng có mặt sáng, mặt tối, viền Fresnel và chiều sâu bên trong. Dùng lưới 3D cộng shader nhiễu nhiều tầng, không dùng một tấm phẳng. Quả cầu lửa trong repo là mức chuẩn: thấy được vân dung nham bên trong và lưỡi lửa bên ngoài.
+3. **Khối phải có thể tích.** Lửa, nước, đá, băng có mặt sáng, mặt tối, viền Fresnel và chiều sâu bên trong. Dùng lưới 3D cộng shader nhiễu nhiều tầng, không dùng một tấm phẳng. Quả cầu lửa bản cloud là mức chuẩn: thấy được vân dung nham bên trong và lưỡi lửa bên ngoài.
 4. **Ánh sáng chiếu ra cảnh.** Mỗi chiêu có 1 đến 2 đèn thật, đổi màu và cường độ theo nhịp chiêu, hắt lên con rối và sàn. Có vệt sáng dưới sàn đi theo vật phát sáng.
 5. **Màu có bậc.** Lõi gần trắng (dưới 10% diện tích chiêu), thân là màu chính, rìa là màu tối. Tối đa 3 sắc một chiêu. Không để cả mảng cháy trắng.
 6. **Không đau mắt.** Vùng gần trắng không quá 15% khung hình và không quá 0,1 giây một lần. Không quá 3 lần loé trong bất kỳ 1 giây nào. Bloom rộng nhưng nhẹ, vẫn thấy viền con rối đứng trong chiêu. Loé tắt theo đường cong mượt, không bật tắt.
@@ -71,5 +71,30 @@ Vòng tròn phép phẳng xoay dưới chân nếu kịch bản không yêu cầ
 Kể đúng câu chuyện và mục đích 25. Hình bóng rõ 15. Khối và vật liệu 15. Ánh sáng và màu, không chói 15. Nhịp và sức nặng 15. Tan mượt, không lỗi vẽ 10. Nhẹ máy 5.
 Vi phạm mục CẤM hoặc thiếu một dòng NGHIỆM THU thì không được quá 80. Khi báo điểm, kèm số giây của khung hình yếu nhất.
 
-## Quy ước của kịch bản
-Đơn vị mét, con rối cao 1,8 m (bằng 2,25 đơn vị trong mã). Giây 0 là lúc bấm nút. Thời gian là tốc độ thật trong game; sân tập nên có nút xem chậm 0,3 lần. "Địch chính" cách người đánh 5 m nếu không ghi khác.
+## Quy ước cho sân tập (Three.js r161, WebGL2, mỗi chiêu một effect.js)
+- Số mét trong kịch bản nhân 1,25 ra đơn vị cảnh. Trục Y lên. Giây 0 là lúc bấm nút, thời gian tuyệt đối, tốc độ thật trong game. Sân tập nên có nút xem chậm 0,3 lần.
+- Người đánh cách giữa sân 5,9 đơn vị, nhìn vào giữa. Tâm chiêu tầm xa là giữa sân. Nếu bán kính lớn hơn sàn thì thu bán kính lại cho vừa, giữ nguyên chiều cao và nhịp.
+- Người chơi xoay camera 360 độ, thường nhìn từ sau lưng nhân vật. Hình chính phải là khối 3D, đẹp từ phía sau, bên hông và trên cao. Chiêu KHÔNG được chiếm camera; câu nào nhắc máy quay thì hiểu là hình phải tự lọt khung khi nhìn từ sau lưng, vật cao thì đặt lùi xa thêm.
+- Không có khúc xạ màn hình. Chỗ nào ghi khúc xạ, méo hình hay hơi nóng thì thay bằng viền Fresnel, vân gợn chạy trên mặt lưới, và một bản hình giả nằm bên trong (ví dụ bóng địch trong gương là một con rối tối màu đặt sau mặt nước).
+- "Cảnh tối đi" nghĩa là giảm đèn nền theo đường cong mượt rồi trả lại đúng như cũ, không phủ tấm đen lên màn hình.
+- Lá, tuyết, cỏ, bụi trong kịch bản do chính chiêu sinh ra và tự dọn.
+- Đội hình và giây trả quyền điều khiển nằm ở file đề bài.
+
+## Luật chói và nhịp (đo từ các phim người dùng ưng, chặt hơn luật 6)
+- Nền rất tối. Lúc đỉnh điểm, vùng cháy trắng tối đa 4% màn hình; trên 1% không kéo dài quá 0,5 giây. Chiêu kéo dài thì dưới 1%.
+- Tối đi hoặc thu nhỏ 0,1 đến 0,5 giây ngay trước cú nổ. Tương phản đó thay cho việc tăng độ sáng.
+- Cú trúng ngắn 0,1 đến 0,3 giây; phần tan dài gấp 3 đến 10 lần.
+- Bốn bậc màu: lõi gần trắng rất nhỏ, thân đậm màu, viền tối cùng tông, nền tối. Một tông chính, thêm nhiều nhất một màu nhấn dưới 10%.
+- Hình chính đầu nhọn, độ dày thay đổi. Không dùng ống tròn đều hay viền cao su.
+- Luôn có vật tối (khói, đá, vảy, nét mực) xen vật sáng để thấy khối. Tan bằng cách rách, vỡ, hoá hạt.
+- Mặt đất phản ứng: ánh màu hắt sàn từ lúc gồng, nứt và bụi khi trúng, vết nguội dần 1 đến 4 giây.
+- Nhiều cú liên tiếp cách nhau 0,2 đến 0,3 giây, cú cuối to nhất. Địch trúng đòn có viền sáng 0,5 đến 1 giây.
+
+## Con số để không chói mắt (mức khởi điểm, chỉnh khi thử)
+- Loé khi trúng đòn kéo dài 2 đến 4 khung hình ở 60 fps, rồi giảm ít nhất một nửa trong 0,10 đến 0,15 giây. Không chớp trắng toàn màn hình.
+- Vùng có bloom của chiêu thường tối đa 10 đến 15% màn hình. Chiêu cuối không quá 25% lâu hơn 0,25 giây.
+- Bão hoà: hình chính 70 đến 90%, lõi sáng nhất 20 đến 40%, khói và bụi 30 đến 55%.
+- Xem ở ảnh xám: nền 20 đến 45%, con rối 35 đến 70%, khói 30 đến 60%, mép đòn đánh 75 đến 95%.
+- Tối đa 3 đến 4 lớp hiệu ứng (chiêu cuối 5), không chồng quá 3 lớp bán trong suốt, vì chồng cộng sáng làm cháy trắng con rối.
+- Nháy không quá 3 lần mỗi giây là ngưỡng an toàn của WCAG 2.2 mục 2.3.1; riêng đỏ bão hoà càng phải tránh nháy. Chiêu Lôi giữ dưới ngưỡng này khá xa.
+(Sân không có bloom hậu kỳ: quầng sáng do chiêu tự vẽ bằng tấm mờ như cầu lửa.)
