@@ -319,6 +319,32 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 33,
   "cao": 6,
+  "anh": true
+ },
+ {
+  "id": "trong-dia-tram-son",
+  "ten": "Trọng Địa Trầm Sơn",
+  "nguoi": "Thạch Trấn Nhạc",
+  "he": "Thổ",
+  "loai": "Lĩnh vực",
+  "giay": 7,
+  "moTa": "Đất thu lại vật lìa đất. Lá rơi thẳng; kẻ nhảy bị dằn, cả hàng tên bị bẻ xuống nền trầm tích.",
+  "tinhTrang": "dat",
+  "thuTu": 36,
+  "cao": 6,
+  "anh": false
+ },
+ {
+  "id": "thuan-nghich-phong-hanh",
+  "ten": "Thuận Nghịch Phong Hành",
+  "nguoi": "Phó Du Vân",
+  "he": "Phong",
+  "loai": "Lĩnh vực",
+  "giay": 7,
+  "moTa": "Một nan quạt chỉ hướng gió; ai chạy thuận được nâng đỡ, đốm khí cố đi ngược tự quay U về nơi sinh.",
+  "tinhTrang": "dat",
+  "thuTu": 38,
+  "cao": 6,
   "anh": false
  },
  {

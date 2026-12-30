@@ -52,14 +52,14 @@ const rim=mesh(rimGeo,rimM);rim.name='Mép lĩnh vực bán kính 9';rim.renderO
 // The ceiling is a genuine thin volume, not a projected circle. Open air remains below it.
 const CEIL=5.96;
 const skyM=M({t:U(0),amount:U(0),radius:U(0),ctr:U(V(0,CEIL,0)),target:U(V()),strike:U(0)},worldV,`varying vec3 w;uniform float t,amount,radius,strike;uniform vec3 ctr,target;`+NOISE+`
-void main(){vec3 halfB=vec3(9.,.69,9.),dr=normalize(w-cameraPosition),eye=cameraPosition-ctr,inv=1./dr;
+void main(){vec3 halfB=vec3(10.5,1.7,10.5),dr=normalize(w-cameraPosition),eye=cameraPosition-ctr,inv=1./dr;
 vec3 aa=(-halfB-eye)*inv,bb=(halfB-eye)*inv,en=min(aa,bb),ex=max(aa,bb);
 float lo=max(0.,max(en.x,max(en.y,en.z))),hi=min(ex.x,min(ex.y,ex.z));if(hi<=lo)discard;
-float dt=(hi-lo)/14.,tr=1.;vec3 sum=vec3(0.);float jitt=.22+.56*hs(vec3(floor(gl_FragCoord.xy),1.4));
-for(int i=0;i<14;i++){if(tr<.11)break;vec3 p=eye+dr*(lo+(float(i)+jitt)*dt);float r=length(p.xz);if(r>9.)continue;float edge=1.-smoothstep(radius-.35,radius+.03,r);edge*=1.-smoothstep(8.53,9.,r);
+float dt=(hi-lo)/20.,tr=1.;vec3 sum=vec3(0.);float jitt=.22+.56*hs(vec3(floor(gl_FragCoord.xy),1.4));
+for(int i=0;i<20;i++){if(tr<.11)break;vec3 p=eye+dr*(lo+(float(i)+jitt)*dt);float r=length(p.xz);if(r>10.5)continue;float edge=1.-smoothstep(radius-.35,radius+.03,r);edge=mix(edge,1.,step(8.9,radius));edge*=1.-smoothstep(5.2,10.4,r+2.4*(n3(vec3(p.xz*.55,t*.12))-.5));
 if(edge<.002)continue;
-vec2 shear=p.xz+vec2(.12*t,-.08*t)+vec2(.7*p.y,.3*p.y);float bulk=fb(vec3(shear*.42,1.7+p.y*1.42));float fine=n3(vec3(shear*1.75,p.y*2.4+3.));float m=(p.y-.08-.22*(bulk-.5))/.46;
-float haze=exp(-m*m)*smoothstep(.22,.66,bulk)*(.38+.62*fine);
+vec2 shear=p.xz+vec2(.12*t,-.08*t)+vec2(.7*p.y,.3*p.y);float bulk=fb(vec3(shear*.42,1.7+p.y*1.42));float fine=n3(vec3(shear*1.75,p.y*2.4+3.));float m=(p.y+.25-2.2*(bulk-.5)-.5*(fine-.5))/.62;
+float haze=exp(-m*m)*smoothstep(.22,.66,bulk)*(.38+.62*fine)*(1.-smoothstep(1.2,1.65,abs(p.y)));
 float veins=(1.-smoothstep(.013,.049,abs(fb(vec3(shear*.84,p.y*.61+4.7))-.505)))*smoothstep(.35,.67,bulk);
 float lip=exp(-abs(p.y+.28)*8.);float density=amount*haze*edge*(.67+.32*smoothstep(4.5,8.7,r));
 vec3 col=mix(vec3(.025,.029,.055),vec3(.26,.31,.42),.29+.52*bulk+.12*fine);
@@ -67,7 +67,7 @@ col*=.66+.48*smoothstep(-.58,.48,p.y);col+=vec3(.20,.09,.49)*veins*(.38+.62*lip)
 float d=length(p.xz-target.xz);col+=vec3(.21,.09,.48)*strike*exp(-d*d*.95);
 float a=1.-exp(-density*dt*1.49);sum+=col*a*tr;tr*=1.-a;}
 float a=1.-tr;if(a<.005)discard;gl_FragColor=vec4(sum/max(.001,a),a);`+END+`}`,{side:T.BackSide,transparent:true,depthWrite:false});
-const cloud=mesh(new T.BoxGeometry(18,1.38,18),skyM);cloud.position.y=CEIL;cloud.renderOrder=5;cloud.name='Trần mây thiên uy mỏng';
+const cloud=mesh(new T.BoxGeometry(21,3.4,21),skyM);cloud.position.y=CEIL;cloud.renderOrder=5;cloud.name='Trần mây thiên uy mỏng';
 const pinM=M({amount:U(0),t:U(0)},`varying vec2 v;varying vec3 w,n;void main(){v=uv;w=(modelMatrix*vec4(position,1.)).xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,`varying vec2 v;varying vec3 w,n;uniform float amount,t;void main(){float facing=abs(dot(normalize(n),normalize(cameraPosition-w)));float edge=pow(1.-facing,2.15);float top=sin(v.y*3.14159);float f=.5+.5*sin(v.y*13.+.3);vec3 c=mix(vec3(.029,.014,.083),vec3(.40,.228,.71),.24+.46*facing+.28*edge);c+=vec3(.25,.14,.54)*edge*.49;gl_FragColor=vec4(c,amount*(.62+.38*top));`+END+`}`,{transparent:true,depthWrite:false,side:T.FrontSide});
 const pinCoreM=basic(0xd5c0ff,{transparent:true,opacity:.77,depthWrite:false});
 const pinBranchM=basic(0x9776da,{transparent:true,opacity:.42,depthWrite:false});
