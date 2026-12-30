@@ -1,113 +1,247 @@
-// Thu Ty | twelve closed filaments; times in seconds, dimensions in arena units (1.25/m).
-// Linear-light palette from #FFE9A8 / #C9A227; neutral HDR is reserved for the incision.
-export const meta={id:'thu-ty',ten:'Thu Ty',nguoi:'Thẩm Vô Phong',he:'Kim',loai:'Chiêu E',giay:3,tha:1.12,bo:'don',moTa:'Khi hai ngón tay khép lại, mười hai sợi kim ty bỏ lại trong không khí cùng kéo về một điểm.',nhip:[[0,'Tơ treo'],[.50,'Khép ấn'],[.70,'Căng dây'],[.78,'Thu ty'],[.95,'Cắt trễ'],[1.13,'Chỉ đứt'],[1.55,'Bụi kim rơi']]};
+// THU TY · remake Kim. Twenty-four real gold wires, woven silk planes and twelve solid crescent blades.
+// All motion is indexed by absolute seconds; the main shape never faces or moves the camera.
+export const meta={id:'thu-ty',ten:'Thu Ty',nguoi:'Thẩm Vô Phong',he:'Kim',loai:'Chiêu E',giay:3,tha:1.12,bo:'don',moTa:'Hai ngón tay thu về hai mươi bốn sợi kim ty treo sẵn, lưới giống đàn hạc cầu khép như sen rồi bung mười hai lưỡi vàng.',nhip:[[0,'Lưới kim ty'],[.5,'Khép ấn'],[.7,'Lặng'],[.78,'Thu tơ'],[.95,'Cắt trễ'],[1.23,'Chỉ đứt'],[1.5,'Bụi vàng']]};
 export function createEffect({THREE:T,scene,renderer,camera,caster,enemies,seed,rng}){
- const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),pi=Math.PI,TA=2*pi,sat=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k,S=(a,b,x)=>{let k=sat((x-a)/(b-a));return k*k*(3-2*k)},r=rng(seed);
- const E=new T.Group();E.name='Thu Ty | kim tuyến';scene.add(E); const target=enemies[0],up=V(0,1,0),C=V(),back=V(0,0,1);
- const N=12,J=24,K=8,eye=V(),camDir=V(),buf=new T.Vector2(),DEP=V();
-  // geometry is built in three banks, four individual suspended chords each.
- const strands=[],sendingHand=caster.worldHead();
- for(let i=0;i<N;i++){
-  let g=Math.floor(i/4),j=i%4,q=j/3;
-  const corners=[V(-3.52,0,-2.03),V(3.08,0,-2.39),V(.62,0,3.11)],l=corners[g],n=corners[(g+1)%3];
-  let d=n.clone().sub(l).normalize(),cross=V(-d.z,0,d.x);
-  let a=l.clone().lerp(n,.020+.54*q).addScaledVector(cross,-.19*Math.sin(j+g));
-  let b=l.clone().lerp(n,.47+.511*q).addScaledVector(cross,-.66+.29*q+.09*Math.cos(g+j));
-  a.y=.35+.55*(g===1?1-q:q)+.18*g;b.y=2.87+1.38*(g===1?1-q:q)+.08*Math.cos(i);
-  if(a.distanceToSquared(sendingHand)>b.distanceToSquared(sendingHand)){let c=b;b=a;a=c;}
-  strands.push({a,b,g,j,i,bias:.75+.35*r(),sag:.40+.25*r(),phase:r()*TA,co:cross});
+ const G=new T.Group();G.name='Thu Ty · Kim tuyến';scene.add(G);const target=enemies[0],C=new T.Vector3();
+ const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),rnd=rng(seed^0x5d723),tau=2*Math.PI,pi=Math.PI,R=(a,b)=>a+(b-a)*rnd(),sat=x=>Math.max(0,Math.min(1,x)),mix=(a,b,u)=>a+(b-a)*u,S=(a,b,x)=>{let q=sat((x-a)/(b-a));return q*q*(3-2*q)},P=(x,c,w)=>Math.exp(-Math.pow((x-c)/w,2));
+ const END=`\n#include <tonemapping_fragment>
+ #include <colorspace_fragment>\n`;
+ const U={t:{value:0},center:{value:C}};
+ const colors={dark:new T.Color(0x8b6936),body:new T.Color(0xddbd73),ivory:new T.Color(0xfcfaf2),light:new T.Color(0xffe9a8),shadow:new T.Color(0x47351b)};
+ const GLVS=`attribute float strand;varying vec2 v;varying vec3 W;varying float id;
+ void main(){id=floor(strand+.5);v=uv;vec4 p=modelMatrix*vec4(position,1.);W=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`;
+ const built=(fs,params={})=>new T.ShaderMaterial({vertexShader:GLVS,fragmentShader:`uniform float t;uniform vec3 center;varying vec2 v;varying vec3 W;varying float id;
+  vec3 nor(){vec3 n=cross(dFdx(W),dFdy(W));return normalize(n+vec3(.000001,.000001,.000001));}
+  float streak(float a,float width){return exp(-pow(a/max(.0001,width),2.));}
+  vec3 dark=vec3(.258,.142,.036),body=vec3(.724,.509,.171),ivory=vec3(.974,.956,.888),light=vec3(1.,.815,.393),shadow=vec3(.063,.035,.010);
+  `+fs,uniforms:U,side:T.DoubleSide,forceSinglePass:true,...params});
+ // Wire material is dark on its unlit side, satin gold on its rounded lit surface.
+ const wireM=built(`void main(){
+ float n=floor(id+.5),u=v.x,layer=step(11.5,n),g=smoothstep(.5,.70,t);
+ float hush=smoothstep(.666,.735,t)*(1.-smoothstep(.785,.833,t)),tension=smoothstep(.78,.9,t);
+ vec3 normal=nor(),eye=normalize(cameraPosition-W),L=normalize(vec3(-.64,.72,.31));float lit=.20+.80*abs(dot(normal,L)),h=abs(dot(normal,normalize(eye+L))),spec=pow(h,16.);
+ float braid=.87+.13*sin(v.y*12.566+u*118.+n*2.37),edge=pow(max(0.,sin(3.1415926*u)),.22);
+ float frozen=t-clamp(t-.70,0.,.08);
+ float speed=fract(n*.299+frozen*.97),shift=v.x-speed;
+ float flow=streak(shift,.055)+.55*streak(v.x-fract(speed+.54),.038);
+ float gather=streak(v.x-clamp((t-.47)/.24,0.,1.),.15)*smoothstep(.46,.53,t)*(1.-smoothstep(.68,.73,t));
+ vec3 c=mix(dark,body,lit*(.6+.30*g))*braid*mix(.88,1.12,edge);
+ c+=light*(.30*spec+.33*flow*(1.-hush)+.74*gather+.23*g);
+ c*=mix(1.,.67,layer)*(1.-.57*hush+.16*tension);
+ gl_FragColor=vec4(c,1.); ${END}}`,{side:T.FrontSide});
+ // Gold veil is woven between taut adjacent spans, thin enough that the target never becomes a glowing ball.
+ const silkM=built(`void main(){float i=floor(id+.5),layer=step(11.5,i),u=v.x,z=v.y,g=smoothstep(.50,.69,t),hush=smoothstep(.665,.74,t)*(1.-smoothstep(.786,.83,t)),closing=smoothstep(.78,.9,t);
+ float edge=pow(max(0.,sin(u*3.1415926)),.65),span=pow(max(0.,sin(z*3.1415926)),.68);
+ vec3 N=nor(),D=normalize(cameraPosition-W);float lit=.25+.75*abs(dot(N,normalize(vec3(-.62,.76,.28)))),fres=pow(1.-abs(dot(N,D)),2.);
+ float bend=.08*sin(u*10.+i*.74)+.04*sin(u*21.5-i*.62);
+ float rib=sin((z+bend)*41.+u*8.-i*1.7),warp=pow(.5+.5*cos(u*126.+z*13.+i),7.),fil=pow(.5+.5*rib,5.);
+ float detail=.80+.16*sin(z*17.-u*8.+i*3.7);
+ float mask=(.39+.37*fil+.14*warp+.19*fres)*edge*span;
+ float alpha=(.21+.15*g+.115*closing)*(1.-.54*hush)*mask*(1.-.46*layer)*(1.-smoothstep(.865,.924,t));
+ vec3 c=mix(dark*.76,body,.38+.58*lit)*detail+light*(.10*fil+.09*fres);
+ gl_FragColor=vec4(c,alpha);${END}}`,{transparent:true,depthWrite:false,blending:T.NormalBlending});
+ const cutM=built(`void main(){float i=floor(id+.5),age=t-.95-.075*i/11.;
+ float burn=1.-smoothstep(.075,.26,age),u=v.x,face=v.y;float ribs=sin(face*6.283+u*12.+.24*sin(u*19.+i));
+ vec3 normal=nor(),eye=normalize(cameraPosition-W),L=normalize(vec3(-.636,.736,.344));float lit=.35+.65*abs(dot(normal,L)),spec=pow(abs(dot(normal,normalize(eye+L))),9.);
+ float phi=face*6.2831853,transverse=cos(phi),under=sin(phi);
+ float ridges=.91+.09*cos(25.*transverse+u*6.+sin(u*13.+i)*.80);
+ float thread=streak(sin(transverse*19.+u*7.+.28*sin(u*19.+i)),.27)*.10;
+ float rim=smoothstep(.72,1.,abs(transverse));
+ vec3 c=mix(dark*.88,body,.46+.49*lit)*ridges;
+ c+=body*(.11*thread+.13*spec);
+ // A narrow ivory band and a darker brass hem mark each broad cutting pane, rather than a pale solid slab.
+ float core=streak(transverse-.18,.19)*pow(max(0.,sin(u*3.1415926)),.42)*burn;
+ c=mix(c,ivory*(1.15+.09*spec),core*.97);
+ c=mix(c,dark*.77,rim*.49);
+ float peak=streak(transverse-.18,.082)*pow(max(0.,sin(u*3.1415926)),.8)*(1.-smoothstep(.05,.14,age));
+ c+=ivory*.53*peak;
+ float broken=smoothstep(.135+.017*sin(i),.33,age),
+ fault=min(abs(u-(.295+.051*sin(i))),abs(u-(.695+.044*cos(i*1.7))));
+ if(fault<.038*broken)discard;
+  gl_FragColor=vec4(c*(.59+.41*burn),1.);${END}}`,{side:T.FrontSide});
+ const glowM=built(`void main(){float i=floor(id+.5),age=t-.95-.075*i/11.;float span=pow(max(0.,sin(v.x*3.1415926)),.42),w=abs(2.*v.y-1.);
+ float fade=exp(-6.2*w*w)*(1.-smoothstep(.65,1.,w));float op=smoothstep(0.,.045,age)*(1.-smoothstep(.14,.31,age));
+ gl_FragColor=vec4(vec3(1.,.74,.31),fade*span*op*.23);${END}}`,{transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+ const wireAuraM=built(`void main(){float i=floor(id+.5),u=v.x,w=abs(2.*v.y-1.),g=smoothstep(.50,.69,t),hush=smoothstep(.67,.74,t)*(1.-smoothstep(.785,.83,t));
+ float flow=streak(u-fract(i*.299+(t-clamp(t-.7,0.,.08))*.97),.08),edge=pow(max(0.,sin(u*3.1415926)),.37);
+ float a=(.115+.085*g+.10*flow)*(1.-.58*hush)*(1.-smoothstep(.875,.92,t));gl_FragColor=vec4(vec3(1.,.73,.29),edge*exp(-5.*w*w)*(1.-smoothstep(.66,1.,w))*a);${END}}`,{transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+ function strip(n,J,K,m,closed=false){
+  let vtx=n*(J+1)*(K+1),p=new Float32Array(vtx*3),uv=new Float32Array(vtx*2),ids=new Float32Array(vtx),indices=[];
+  const row=K+1;
+  for(let i=0,k=0;i<n;i++)for(let j=0;j<=J;j++)for(let d=0;d<=K;d++,k++){uv[k*2]=j/J;uv[k*2+1]=d/K;ids[k]=i;if(j<J&&d<K)indices.push(k,k+1,k+row,k+1,k+row+1,k+row);}
+  let g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3).setUsage(T.DynamicDrawUsage));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setAttribute('strand',new T.BufferAttribute(ids,1));g.setIndex(indices);g.boundingSphere=new T.Sphere(V(0,2,0),10);
+  let o=new T.Mesh(g,m);o.frustumCulled=false;G.add(o);return {o,g,p,J,K,row};
  }
- const uniforms={t:{value:0}};
- // A thin wire is a closed eight-sided cross-section, not a screen-facing card.
- const endings='\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
- const meshVS=`attribute float indexOfLine;varying vec2 p;varying vec3 w;varying float lid;
- void main(){p=uv;lid=floor(indexOfLine+.5);vec4 a=modelMatrix*vec4(position,1.);w=a.xyz;gl_Position=projectionMatrix*viewMatrix*a;}`;
- const shade=(fs,more={})=>new T.ShaderMaterial({uniforms,vertexShader:meshVS,fragmentShader:'uniform float t; varying vec2 p; varying vec3 w; varying float lid;\n'+fs+'\n',side:T.DoubleSide,...more});
- const silkMaterial=shade(`void main(){
- float i=floor(lid+.5),u=p.x,edge=pow(sin(3.14159*u),.26),g=smoothstep(.5,.7,t),k=smoothstep(.5+.108*u,.565+.125*u,t);
- float clock=t-clamp(t-.70,0.,.08),wave=fract(clock*(.75+.14*mod(i,3.))+.293*i);
- float f=exp(-pow((u-wave)/.036,2.))*(.28+.72*step(.5,fract(i*.683+t*.24)));
- float head=exp(-pow((t-.525-.12*u)/.023,2.));
- vec3 rawN=cross(dFdx(w),dFdy(w));vec3 nr=rawN*inversesqrt(max(1e-16,dot(rawN,rawN))),viewDir=normalize(cameraPosition-w);
- float face=clamp(abs(dot(nr,normalize(vec3(-.34,.83,.41)))),0.,1.);
- float line=(.25+.75*face)*(.89+.11*sin(u*53.+i+4.*p.y));
- vec3 dark=vec3(.584,.361,.020),body=vec3(1.,.816,.393);
- float braid=.79+.21*pow(.5+.5*sin(p.y*12.56637+u*117.+i),2.); vec3 c=mix(dark,body,.30+.50*line)*braid*(.68+.5*face)+vec3(.60,.44,.13)*pow(max(0.,dot(reflect(-normalize(vec3(-.7,.9,.3)),nr),viewDir)),9.);
- float gliss=.76+.24*pow(.5+.5*cos(13.5*u-8.8*clock+1.7*i),2.);c*=gliss;float dim=1.-.43*smoothstep(.70,.775,t)*(1.-smoothstep(.81,.88,t));
- c=(c*(.08+.92*k)*dim+body*(.93+.85*k)*f+vec3(.60,.46,.18)*head)*(.42+.58*edge);
- gl_FragColor=vec4(c,1.); ${endings}}`);
- const knives=shade(`void main(){
- float i=floor(lid+.5),age=t-.95-.08*i/11.;
- float sep=smoothstep(.11+.024*fract(i*.743),.32,age);
- if(min(abs(p.x-(.34+.07*sin(i))),abs(p.x-(.66+.08*cos(i))))<sep*.088) discard;
- vec3 rawN=cross(dFdx(w),dFdy(w));vec3 nr=rawN*inversesqrt(max(1e-16,dot(rawN,rawN))),viewDir=normalize(cameraPosition-w);
- float l=.5+.5*abs(dot(nr,normalize(vec3(-.26,.91,.33))));float ink=pow(abs(sin(p.y*3.14159+.8)),1.6);
- float burn=1.-smoothstep(.025,.23,age);
- vec3 body=mix(vec3(.39,.226,.022),vec3(1.55,1.05,.29),l*.66);
- float principal=mod(i,4.)<.2?1.:.30;
- float core=pow(.5+.5*cos((p.y-.205)*6.28318),9.)*(.5+.5*principal);
- float flank=exp(-pow((fract(2.*p.y+.17)-.50)/.117,2.))*(.30+.42*sin(3.14159*p.x));body*=1.-flank;
- vec3 col=mix(body,vec3(6.0),core*burn*.96)+vec3(.20,.136,.035)*ink;
- gl_FragColor=vec4(col*(.44+.56*burn),1.); ${endings}}`);
- function tableTube(n,steps,sides,mat){
-  let cols=sides+1,total=n*(steps+1)*cols,p=new Float32Array(total*3),uv=new Float32Array(total*2),id=new Float32Array(total),idx=[];
-  for(let i=0,k=0;i<n;i++)for(let j=0;j<=steps;j++)for(let s=0;s<=sides;s++,k++){
-    id[k]=i;uv[k*2]=j/steps;uv[k*2+1]=s/sides;
-    if(j<steps&&s<sides)idx.push(k,k+cols,k+1,k+cols,k+cols+1,k+1);
+ const wires=strip(24,44,10,wireM,true),veils=strip(24,34,9,silkM),wireAura=strip(24,44,1,wireAuraM);
+ wires.o.name='Đàn hạc 24 sợi';wires.o.castShadow=true;veils.o.renderOrder=1;wireAura.o.renderOrder=3;
+ const blades=strip(12,46,8,cutM,true),cutGlow=strip(12,46,1,glowM);blades.o.name='12 lưỡi liềm Kim';cutGlow.o.renderOrder=4;
+ const defs=Array.from({length:24},(_,i)=>({i,layer:i>=12?1:0,a:(i%12)*tau/12+(i>=12?tau/24:0),phase:(i%12)*tau/12}));
+ function anchor(def,u,t,out){
+  const layer=def.layer,col=S(.78+.0045*Math.cos(def.phase*3),.900+.0025*Math.sin(def.phase*3),t),grow=S(.50,.70,t),quiet=S(.70,.78,t);
+  const phi=def.a+(u-.5)*(layer?-1.35:1.10)*(1+.15*grow)+(layer?-1:1)*.48*col+.10*Math.sin(2*pi*u+def.phase)*(1-grow);
+  const bow=Math.pow(Math.max(0,Math.sin(pi*u)),layer?.90:.86);
+  let r=(layer?.76:1.04)+(layer?1.78:2.08)*bow;
+  r*=1-.035*grow;let scale=Math.pow(1-col,.98);
+  let low=-1.62,high=2.05,y=mix(low,high,u)+(layer?.14:-.05)*Math.sin(pi*u);
+  y+=.20*(1-grow)*Math.sin(2*pi*u+def.phase*.71)*Math.sin(pi*u);
+  // The two grains of silk roll into the chest, not simply shrink at a single point.
+  let swirl=Math.sin(pi*col),theta=phi+swirl*(layer?-.62:.72)*Math.sin(pi*u);
+  const rr=r*scale*(1+.18*swirl*Math.sin(pi*u))*(1-.10*swirl*Math.cos(tau*u+def.phase));
+  const centerY=C.y,baseY=Math.max(.055,centerY+y*Math.pow(1-col,.88)+.56*swirl*Math.sin(tau*u)+.27*swirl*Math.sin(pi*u));
+  return out.set(C.x+Math.cos(theta)*rr,baseY,C.z+Math.sin(theta)*rr);
+ }
+ const tmp=V(),L=V(),Q=V(),D=V(),N=V(),B=V(),A=V(),A2=V(),U0=V(0,1,0),Z=V(0,0,1),vs=V(),ww=new T.Vector2();
+ function write(str,i,j,k,p){let at=((i*(str.J+1)+j)*str.row+k)*3;str.p[at]=p.x;str.p[at+1]=p.y;str.p[at+2]=p.z;}
+ function ringBasis(tan,ref=U0){N.crossVectors(ref,tan);if(N.lengthSq()<.00001)N.crossVectors(Z,tan);N.normalize();B.crossVectors(tan,N).normalize();}
+ function buildHarps(t){
+  let live=t<.924;wires.o.visible=veils.o.visible=wireAura.o.visible=live;if(!live)return;
+  const g=S(.5,.70,t),shrink=1-S(.867,.923,t);
+  for(const h of defs){
+   for(let j=0;j<=wires.J;j++){let u=j/wires.J;
+    anchor(h,u,t,Q);anchor(h,Math.min(1,u+.008),t,L);anchor(h,Math.max(0,u-.008),t,A);D.subVectors(L,A).normalize();ringBasis(D);
+    const rad=(h.layer?.035:.050)*(1+.24*g)*(.68+.32*Math.pow(Math.sin(pi*u),.33))*shrink*(1-.32*S(.78,.90,t));
+    for(let k=0;k<=wires.K;k++){let ang=k*tau/wires.K;tmp.copy(Q).addScaledVector(N,rad*Math.cos(ang)).addScaledVector(B,rad*Math.sin(ang));write(wires,h.i,j,k,tmp)}
+    vs.subVectors(camera.position,Q);N.crossVectors(D,vs).normalize();let extra=(h.layer?.092:.136)*(1+.20*g)*shrink;
+    write(wireAura,h.i,j,0,tmp.copy(Q).addScaledVector(N,extra));write(wireAura,h.i,j,1,tmp.copy(Q).addScaledVector(N,-extra));
+   }
+   const neighbor=defs[(h.i%12+1)%12+12*h.layer];
+   for(let j=0;j<=veils.J;j++){let u=j/veils.J;
+    anchor(h,u,t,A);anchor(neighbor,u,t,A2);
+    const fade=1-S(.855,.924,t),active=(.70+.19*g)*(h.layer?.65:1);
+    for(let k=0;k<=veils.K;k++){let v=k/veils.K;
+     let f=(v-.5)*active+.5;tmp.copy(A).lerp(A2,f);
+     // The membrane has a cambered surface and narrow folded hem under tension.
+     let camber=Math.sin(pi*v)*Math.sin(pi*u)*(.13+.38*S(.78,.86,t))*fade;
+     tmp.addScaledVector(L.subVectors(tmp,C).normalize(),camber*(h.layer?-.75:1));
+     tmp.y+=camber*.14*Math.sin(u*7+h.phase);write(veils,h.i,j,k,tmp);
+    }
+   }
   }
-  let g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3).setUsage(T.DynamicDrawUsage));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setAttribute('indexOfLine',new T.BufferAttribute(id,1));g.setIndex(idx);let o=new T.Mesh(g,mat);E.add(o);o.frustumCulled=false;o.material.side=T.DoubleSide;
-  return {o,g,p,cols,steps,sides,ringLut:[]};
+  for(let s of [wires,veils,wireAura])s.g.attributes.position.needsUpdate=true;
  }
- const thread=tableTube(N,J,K,silkMaterial), blades=tableTube(N,16,8,knives);
- const a1=V(),a2=V(),P=V(),D=V(),Su=V(),Sv=V();
- function pt(h,u,t,o){
-  const g=S(.50,.70,t),c=S(.78,.90,t),s=c*c*(3-2*c),sg=h.sag*(1-g),w=Math.sin(pi*u);
-  o.lerpVectors(h.a,h.b,u);o.y-=sg*w;o.addScaledVector(h.co,(.12*Math.sin(u*4+h.phase)*(1-g)+.013*Math.sin(u*11+5*h.i+37*t)*g)*w);
-  o.lerp(C,s);o.addScaledVector(h.co,.44*Math.sin(pi*s)*(u-.48));o.y+=.115*Math.sin(pi*s)*Math.sin(pi*u+.27*h.i);return o;
+ // Twelve individual crescent blades. Oblique planes alternate, so every viewing azimuth sees wide cutting faces.
+ const slashes=[];
+ for(let i=0;i<12;i++){
+  const theta=i*pi/12+.065*Math.sin(i*2.53),elev=[.17,.56,-.46,.31,-.62,.48,-.22,.61,-.37,.29,-.57,.39][i];
+  let dir=V(Math.cos(theta)*Math.cos(elev),Math.sin(elev),Math.sin(theta)*Math.cos(elev)).normalize();
+  let side=V(0,1,0).addScaledVector(dir,-dir.y).normalize(),normal=V().crossVectors(dir,side).normalize(),roll=[.08,.32,-.64,.92,-.38,.75,.34,-.75,.91,-.24,.62,-.50][i];
+  side.applyAxisAngle(dir,roll);if(i%3===1)side.negate();normal.crossVectors(dir,side).normalize();
+  slashes.push({i,d:dir,side,n:normal,L:5.+1.24*(.35+.65*Math.cos(i*1.8)**2),width:[.290,.247,.205,.166,.176,.192,.225,.17,.181,.16,.20,.16][i],arc:[1.15,1.07,.88,1.15,.82,1.01,.95,.97,1.14,.87,.99,1.07][i],
+   off:V(.32*Math.cos(i*2.399),.25*Math.sin(i*2.399),.31*Math.sin(i*3.3)),delay:.075*i/11,spin:R(-.65,.65)});
  }
- const slit=[];
- for(let i=0;i<N;i++){
-  let theta=[-17,38,119,12,146,73,-39,98,29,166,63,132][i]*pi/180,yaw=[.05,-.43,.48,-.76,.64,1.16,-1.02,-.75,.97,-.47,1.29,.13][i];
-  let d=V(Math.cos(theta)*Math.cos(yaw),Math.sin(theta),Math.cos(theta)*Math.sin(yaw)).normalize();
-  slit.push({d,off:V((r()-.5)*.49,(r()-.5)*.43,(r()-.5)*.49),length:i<3?3.125-i*.12:1.54+r()*.92,radius:i<3?.095:.038+r()*.024,delay:.08*i/11,birth:.95+.08*i/11});
+ function bladePt(h,u,t,out){let age=t-(.95+h.delay),deploy=S(-.003,.048,age),relax=S(.10,.38,age),form=(.19+.81*deploy)*(1-.26*relax),long=(u-.5)*h.L*form;
+  // Staggered sweep and bending: the concave cutting edge crosses the chest rather than orbiting into a ball.
+  let bow=-h.arc*(1-Math.sin(pi*u))*form;
+  let travel=(.50*S(0,.12,age)+.31*relax)*(h.i%2===0?1:-1);
+  out.copy(C).add(h.off).addScaledVector(h.d,long+travel).addScaledVector(h.side,bow+.20*relax).addScaledVector(h.n,.19*Math.sin(h.i)*relax);
+  if(out.y<.095)out.y=.095+(out.y-.095)*.16;
+  if(relax>0){let fault0=.295+.051*Math.sin(h.i),fault1=.695+.044*Math.cos(h.i*1.7),piece=u<fault0?-1:u>fault1?1:0;
+   const br=S(.135+.017*Math.sin(h.i),.38,age);out.addScaledVector(h.d,piece*.26*br);out.y-=.12*Math.pow(Math.sin(pi*u),.7)*relax+(.13+.08*piece)*br;out.addScaledVector(h.n,piece*.16*br);}
+
+  // Break from two independent grain faults, producing separated drifting curved splinters.
+  return out;
  }
- function ring(tab,i,j,p,d,rad,flat,twist=0){
-  Su.crossVectors(d,Math.abs(d.y)>.88?back:up).normalize();Sv.crossVectors(d,Su).normalize();
-  let circle=tab.ringLut[i];if(!circle){circle=new Float32Array((tab.sides+1)*2);for(let q=0;q<=tab.sides;q++){let a=TA*q/tab.sides+twist;circle[2*q]=Math.cos(a);circle[2*q+1]=Math.sin(a);}tab.ringLut[i]=circle;}
-  for(let k=0;k<=tab.sides;k++){let cs=circle[k*2]*rad,ss=circle[k*2+1]*rad*flat,n=((i*(tab.steps+1)+j)*tab.cols+k)*3;tab.p[n]=p.x+Su.x*cs+Sv.x*ss;tab.p[n+1]=p.y+Su.y*cs+Sv.y*ss;tab.p[n+2]=p.z+Su.z*cs+Sv.z*ss;}
+ function buildCuts(t){
+  blades.o.visible=cutGlow.o.visible=t>=.95&&t<1.50;
+  if(!blades.o.visible)return;
+  for(const h of slashes){
+   const age=t-(.95+h.delay),birth=S(-.003,.048,age),decay=1-S(.13,.47,age),fract=S(.135+.017*Math.sin(h.i),.33,age);
+   for(let j=0;j<=blades.J;j++){let u=j/blades.J;bladePt(h,u,t,Q);bladePt(h,Math.min(1,u+.012),t,A);bladePt(h,Math.max(0,u-.012),t,A2);D.subVectors(A,A2).normalize();
+    N.copy(h.n).addScaledVector(D,-h.n.dot(D)).normalize();B.crossVectors(N,D).normalize();
+    let gap=Math.min(Math.abs(u-(.295+.051*Math.sin(h.i))),Math.abs(u-(.695+.044*Math.cos(h.i*1.7))));
+    let neck=1.-fract*(1-S(.021,.091,gap));
+    let body=Math.pow(Math.sin(pi*u),.66)*h.width*birth*decay*neck*(.62+.38*Math.sin(pi*u));let thick=body*.19;
+    for(let k=0;k<=blades.K;k++){let a=k*tau/blades.K;tmp.copy(Q).addScaledVector(B,body*Math.cos(a)).addScaledVector(N,thick*Math.sin(a));write(blades,h.i,j,k,tmp)}
+    const w=body*2.7;vs.subVectors(camera.position,Q);N.crossVectors(D,vs).normalize();write(cutGlow,h.i,j,0,tmp.copy(Q).addScaledVector(N,-w));write(cutGlow,h.i,j,1,tmp.copy(Q).addScaledVector(N,w));
+   }
+  }
+  blades.g.attributes.position.needsUpdate=cutGlow.g.attributes.position.needsUpdate=true;
  }
- // Ruled silk membranes occupy the narrow swept distance, never the empty center of a halo.
- const TW=5,MW=15,trail=(()=>{let total=N*(MW+1)*(TW+1),p=new Float32Array(total*3),uv=new Float32Array(total*2),id=new Float32Array(total),idx=[];
-  for(let i=0,k=0;i<N;i++)for(let j=0;j<=MW;j++)for(let d=0;d<=TW;d++,k++){id[k]=i;uv[k*2]=j/MW;uv[k*2+1]=d/TW;if(d<TW&&j<MW)idx.push(k,k+TW+1,k+1,k+TW+1,k+TW+2,k+1);}
-  let g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3).setUsage(T.DynamicDrawUsage));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setAttribute('indexOfLine',new T.BufferAttribute(id,1));g.setIndex(idx);
-  let m=shade(`void main(){float i=floor(lid+.5);float rim=pow(1.-p.y,1.65),edge=pow(max(0.,sin(3.14159*p.x)),.5),fine=pow(.5+.5*cos(p.y*22.+p.x*3.+i*.8),5.); float a=smoothstep(.777,.806,t)*(1.-smoothstep(.85,.919,t));gl_FragColor=vec4(vec3(.72,.48,.10),a*edge*rim*(.11+.18*fine));${endings}}`,{transparent:true,depthWrite:false,blending:T.AdditiveBlending,forceSinglePass:true});
-  let o=new T.Mesh(g,m);o.frustumCulled=false;o.renderOrder=2;E.add(o);return {p,g,o};})();
- function membranes(t){trail.o.visible=t>.777&&t<.919;if(!trail.o.visible)return;
-  for(let h of strands)for(let j=0;j<=MW;j++)for(let d=0;d<=TW;d++){
-   pt(h,j/MW,t-.049*d/TW,P);let k=(h.i*(MW+1)*(TW+1)+j*(TW+1)+d)*3;trail.p[k]=P.x;trail.p[k+1]=P.y;trail.p[k+2]=P.z;
-  }trail.g.attributes.position.needsUpdate=true;
+ const lantern=new T.PointLight(0xffe6b1,0,8.6,2),secondary=new T.PointLight(0xf8dba0,0,5.2,2);G.add(lantern,secondary);
+ const mesh=(g,m)=>{let o=new T.Mesh(g,m);G.add(o);return o;};
+ const nodeGeo=new T.SphereGeometry(1,6,4),nodeMat=new T.MeshStandardMaterial({color:0xddbd73,metalness:.34,roughness:.40,emissive:0x695032,emissiveIntensity:.36});
+ const endBeads=new T.InstancedMesh(nodeGeo,nodeMat,48);G.add(endBeads);endBeads.frustumCulled=false;const O=new T.Object3D();
+ function anchors(t){endBeads.visible=t<.92;if(!endBeads.visible)return;const k=1-S(.864,.92,t);
+  defs.forEach(h=>{for(let j=0;j<2;j++){anchor(h,j,t,O.position);O.rotation.set(h.phase,j*pi,0);O.scale.set(.042*k,.069*k,.042*k);O.updateMatrix();endBeads.setMatrixAt(h.i*2+j,O.matrix);}});endBeads.instanceMatrix.needsUpdate=true;}
+ // A narrow, sculpted knot just before the late hit. No large round flash over the body.
+ const knot=mesh(new T.OctahedronGeometry(1),new T.MeshBasicMaterial({color:new T.Color(0xfcfaf2).multiplyScalar(1.12)}));
+ const sigG=new T.PlaneGeometry(2,2),sig=new T.ShaderMaterial({uniforms:{force:{value:0}},vertexShader:`varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying vec2 v;uniform float force;void main(){float r=length(v);float a=exp(-31.*r*r)+.5*exp(-4.*abs(v.x)-35.*abs(v.y))+.5*exp(-35.*abs(v.x)-4.*abs(v.y));gl_FragColor=vec4(vec3(1.,.83,.52),a*force*(1.-smoothstep(.73,1.,r)));${END}}`,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+ const gleam=mesh(sigG,sig);gleam.renderOrder=6;
+ function lighting(t){
+  let g=S(.50,.70,t),quiet=S(.66,.72,t)*(1-S(.79,.86,t)),strike=P(t,.994,.062),after=S(.94,1.01,t)*(1-S(1.3,2.63,t));
+  lantern.position.copy(C).add(V(-1.48,1.82,1.42));lantern.intensity=(4.6+3.8*g)*(1-.73*quiet)*(1-S(.79,.918,t))+12.6*strike+1.9*after;
+  secondary.position.copy(t<.89?caster.worldHand('T'):V(C.x+.36,.62,C.z+.25));secondary.intensity=.66*g*(1-S(.70,.82,t))+2.6*strike+1.55*after;
+  const k=S(.875,.903,t)*(1-S(.945,.982,t));knot.visible=k>.001;knot.position.copy(C).add(V(0,.02,.23));knot.scale.set(.13*k,.16*k,.12*k);knot.rotation.set(.35,.38,.61);
+  let g2=.68*k+1.2*P(t,.959,.028);gleam.visible=g2>.003;gleam.position.copy(C).add(V(0,0,.23));gleam.quaternion.copy(camera.quaternion);gleam.scale.setScalar(.20*k+.44*P(t,.959,.036)+.12);sig.uniforms.force.value=g2;
  }
- const lantern=new T.PointLight(0xffe1a0,0,7,2);E.add(lantern);
- const fingerLight=new T.PointLight(0xffdf93,0,2,2);E.add(fingerLight);
- // The tension darkens only this region of the arena: a soft floor contact shadow
- // and the withdrawal of our own warm fill. Never cover the camera or modify shared lights.
- const contactMat=new T.ShaderMaterial({uniforms,vertexShader:`varying vec2 q;void main(){q=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`uniform float t;varying vec2 q; void main(){
- float wind=smoothstep(.695,.793,t)*(1.-smoothstep(.93,.965,t));
- vec2 s=vec2(q.x+.19*q.y,q.y-.11*q.x);
- float sweep=exp(-2.8*(s.x*s.x+.78*s.y*s.y))*(1.-smoothstep(.62,.99,max(abs(q.x),abs(q.y))));
- float threads=.78+.14*exp(-pow((s.x+.46*s.y+.06)/.067,2.))+.08*exp(-pow((s.x-.54*s.y-.30)/.084,2.));
- gl_FragColor=vec4(.006,.006,.008,.56*wind*sweep*threads); ${endings}}`,
- transparent:true,depthWrite:false,side:T.FrontSide});
- const dusk=new T.Mesh(new T.PlaneGeometry(15,14),contactMat);dusk.position.y=.008;dusk.rotation.x=-pi/2;dusk.rotation.z=.16;dusk.renderOrder=0;E.add(dusk);
- thread.o.castShadow=true;
- const lamp=(t)=>{let strike=S(.915,.947,t);lantern.position.set(C.x-1.26*(1-strike),C.y+.88*(1-strike),C.z+mix(1.62,.43,strike));
- lantern.intensity=(3.4*S(.946,.988,t)*(1-S(.99,1.16,t)))+3.4*S(.50,.666,t)*(1-S(.679,.78,t));
- fingerLight.position.copy(caster.worldHand('T'));fingerLight.intensity=.46*S(.5,.63,t)*(1-S(.7,.83,t));
- if(t>.91){fingerLight.position.set(C.x+.12,.57,C.z+.28);fingerLight.intensity=1.85*S(.944,.989,t)*(1-S(1.007,1.21,t));}
- let k=S(.697,.793,t)*(1-S(.93,.965,t));dusk.visible=k>.001;
- };
- 
+ // Floor response: two dozen satin edges create a warm reflection beneath the held lattice.
+ const strikeOrigin=target.worldChest(),worldFloor=V(target.root.position.x,.016,target.root.position.z),floorGeo=new T.PlaneGeometry(8.3,8.3);floorGeo.rotateX(-pi/2);
+ const floorM=new T.ShaderMaterial({uniforms:U,vertexShader:`varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float t;varying vec2 v;
+ void main(){float r=length(v),u=atan(v.y,v.x);
+ float shape=exp(-3.7*r*r)*(1.-smoothstep(.72,1.,r));float streak=.52+.48*pow(abs(sin(u*5.3+r*9.)),5.);
+ float gathered=smoothstep(.50,.69,t),pull=smoothstep(.78,.91,t),hush=smoothstep(.668,.735,t)*(1.-smoothstep(.788,.85,t));
+ float aura=(.18+.10*gathered)*(1.-.64*hush)*(1.-pull);
+ float strike=exp(-pow((t-.995)/.095,2.)),hot=shape*(aura*streak+.37*strike);
+ gl_FragColor=vec4(mix(vec3(.28,.18,.052),vec3(.69,.47,.13),strike),hot);${END}}`,transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+ const floorWash=mesh(floorGeo,floorM);floorWash.position.copy(worldFloor);floorWash.renderOrder=0;
+ const scarM=new T.ShaderMaterial({uniforms:U,vertexShader:GLVS,fragmentShader:`uniform float t;varying vec2 v;varying vec3 W;varying float id;
+ void main(){float i=floor(id+.5),u=v.x,w=v.y*2.-1.,a=t-.98-.012*i;
+ float heat=smoothstep(0.,.028,a)*(1.-smoothstep(.18,1.70,a));
+ float dry=heat*.72+.21*(1.-smoothstep(.8,1.95,a)),live=smoothstep(0.,.026,a)*(1.-smoothstep(1.79+.018*i,2.0,a));
+ float slit=exp(-w*w*21.),glow=exp(-w*w*4.7),lip=exp(-pow((abs(w)-.32)/.13,2.));
+ float edge=pow(max(0.,sin(u*3.1415926)),.45),grain=.68+.32*pow(.50+.50*sin(u*83.+i*2.7),3.);
+ vec3 cool=mix(vec3(.021,.014,.006),vec3(.32,.19,.039),lip*dry);
+ vec3 c=mix(cool,vec3(.83,.57,.19),lip*heat*.82+slit*heat*.55)*grain;
+ gl_FragColor=vec4(c,live*edge*(.60*glow+.79*slit)*(1.-smoothstep(.83,1.0,abs(w))));${END}}`,
+ side:T.DoubleSide,transparent:true,depthWrite:false});
+ const scars=strip(8,36,4,scarM);scars.o.renderOrder=1;scars.o.name='Vết cắt trên nền';
+ for(let i=0;i<8;i++){const h=slashes[i],a=Math.atan2(h.d.z,h.d.x)+.10*Math.sin(i*4.7),L=2.25+2.7*R(0,1),center=V(.86*Math.sin(i*2.97),.020+i*.00028,.92*Math.cos(i*2.73));
+  for(let j=0;j<=scars.J;j++){let u=j/scars.J,f=(u-.5)*L,wide=(.052+.057*R(.78,1.08))*Math.pow(Math.sin(pi*u),.6);
+   for(let k=0;k<=scars.K;k++){let v=k/scars.K,w=(v-.5)*2*wide+.024*Math.sin(u*12.+i)*Math.sin(pi*u);
+    tmp.copy(worldFloor).add(center).add(V(Math.cos(a)*f-Math.sin(a)*w,0,Math.sin(a)*f+Math.cos(a)*w));tmp.y=.019+i*.00028;write(scars,i,j,k,tmp)}
+  }}
+ scars.g.attributes.position.needsUpdate=true;
+ // Light dust locked between the hanging wires, little angular flecks shed at each cut, then vertical gold rain.
+ const n=1150,p=new Float32Array(n*3),d=new Float32Array(n*4),pg=new T.BufferGeometry();
+ pg.setAttribute('position',new T.BufferAttribute(p,3).setUsage(T.DynamicDrawUsage));pg.setAttribute('grain',new T.BufferAttribute(d,4).setUsage(T.DynamicDrawUsage));pg.boundingSphere=new T.Sphere(V(0,2,0),10);
+ const pm=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.NormalBlending,vertexShader:`attribute vec4 grain;varying vec4 v;void main(){v=grain;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(grain.x*996./max(-mv.z,1.),1.,28.);}`,
+ fragmentShader:`varying vec4 v;void main(){vec2 q=gl_PointCoord*2.-1.;float sn=sin(v.w),cs=cos(v.w);q=mat2(cs,-sn,sn,cs)*q;float r=length(q);float diamond=abs(q.x)*.83+abs(q.y)*1.24;float fleck=1.-smoothstep(.3,.96,diamond);float glow=exp(-4.8*r*r)*(1.-smoothstep(.7,1.,r));
+ vec3 c=mix(vec3(.40,.26,.054),vec3(1.,.77,.32),v.z);gl_FragColor=vec4(c,(.83*fleck+.22*glow)*v.y);${END}}`});
+ const points=new T.Points(pg,pm);points.frustumCulled=false;G.add(points);points.renderOrder=5;
+ const grains=Array.from({length:n},(_,i)=>({i,a:R(0,1),b:R(0,1),c:R(0,1),q:R(0,1),phase:R(0,tau),h:R(.0,1)}));
+ const shardsN=102,shardG=new T.OctahedronGeometry(1),shardM=new T.MeshStandardMaterial({color:0xddbd73,metalness:.31,roughness:.36,emissive:0x806236,emissiveIntensity:.30});
+ const shards=new T.InstancedMesh(shardG,shardM,shardsN);G.add(shards);shards.frustumCulled=false;shards.name='Vảy tơ đứt';
+ function dust(t){
+   let count=0;for(const s of grains){let pos=V(),sz,al,heat,phase=s.phase;
+    if(s.i<128){if(t>.95)continue;
+     const h=defs[s.i%24],clk=t-Math.max(0,Math.min(.08,t-.70)),u=(s.a+clk*.13*(.9+.25*s.b))%1;
+     anchor(h,u,Math.min(t,.92),pos);const gone=1-S(.78,.925,t),g=S(.49,.69,t);
+     pos.add(V(.20*Math.sin(phase+u*8)*gone,.155*Math.cos(s.c*tau+clk*.56)*gone,.18*Math.sin(s.q*tau+clk*.46)*gone));
+     sz=.033+.052*s.b;al=(.25+.35*g)*(.66+.34*Math.sin(u*pi))*(1-S(.866,.94,t));heat=.50+.32*s.c;
+    }else{
+     let h=slashes[(s.i-128)%12],start=.97+h.delay+.41*Math.pow(s.b,1.30),age=t-start;
+     if(age<0||age>1.79)continue;
+     bladePt(h,mix(.05,.95,s.a),.95+h.delay+.055,pos);pos.add(tmp.subVectors(strikeOrigin,C));
+     // Once shed each mote follows one vertical line. Only the first instant supplies a small outward displacement.
+     let offset=.23+.31*s.c,spread=offset+.21*S(0,.11,age);
+     pos.x+=Math.cos(phase)*spread;pos.z+=Math.sin(phase)*spread;
+     let y=pos.y+.06+.40*s.h-(.68+.90*s.q)*age-(.68+.25*s.b)*age*age;
+     if(y<.018)continue;pos.y=y;
+     sz=.024+.078*s.c**2;al=S(0,.07,age)*(1-S(.73,1.60,age))*(.52+.47*s.h)*S(.019,.19,y);
+     heat=.36+.45*s.q;phase+=age*.42;
+    }
+    if(al<.004)continue;
+    p.set(pos.toArray(),count*3);d.set([sz,al,heat,phase],count*4);count++;
+   }
+   pg.setDrawRange(0,count);points.visible=count>0;pg.attributes.position.needsUpdate=pg.attributes.grain.needsUpdate=true;
+   shards.visible=t>1.027&&t<1.82;
+   if(shards.visible){for(let i=0;i<shardsN;i++){const s=grains[128+i],h=slashes[i%12],birth=1.03+h.delay+.10*s.b,age=t-birth,g=S(0,.05,age)*(1-S(.20,.64,age)),a=Math.max(0,age);
+      bladePt(h,s.a,.95+h.delay+.055,O.position);O.position.add(tmp.subVectors(strikeOrigin,C));O.position.addScaledVector(h.side,(s.c-.5)*.42+(.12+.25*s.b)*S(0,.12,a));O.position.y=Math.max(.038,O.position.y-.84*a-1.45*a*a);
+      O.rotation.set(s.phase+a*3.1,s.q*tau+a*4.8,s.a*tau+a*5.3);O.scale.set(.028*g,.015*g,(.08+.13*s.a)*g);O.updateMatrix();shards.setMatrixAt(i,O.matrix);
+    }shards.instanceMatrix.needsUpdate=true;}
+ }
 // Practice jian: a narrow tapered diamond blade, brass collar and restrained guard.
 // The right wrist stays low, leaving the target readable over the left shoulder.
  const sword=new T.Group(),seal=new T.Group();caster.j.tayP.add(sword);caster.j.tayT.add(seal);
@@ -130,115 +264,16 @@ export function createEffect({THREE:T,scene,renderer,camera,caster,enemies,seed,
   for(let i=0;i<2;i++){let k=i?1:-1;fingers[i].position.set(k*(.031-.011*pinch),.047,0);fingers[i].rotation.z=k*(-.27+.239*pinch);}
  }
 
-// Ground scars have a dark cut and a single light lip; never a luminous circular decal.
- const scarShape=(()=>{let g=new T.BufferGeometry(),y=.010,p=[],color=[],idx=[];
- const dark=new T.Color(0x292419),gold=new T.Color(0xcfaa50),edge=new T.Color(0xf5dda0);
- let seeds=[];for(let i=0;i<4;i++){
-  let a=[.29,-.82,-1.15,.62][i],len=[2.74,2.11,1.37,1.21][i],x=[.37,-.63,1.02,-.81][i],z=[.53,-.14,-.27,.76][i];seeds.push({x,z,a,len});
-  for(let j=0;j<=12;j++){let q=j/12,rad=Math.sin(pi*q)**.78*.027*(i<3?1.35:.78),lung=Math.sin(pi*q)*.039*Math.sin(q*9.4+i),base=(q-.5)*len;for(let k=0;k<3;k++){
-   let off=(k-1)*rad+lung;p.push(x+Math.cos(a)*base-Math.sin(a)*off,y+i*.0008,z+Math.sin(a)*base+Math.cos(a)*off);
-   let co=k===0?dark:k===1?edge:gold;color.push(co.r,co.g,co.b);
-   let n=i*39+j*3+k;if(k<2&&j<12)idx.push(n,n+1,n+3,n+3,n+1,n+4);
-  }}
+ function poses(t){const g=.64+.36*S(.50,.69,t),pull=g*(1-S(1.10,1.62,t)),pinch=S(.49,.7,t)*(1-S(1.09,1.65,t));
+  caster.pose({vaiT:[-1.63*pull,.12+.13*pull,.75*pull],khuyuT:.12+.73*pull,vaiP:[-.10,.46,.35],khuyuP:.16,van:-.13*pull,cui:-.039*pull,cuiDau:.075*pinch});
+  const hit=S(.949,1.04,t)*(1-S(1.18,1.91,t)),dip=S(.96,1.12,t)*(1-S(1.29,1.86,t)),brace=S(.78,.89,t)*(1-S(.913,.967,t));
+  target.pose({cuiDau:.055*brace-.15*hit,cui:-.26*hit+.025*brace,nghieng:-.12*hit,vaiP:[-.10+.22*hit,.15+.34*hit],vaiT:[-.12-.31*hit,.14+.27*hit],y:-.09*dip,duiP:-.17*dip,goiP:.28*dip,duiT:-.11*dip,goiT:.19*dip});
+  C.copy(target.worldChest());
  }
- g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(color,3));g.setIndex(idx);
- let m=new T.ShaderMaterial({vertexShader:`varying vec3 col; varying vec3 pos;void main(){col=color;pos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`varying vec3 col; varying vec3 pos;uniform float t; void main(){float d=length(pos.xz),age=t-.967-.033*d;
- float hot=smoothstep(0.,.047,age)*(1.-smoothstep(.04,.75+.14*sin(pos.x*3.+pos.z*2.),age));
- float a=smoothstep(0.,.029,age)*(1.-smoothstep(1.14,1.95,age));
- vec3 co=mix(vec3(.011,.008,.007),col*(1.03+.10*cos(pos.x*19.+pos.z*21.)),hot);gl_FragColor=vec4(co,a); ${endings}}`,uniforms,vertexColors:true,side:T.DoubleSide,forceSinglePass:true,transparent:true,depthWrite:false});
- let o=new T.Mesh(g,m);E.add(o);o.renderOrder=1;return o;})();
- // Fine motes are analytically located: the hanging dust pauses, and the late gold sand falls vertically.
- const dustN=276,dustSeed=Array.from({length:dustN},(_,i)=>({a:r(),b:r(),c:r(),d:r(),e:r(),h:r(),i})),
- dustPos=new Float32Array(dustN*3),dustProps=new Float32Array(dustN*4),dustG=new T.BufferGeometry();
- dustG.setAttribute('position',new T.BufferAttribute(dustPos,3).setUsage(T.DynamicDrawUsage));dustG.setAttribute('grain',new T.BufferAttribute(dustProps,4).setUsage(T.DynamicDrawUsage));
- const dustM=new T.ShaderMaterial({vertexShader:`attribute vec4 grain;varying vec4 G;void main(){G=grain;vec4 mv=modelViewMatrix*vec4(position,1.);
- gl_Position=projectionMatrix*mv;gl_PointSize=clamp(grain.x*1010./max(1.,-mv.z),1.,19.);}`,
- fragmentShader:`varying vec4 G;void main(){vec2 p=2.*gl_PointCoord-1.;float facet=abs(p.x)*.85+abs(p.y)*1.18;
- float core=1.-smoothstep(.28,.91,facet),a=core+.16*exp(-dot(p,p)*4.);
- vec3 col=mix(vec3(.37,.21,.021),vec3(1.48,.79,.141),G.z);
- gl_FragColor=vec4(col,a*G.y); ${endings}}`,depthWrite:false,transparent:true,blending:T.NormalBlending});
- const grainField=new T.Points(dustG,dustM);grainField.frustumCulled=false;grainField.renderOrder=4;E.add(grainField);
- function dust(t){
-  scarShape.visible=t>.968&&t<2.96;let count=0;
-  for(let h of dustSeed){
-   let x,y,z,size,alpha;
-   if(h.i<36){if(t>.945)continue;
-    let clock=Math.min(t,.70),hue=.27+.73*S(.50,.69,t),c=S(.792,.91,t);
-    x=(h.a-.5)*5.4+.05*Math.cos(h.e*TA+clock*.8);y=.55+2.92*h.b+.071*Math.sin(h.c*TA+clock*.9);z=(h.d-.5)*4.8+.04*Math.cos(h.b*TA+clock*.6);
-    x=mix(x,C.x,c);z=mix(z,C.z,c);y=mix(y,C.y,c);size=.021+h.e*.021;alpha=(.12+.33*h.h)*hue*(1-S(.83,.94,t));
-   }else{let j=(h.i-36)%N,cut=slit[j],begin=cut.birth+.045+.23*h.d,age=t-begin;if(age<0||age>1.66)continue;
-    let prog=(h.a-.5)*cut.length*.94,spread=.16+h.b*.24,raw=(1-h.h)*.34; 
-    x=cut.off.x+cut.d.x*prog+spread*Math.sin(h.e*TA);z=.33+cut.off.z+cut.d.z*prog+spread*Math.cos(h.e*TA);
-    y=1.88+cut.off.y+cut.d.y*prog+raw-(1.12+1.02*h.b)*age-(1.18+.48*h.c)*age*age;
-    size=.021+.058*h.e**2;alpha=S(0,.095,age)*(1-S(.86,1.56,age))*(.54+.43*h.c)*S(.012,.19,y);if(y<.01)continue;
-   }
-   if(alpha<.006)continue;
-   let dp=count*3,ap=count*4;dustPos[dp]=x;dustPos[dp+1]=y;dustPos[dp+2]=z;dustProps[ap]=size;dustProps[ap+1]=alpha;dustProps[ap+2]=h.c;count++;
-  }
-  grainField.visible=count>0;dustG.setDrawRange(0,count);dustG.attributes.position.needsUpdate=true;dustG.attributes.grain.needsUpdate=true;
- }
-
-// Delicate bloom is anisotropic: softness across each stroke only, no billboard globe.
- function sleeve(tab,isCut){
-  const steps=tab.steps,cols=2,p=new Float32Array(N*(steps+1)*6),uv=new Float32Array(N*(steps+1)*4),ids=new Float32Array(N*(steps+1)*2),idx=[];
-  for(let i=0,k=0;i<N;i++)for(let j=0;j<=steps;j++)for(let d=0;d<2;d++,k++){uv[k*2]=j/steps;uv[k*2+1]=d;ids[k]=i;if(j<steps&&!d)idx.push(k,k+1,k+2,k+2,k+1,k+3);}
-  let g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3).setUsage(T.DynamicDrawUsage));g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setAttribute('indexOfLine',new T.BufferAttribute(ids,1));g.setIndex(idx);
-  let m=shade(`void main(){float i=floor(lid+.5),d=abs(2.*p.y-1.),u=p.x,along=pow(max(0.,sin(3.14159*u)),.52);
-  float a,falloff=exp(-5.*d*d)*(1.-smoothstep(.71,1.,d));
-  ${isCut?`float age=t-.95-.08*i/11.;float k=smoothstep(-.008,.037,age)*(1.-smoothstep(.10,.29,age));
-  float sep=smoothstep(.11+.024*fract(i*.743),.32,age);
-  if(min(abs(p.x-(.34+.07*sin(i))),abs(p.x-(.66+.08*cos(i))))<sep*.088)discard;
-  a=.39*k*(i<3.?1.:.59);`:`float g=smoothstep(.5+.101*u,.595+.11*u,t);
-  float clock=t-clamp(t-.70,0.,.08);float mot=exp(-pow((u-fract(clock*(.75+.14*mod(i,3.))+.293*i))/.040,2.));
-  a=(.018+.12*g+.34*mot)*(.65+.35*pow(sin(3.14159*u),.3))*(1.-smoothstep(.885,.917,t));`}
-  gl_FragColor=vec4(vec3(1.32,.94,.28),falloff*along*a); ${endings}}`,{transparent:true,depthWrite:false,blending:T.AdditiveBlending,forceSinglePass:true});
-  let o=new T.Mesh(g,m);o.frustumCulled=false;o.renderOrder=3;E.add(o);return {o,g,p,tab,isCut,steps};}
- const threadSleeve=sleeve(thread,false),cutSleeve=sleeve(blades,true);
- const haloP=V(),haloD=V(),haloSide=V(),haloV=V(),X0=V(),X1=V();
- function centerOf(tab,i,j,out){let k=(i*(tab.steps+1)+j)*tab.cols*3,opp=(tab.sides>>1)*3;out.set((tab.p[k]+tab.p[k+opp])*.5,(tab.p[k+1]+tab.p[k+opp+1])*.5,(tab.p[k+2]+tab.p[k+opp+2])*.5);return out;}
- function traceSleeve(s,t){
-  let tab=s.tab;s.o.visible=tab.o.visible;if(!s.o.visible)return;
-  for(let i=0;i<N;i++){let h=slit[i],age=t-h.birth;
-   for(let j=0;j<=s.steps;j++){let u=j/s.steps;centerOf(tab,i,j,haloP);
-    centerOf(tab,i,Math.max(0,j-1),X0);centerOf(tab,i,Math.min(s.steps,j+1),X1);haloD.subVectors(X1,X0);haloV.subVectors(camera.position,haloP);
-    haloSide.crossVectors(haloD,haloV).normalize();
-    let w=s.isCut?h.radius*(i<3?3.2:2.7)*Math.sin(pi*u)**.84*S(-.008,.037,age)*(1-S(.12,.35,age)):(.057+.047*S(.51,.68,t))*(.46+.54*Math.sin(pi*u)**.35)*(1-S(.88,.917,t));
-    for(let d=0;d<2;d++){let k=((i*(s.steps+1)+j)*2+d)*3,sg=d?1:-1;s.p[k]=haloP.x+w*sg*haloSide.x;s.p[k+1]=haloP.y+w*sg*haloSide.y;s.p[k+2]=haloP.z+w*sg*haloSide.z;}
-   }
-  }s.g.attributes.position.needsUpdate=true;
- }
-
-const knot=new T.Mesh(new T.OctahedronGeometry(1),new T.MeshBasicMaterial({color:new T.Color(0xffe9a8).multiplyScalar(1.30)}));
- E.add(knot);knot.name='Mắt gút trước nhát cắt';knot.rotation.z=-.46;
- function lockKnot(t){let k=S(.86,.901,t)*(1-S(.95,.983,t));knot.visible=k>.003;if(knot.visible){knot.position.copy(C).addScaledVector(back,.36);knot.scale.set(.032*k,.083*k,.029*k);}}
-
-function poses(t){
-  let k=S(.493,.69,t)*(1-S(1.22,1.82,t)),cl=S(.67,.82,t)*(1-S(1.18,1.60,t)),hit=S(.95,1.04,t)*(1-S(1.08,1.69,t)),drop=S(.96,1.15,t)*(1-S(1.32,1.85,t));
-  caster.pose({vaiT:[-.7-.78*k,.20-.24*k,-.13*k],khuyuT:.12+1.02*k,vaiP:[-.13,.40+.2*k,.4],khuyuP:.16,van:-.19*k,cui:-.037*k,cuiDau:.09*k,nghieng:.025*cl});
-  let notice=S(.62,.74,t)*(1-S(.83,.90,t)),brace=S(.78,.89,t)*(1-S(.91,.96,t));
-  target.pose({cuiDau:.11*notice-.035*brace,cui:-.45*hit+.025*brace,nghieng:-.12*hit,vaiP:[-.15+.33*hit,.15+.32*hit],vaiT:[-.14-.32*hit,.14+.3*hit],y:-.12*drop,duiP:-.3*drop,goiP:.58*drop,duiT:-.18*drop,goiT:.44*drop});C.copy(target.worldChest());
- }
- function update(t){poses(t);uniforms.t.value=t;lamp(t);membranes(t);handDetail(t);dust(t);lockKnot(t);
-  let ww=S(.50,.70,t);camera.getWorldPosition(eye);camera.getWorldDirection(camDir);const H=renderer?.getDrawingBufferSize?renderer.getDrawingBufferSize(buf).y:720;const depthToWide=3.90*Math.tan(camera.fov*pi/360)/Math.max(1,H);thread.o.visible=t<.917;
-  if(thread.o.visible)for(const h of strands)for(let j=0;j<=J;j++){let u=j/J;pt(h,u,t,P);pt(h,Math.max(0,u-.015),t,a1);pt(h,Math.min(1,u+.015),t,a2);D.subVectors(a2,a1).normalize();if(D.lengthSq()<.1)D.subVectors(h.b,h.a).normalize();
-   const phys=.019+.012*ww,ideal=DEP.subVectors(P,eye).dot(camDir)*depthToWide;
-   const rr=mix(phys,Math.max(.016,Math.min(.048,ideal)),ww); // 3–4 px cylindrical core at the audited 720p game distances; never expands without limit at remote zoom.
-   ring(thread,h.i,j,P,D,rr*(.18+.82*Math.sin(pi*u)**.21)*(1-S(.872,.919,t)),.94,h.phase);}
-  thread.g.attributes.position.needsUpdate=true;blades.o.visible=t>=.95&&t<1.46;
-  if(blades.o.visible)for(let i=0;i<N;i++){let h=slit[i],age=t-h.birth,k=S(-.008,.037,age),fade=1-S(.095,.41,age),spread=k*(1+.052*S(.04,.24,age)),L=h.length*spread,rad=h.radius*k*fade;
-   for(let j=0;j<=blades.steps;j++){let u=j/blades.steps;P.copy(C).addScaledVector(back,.34).add(h.off).addScaledVector(h.d,((u-.5)*L+(i%2?1:-1)*.34*S(.03,.39,age))*(1-.38*S(.09,.38,age)));// Taut cuts relax to separated, sagging lengths of spun metal; not a star simply fading out.
-    const recoil=S(.125+.014*Math.sin(i),.345,age),g1=.34+.07*Math.sin(i),g2=.66+.08*Math.cos(i);
-    const piece=u<g1?-1:u>g2?1:0,lo=piece<0?0:piece>0?g2:g1,hi=piece<0?g1:piece>0?1:g2,phase=sat((u-lo)/(hi-lo));
-    P.addScaledVector(h.d,piece*.26*recoil);
-    P.y-=recoil*(.09+.23*Math.sin(pi*phase))*(.70+.52*Math.cos(1.7*i)**2);
-    P.x+=recoil*.052*Math.sin(pi*phase*1.5+i);
-    ring(blades,i,j,P,h.d,rad*Math.pow(Math.sin(pi*u),1.85),.64,h.delay*15);}
-  }blades.g.attributes.position.needsUpdate=true;traceSleeve(threadSleeve,t);traceSleeve(cutSleeve,t);
- }
- return {update,dispose(){
-  // Includes equipment parented outside E, and shared geometry/material only once.
-  const owned=new Set();for(const node of [sword,seal,E]){node.traverse(o=>{if(o.geometry)owned.add(o.geometry);if(o.isLight)owned.add(o);for(const m of [].concat(o.material||[]))owned.add(m);});node.removeFromParent();}
-  for(const item of owned)item.dispose?.();caster.pose();target.pose();
- }};
+ function stop(){G.children.forEach(o=>{if(!o.isLight)o.visible=false});lantern.intensity=secondary.intensity=0;caster.pose();target.pose();sword.visible=seal.visible=false}
+ return {update(t){
+   if(t>=2.998){stop();return}
+   poses(t);U.t.value=t;handDetail(t);sword.visible=seal.visible=t<1.115;
+   buildHarps(t);anchors(t);buildCuts(t);lighting(t);floorWash.visible=t<1.40;scars.o.visible=t>.98&&t<2.998;dust(t);
+ },dispose(){stop();const owned=new Set();for(let n of [G,sword,seal]){n.traverse(o=>{if(o.geometry)owned.add(o.geometry);if(o.material)owned.add(o.material);if(o.isInstancedMesh||o.isLight)o.dispose?.()});n.removeFromParent()};owned.forEach(o=>o.dispose());caster.pose();target.pose()}}
 }
