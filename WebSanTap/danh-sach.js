@@ -143,7 +143,7 @@ export default [
   "ten": "Triều Sinh Nguyệt Lạc",
   "nguoi": "Giang Tịch Dao",
   "he": "Thuỷ",
-  "loai": "Chiêu Q",
+  "loai": "Chiêu cuối Q",
   "giay": 6,
   "moTa": "Biển rút trước khi biển tới; trăng ở trong ngọn triều và còn lại trên mặt hồ.",
   "tinhTrang": "dat",
