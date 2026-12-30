@@ -10,5 +10,93 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 0,
   "anh": true
+ },
+ {
+  "id": "kim-o-truc-nhat",
+  "ten": "Kim Ô Trục Nhật · Lạc Nhật",
+  "nguoi": "Hạ Chước Hoa",
+  "he": "Hoả",
+  "loai": "Chiêu E",
+  "giay": 4.5,
+  "moTa": "Cánh ô ba chân đuổi mặt trời, rồi mang cả vầng nhật lạc xuống mũi thương.",
+  "tinhTrang": "dat",
+  "thuTu": 1,
+  "cao": 5,
+  "anh": true
+ },
+ {
+  "id": "nhat-thiem-quy-sao",
+  "ten": "Nhất Thiểm · Quy Sao",
+  "nguoi": "Lục Kinh Trập",
+  "he": "Lôi",
+  "loai": "Chiêu E",
+  "giay": 3,
+  "moTa": "Một lần lóe, ba dấu kiếm còn ngủ. Đao chạm miệng vỏ, sấm mới tới.",
+  "tinhTrang": "dat",
+  "thuTu": 2,
+  "anh": true
+ },
+ {
+  "id": "thu-ty",
+  "ten": "Thu Ty",
+  "nguoi": "Thẩm Vô Phong",
+  "he": "Kim",
+  "loai": "Chiêu E",
+  "giay": 3,
+  "moTa": "Khi hai ngón tay khép lại, mười hai sợi kim ty bỏ lại trong không khí cùng kéo về một điểm.",
+  "tinhTrang": "chua",
+  "thuTu": 3,
+  "ghiChu": "Lưới tơ còn thưa, nhát cắt còn nhỏ. MM đang làm lại.",
+  "anh": true
+ },
+ {
+  "id": "kinh-thuy-phan-nguyet",
+  "ten": "Kính Thuỷ · Phản Nguyệt",
+  "nguoi": "Giang Tịch Dao",
+  "he": "Thuỷ",
+  "loai": "Chiêu E",
+  "giay": 3.6,
+  "moTa": "Nàng đưa cho nhát chém một mặt hồ; lưỡi trăng bước ra từ bóng địch trong nước.",
+  "tinhTrang": "dat",
+  "thuTu": 4,
+  "anh": true
+ },
+ {
+  "id": "huyen-thach",
+  "ten": "Huyền Thạch",
+  "nguoi": "Thạch Trấn Nhạc",
+  "he": "Thổ",
+  "loai": "Chiêu E",
+  "giay": 5.05,
+  "moTa": "Một ngọn núi vừa rời khỏi mặt đất. Trong chớp mắt trước khi rơi, cả bụi cũng nín thở.",
+  "tinhTrang": "dat",
+  "thuTu": 5,
+  "cao": 8,
+  "anh": true
+ },
+ {
+  "id": "doan-huyen",
+  "ten": "Đoạn Huyền",
+  "nguoi": "Cố Hàn Y",
+  "he": "Băng",
+  "loai": "Chiêu E",
+  "giay": 4.5,
+  "moTa": "Nàng dứt đứt một dây đàn; tiếng đứt đông cứng thành một triều băng.",
+  "tinhTrang": "dat",
+  "thuTu": 6,
+  "anh": true
+ },
+ {
+  "id": "tu-phong",
+  "ten": "Tụ Phong",
+  "nguoi": "Phó Du Vân",
+  "he": "Phong",
+  "loai": "Chiêu E",
+  "giay": 3,
+  "moTa": "Khép quạt, gió mượn sắc của một đốm lửa rồi trả lại bằng cả một vành lửa.",
+  "tinhTrang": "chua",
+  "thuTu": 8,
+  "ghiChu": "Dải gió còn thưa và cứng. MM đang làm lại.",
+  "anh": true
  }
 ];

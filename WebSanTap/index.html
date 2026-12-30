@@ -15,7 +15,7 @@ h1,h2{font-family:Philosopher,serif;margin:0;line-height:1.1;font-weight:700}
 #cc button{height:40px;padding:0 13px;background:var(--nen);border:1px solid var(--vien);border-radius:8px;font-size:14px}#cc button:hover,#cc button.bat{background:#ece6d8;color:#14161b}
 #day{position:fixed;left:0;right:0;bottom:0;padding:0 12px 14px;display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none}
 #day>*{pointer-events:auto}
-#thanh{display:flex;gap:7px}
+#thanh{display:flex;gap:7px;align-items:center}.bo{width:34px;height:70px;border-radius:10px;background:var(--nen);border:1px solid var(--vien);font-size:22px}.bo:hover{background:#ece6d8;color:#14161b}#boso{font-size:12px;color:var(--mo);height:15px;margin:-4px 0 -8px;pointer-events:none;text-shadow:0 1px 4px #000}
 .o{position:relative;width:70px;height:70px;border-radius:10px;background:#1b1e25 center/cover;border:1px solid var(--vien);overflow:hidden;transition:transform .12s}
 .o:hover{transform:translateY(-3px)}.o.dang{border-color:var(--mau,#fff);box-shadow:0 0 0 1px var(--mau,#fff)}
 .o b{position:absolute;left:5px;top:3px;font-size:12px;font-weight:600;text-shadow:0 0 4px #000,0 0 4px #000}
@@ -27,7 +27,7 @@ h1,h2{font-family:Philosopher,serif;margin:0;line-height:1.1;font-weight:700}
 #bang{position:fixed;inset:0;background:rgba(11,13,17,.93);display:none;flex-direction:column;padding:18px clamp(14px,4vw,52px);z-index:5}#bang.hien{display:flex}
 #bang header{display:flex;align-items:center;gap:14px;justify-content:space-between}#bang h2{font-size:30px}#bang .dong{height:44px;padding:0 16px;border:1px solid var(--vien);border-radius:8px}
 #loc{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#loc button{height:36px;padding:0 13px;border-radius:18px;border:1px solid var(--vien);font-size:14px}#loc button.bat{background:var(--ink);color:#14161b}
-#luoi{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;align-content:start;flex:1;padding:2px 2px 20px;touch-action:pan-y}
+#luoi{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;align-content:start;grid-auto-rows:max-content;flex:1;padding:2px 2px 20px;touch-action:pan-y}
 .the{display:flex;flex-direction:column;background:#1a1d24;border-radius:10px;overflow:hidden;text-align:left}
 .the .anh{aspect-ratio:16/10;background:#22262e center/cover;width:100%}.the .chu{padding:9px 11px 11px;flex:1;display:flex;flex-direction:column;gap:3px}
 .the strong{font-family:Philosopher,serif;font-size:18px;line-height:1.15}.the small{color:var(--mo);font-size:13px}.the .chua{color:#f0a48f}
@@ -38,15 +38,15 @@ h1,h2{font-family:Philosopher,serif;margin:0;line-height:1.1;font-weight:700}
 #cho{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#151820;z-index:9;transition:opacity .5s}#cho.xong{opacity:0;pointer-events:none}#cho p{color:var(--mo)}
 @media(pointer:coarse){#can{display:block}#meo,#so{display:none}}
 @media(max-width:900px){#meo,#so{display:none}}
-@media(max-width:700px){.o{width:calc((92vw - 21px)/4);height:62px}#thanh{flex-wrap:wrap;justify-content:center;width:94vw}#can{bottom:158px;left:14px}#tin h1{font-size:22px}#tin p{display:none}#cc{max-width:42vw}#cc button{height:38px;padding:0 9px;font-size:13px}}
+@media(max-width:700px){.o{width:calc((92vw - 21px)/4);height:62px}.bo{order:9;width:calc((92vw - 7px)/2);height:36px}#thanh{flex-wrap:wrap;justify-content:center;width:94vw}#can{bottom:216px;left:14px}#tin h1{font-size:22px}#tin p{display:none}#cc{max-width:42vw}#cc button{height:38px;padding:0 9px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="Sân tập 3D"></canvas>
 <div id="tin"><h1>Sân tập</h1><div class="phu"></div><p>Bấm một ô bên dưới để ra chiêu.</p></div>
 <div id="cc"><button id="bBang">Bảng chiêu (B)</button><button id="bCham">Tốc độ 1x</button><button id="bDung">Dừng (P)</button><button id="bLai">Đánh lại (R)</button><button id="bLap">Lặp</button></div>
 <div id="can"><i></i></div>
-<div id="day"><div id="tua"><input type="range" id="thoi" min="0" max="1" step="0.001" value="0" aria-label="Tua chiêu"><output></output></div><div id="thanh"></div></div>
-<div id="meo">WASD đi, Shift chạy, Space nhảy. Kéo chuột xoay 360 độ, lăn để phóng to. Phím 1 đến 8 ra chiêu.</div><div id="so"></div>
+<div id="day"><div id="tua"><input type="range" id="thoi" min="0" max="1" step="0.001" value="0" aria-label="Tua chiêu"><output></output></div><div id="boso"></div><div id="thanh"></div></div>
+<div id="meo">WASD đi, Shift chạy, Space nhảy. Kéo chuột xoay 360 độ, lăn để phóng to. Phím 1 đến 8 ra chiêu, Q và E đổi bộ.</div><div id="so"></div>
 <div id="bang" role="dialog" aria-label="Bảng chiêu"><header><h2>Bảng chiêu</h2><button class="dong" id="bDong">Đóng</button></header><div id="loc"></div><div id="luoi"></div></div>
 <div id="cho"><h1>Sân tập chiêu thức</h1><p>Đang dựng sân…</p></div>
 <script type="module" src="./san.js"></script>
