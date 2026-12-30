@@ -31,5 +31,10 @@
 "trong-dia-tram-son":{"tinhTrang": "dat", "thuTu": 36, "loai": "Lĩnh vực", "cao": 6.0},
 "kho-vinh-dong-mach":{"tinhTrang": "dat", "thuTu": 37, "loai": "Lĩnh vực", "cao": 6.0},
 "tinh-kim-tuyet-tuyen":{"tinhTrang": "dat", "thuTu": 34, "loai": "Lĩnh vực", "cao": 6.0},
-"nhien-nguyen-nghich-menh-kinh":{"tinhTrang": "dat", "thuTu": 46, "loai": "Công pháp", "cao": -1.0}
+"nhien-nguyen-nghich-menh-kinh":{"tinhTrang": "dat", "thuTu": 46, "loai": "Công pháp", "cao": -1.0},
+"luu-phien-ta-an":{"tinhTrang": "dat", "thuTu": 58, "loai": "Pháp bảo", "cao": 4.0},
+"dang-xa-tu-moc":{"tinhTrang": "dat", "thuTu": 57, "loai": "Pháp bảo", "cao": 4.0},
+"chuoc-dinh-tru-hoa":{"tinhTrang": "dat", "thuTu": 51, "loai": "Pháp bảo", "cao": 4.0},
+"co-sao-dan-set":{"tinhTrang": "dat", "thuTu": 52, "loai": "Pháp bảo", "cao": 3.0},
+"thoi-bac-det-khung":{"tinhTrang": "dat", "thuTu": 53, "loai": "Pháp bảo", "cao": 4.0}
 }

@@ -332,7 +332,7 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 34,
   "cao": 6,
-  "anh": false
+  "anh": true
  },
  {
   "id": "trong-dia-tram-son",
@@ -358,7 +358,7 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 37,
   "cao": 6,
-  "anh": false
+  "anh": true
  },
  {
   "id": "thuan-nghich-phong-hanh",
@@ -408,7 +408,72 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 46,
   "cao": -1,
-  "anh": false
+  "anh": true
+ },
+ {
+  "id": "chuoc-dinh-tru-hoa",
+  "ten": "Chước Đinh Trụ Hoả",
+  "nguoi": "Hạ Chước Hoa",
+  "he": "Hoả",
+  "loai": "Pháp bảo",
+  "giay": 5.8,
+  "moTa": "Nàng đóng trái tim mình xuống giữa sân, rồi tay không dồn kẻ thù về phía nó.",
+  "tinhTrang": "dat",
+  "thuTu": 51,
+  "cao": 4,
+  "anh": true
+ },
+ {
+  "id": "co-sao-dan-set",
+  "ten": "Cô Sao Dẫn Sét",
+  "nguoi": "Lục Kinh Trập",
+  "he": "Lôi",
+  "loai": "Pháp bảo",
+  "giay": 5,
+  "moTa": "Hắn ném đi vỏ đao, thứ duy nhất giữ được cơn giông, rồi phải mang lưỡi đao chạy về với nó.",
+  "tinhTrang": "dat",
+  "thuTu": 52,
+  "cao": 3,
+  "anh": true
+ },
+ {
+  "id": "thoi-bac-det-khung",
+  "ten": "Thoi Bạc Dệt Khung",
+  "nguoi": "Thẩm Vô Phong",
+  "he": "Kim",
+  "loai": "Pháp bảo",
+  "giay": 5,
+  "moTa": "Kiếm là con thoi, hắn là sợi chỉ. Hắn chỉ đi dạo quanh kẻ thù, và tấm vải dệt xong lúc nào không ai biết.",
+  "tinhTrang": "dat",
+  "thuTu": 53,
+  "cao": 4,
+  "anh": true
+ },
+ {
+  "id": "dang-xa-tu-moc",
+  "ten": "Đằng Xà Tự Mộc",
+  "nguoi": "Liễu Thanh Ngâm",
+  "he": "Mộc",
+  "loai": "Pháp bảo",
+  "giay": 5,
+  "moTa": "Cây roi vốn là một cành liễu. Trả nó về đất, nó nhớ ra mình từng sống.",
+  "tinhTrang": "dat",
+  "thuTu": 57,
+  "cao": 4,
+  "anh": true
+ },
+ {
+  "id": "luu-phien-ta-an",
+  "ten": "Lưu Phiến Tá Ấn",
+  "nguoi": "Phó Du Vân",
+  "he": "Phong",
+  "loai": "Pháp bảo",
+  "giay": 4.8,
+  "moTa": "Chiếc quạt là cái chợ của gió: ai gửi màu gì, nó phát màu đó cho mọi người.",
+  "tinhTrang": "dat",
+  "thuTu": 58,
+  "cao": 4,
+  "anh": true
  },
  {
   "id": "cau-lua-nuot-hon",
