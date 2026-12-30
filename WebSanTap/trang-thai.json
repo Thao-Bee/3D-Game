@@ -10,12 +10,16 @@
 "nay-mam":{"tinhTrang": "dat", "thuTu": 7, "loai": "Chiêu E"},
 "thien-ti-kiem-tran":{"tinhTrang": "dat", "thuTu": 13, "loai": "Chiêu cuối Q", "cao": 7.0},
 "kinh-trap-thien-loi":{"tinhTrang": "dat", "thuTu": 12, "loai": "Chiêu cuối Q", "cao": 10.0},
-"nhat-thuc":{"tinhTrang": "chua", "thuTu": 11, "loai": "Chiêu cuối Q", "cao": 8.0, "ghiChu": "Mặt trời và nhật thực đẹp, nhưng vụ nổ sau đó còn giống khối nhựa. MM đang sửa."},
+"nhat-thuc":{"tinhTrang": "dat", "thuTu": 11, "loai": "Chiêu cuối Q", "cao": 8.0},
 "huyen-nhac-tran-the":{"tinhTrang": "dat", "thuTu": 15, "loai": "Chiêu cuối Q", "cao": 15.0},
 "nhat-niem-xuan-thu":{"tinhTrang": "dat", "thuTu": 17, "loai": "Chiêu cuối Q", "cao": 12.0},
 "phu-van-dai-mong":{"tinhTrang": "chua", "thuTu": 18, "loai": "Chiêu cuối Q", "cao": 8.0, "ghiChu": "Mây và lốc còn nhỏ, chưa ra khí thế chiêu cuối. MM đang sửa."},
 "trieu-sinh-nguyet-lac":{"tinhTrang": "chua", "thuTu": 14, "loai": "Chiêu cuối Q", "cao": 8.0, "ghiChu": "Trăng còn thô, sóng che người đánh. MM đang sửa."},
 "van-lai-cau-tich":{"tinhTrang": "dat", "thuTu": 16, "loai": "Chiêu cuối Q", "cao": 3.0},
 "tam-tuc-ham-chuc":{"tinhTrang": "dat", "thuTu": 21, "loai": "Chiêu vũ khí", "cao": 5.0},
-"that-tuyet-doan-truong-khuc":{"tinhTrang": "dat", "thuTu": 24, "loai": "Chiêu vũ khí", "cao": 2.0}
+"that-tuyet-doan-truong-khuc":{"tinhTrang": "dat", "thuTu": 24, "loai": "Chiêu vũ khí", "cao": 2.0},
+"long-loi-pha-sao":{"tinhTrang": "dat", "thuTu": 22, "loai": "Chiêu vũ khí", "cao": 3.0},
+"song-nguyet-tram-giang":{"tinhTrang": "dat", "thuTu": 25, "loai": "Chiêu vũ khí", "cao": 3.0},
+"dai-nhat-phan-thien-kinh":{"tinhTrang": "dat", "thuTu": 41, "loai": "Công pháp", "cao": -3.0},
+"phu-sinh-nhat-phien":{"tinhTrang": "dat", "thuTu": 26, "loai": "Chiêu vũ khí", "cao": 3.0}
 }

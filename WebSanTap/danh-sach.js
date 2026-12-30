@@ -107,10 +107,9 @@ export default [
   "loai": "Chiêu cuối Q",
   "giay": 5,
   "moTa": "Một mặt trời co thành mắt đen trên mũi thương. Ánh sáng chạy qua sân trước khi lửa kịp trở về.",
-  "tinhTrang": "chua",
+  "tinhTrang": "dat",
   "thuTu": 11,
   "cao": 8,
-  "ghiChu": "Mặt trời và nhật thực đẹp, nhưng vụ nổ sau đó còn giống khối nhựa. MM đang sửa.",
   "anh": true
  },
  {
@@ -220,6 +219,19 @@ export default [
   "anh": true
  },
  {
+  "id": "long-loi-pha-sao",
+  "ten": "Long Lôi Phá Sao",
+  "nguoi": "Lục Kinh Trập",
+  "he": "Lôi",
+  "loai": "Chiêu vũ khí",
+  "giay": 4,
+  "moTa": "Một tia thiên kiếp hóa lôi giao trong vỏ đao; chạy qua mọi địch, thu vào vỏ rồi cạch một tiếng khiến các dấu sét nổ lần nữa.",
+  "tinhTrang": "dat",
+  "thuTu": 22,
+  "cao": 3,
+  "anh": true
+ },
+ {
   "id": "that-tuyet-doan-truong-khuc",
   "ten": "Thất Tuyết Đoạn Trường Khúc",
   "nguoi": "Cố Hàn Y",
@@ -230,6 +242,45 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 24,
   "cao": 2,
+  "anh": true
+ },
+ {
+  "id": "song-nguyet-tram-giang",
+  "ten": "Song Nguyệt Trầm Giang",
+  "nguoi": "Song nhận",
+  "he": "Thuỷ",
+  "loai": "Chiêu vũ khí",
+  "giay": 4.5,
+  "moTa": "Hai lưỡi nhận biến thành trăng trên trời và trăng dưới nước, kéo con rối vào cuộc gặp gỡ.",
+  "tinhTrang": "dat",
+  "thuTu": 25,
+  "cao": 3,
+  "anh": true
+ },
+ {
+  "id": "phu-sinh-nhat-phien",
+  "ten": "Phù Sinh Nhất Phiến",
+  "nguoi": "Phó Du Vân",
+  "he": "Phong",
+  "loai": "Chiêu vũ khí",
+  "giay": 4,
+  "moTa": "Một nét quạt, dãy núi trên giấy bước xuống sân. Mực tan, chỉ còn hạc giấy.",
+  "tinhTrang": "dat",
+  "thuTu": 26,
+  "cao": 3,
+  "anh": true
+ },
+ {
+  "id": "dai-nhat-phan-thien-kinh",
+  "ten": "Đại Nhật Phần Thiên Kinh",
+  "nguoi": "Người luyện Hỏa",
+  "he": "Hoả",
+  "loai": "Công pháp",
+  "giay": 6,
+  "moTa": "Lửa thô quanh tay chân thu vào kinh mạch vàng, kết một mặt trời trong ngực, nhật luân tịnh thu vào gáy.",
+  "tinhTrang": "dat",
+  "thuTu": 41,
+  "cao": -3,
   "anh": true
  },
  {
