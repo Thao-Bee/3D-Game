@@ -51,7 +51,7 @@ namespace TuTien.Vfx
                 case "Lôi/marker_pop":
                 {
                     // Sét nổ từ trong ra trên từng mục tiêu
-                    r.Add(White.Star(0, 0.12f, 0, 1.6f, 1.8f)).Add(F.Glow(0, 0.18f, 0, 2.2f, 1.2f));
+                    r.Add(White.Star(0, 0.12f, 0, 1.6f, 1.1f)).Add(F.Glow(0, 0.18f, 0, 2.2f, 0.5f));
                     var rad = F.Arcs(0, 0.30f, 9, 0, 1.15f, 0.05f, 45); rad.ScaleTo = 1.5f; r.Add(rad);
                     for (int i = 0; i < 4; i++)
                     {
@@ -147,11 +147,11 @@ namespace TuTien.Vfx
             r.Add(F.Gather(0.2f, s - 0.2f, 200, tip, 5f, 0.028f)).Add(F.Arcs(0.3f, s - 0.3f, 10, new float3(0, 1.3f, 0), 1.2f, 0.022f));
             var charge = White.Glow(0.3f, s - 0.3f, tip, 0.2f, 1.4f); charge.P2.w = 0.9f; charge.FadeIn = 1.0f; r.Add(charge);
             // Cột sét rơi xuống mũi đao
-            r.Screen(new VfxScreen { Delay = s, Life = 0.42f, FadeOut = 0.22f, Desaturate = 1f, Contrast = 0.9f, Flash = 0.12f });
-            r.Add(White.Bolt(s, 0.34f, new float3(0, H, 0), tip, 0.75f, 0.9f, 8, 5f, 34));
+            r.Screen(new VfxScreen { Delay = s, Life = 0.20f, FadeOut = 0.12f, Desaturate = 0.9f, Contrast = 0.5f });
+            var main = White.Bolt(s, 0.34f, new float3(0, H, 0), tip, 0.42f, 0.9f, 8, 5f, 34); main.Glow = 0.8f; r.Add(main);
             r.Add(F.Bolt(s, 0.42f, new float3(0.6f, H, 0.4f), tip, 0.28f, 1.3f, 8, 4f, 26)).Add(F.Bolt(s + 0.02f, 0.40f, new float3(-0.7f, H, -0.3f), tip, 0.24f, 1.5f, 8, 4f, 30));
-            r.Add(F.Column(s, 0.22f, new float3(0, 1.5f, 0.2f), 0.5f, 0.9f, H, 5, -4f));
-            r.Add(White.Star(s, 0.3f, tip, 3.0f, 1.2f)).Add(F.Glow(s, 0.4f, tip, 4f, 0.7f));
+            var core = F.Column(s, 0.22f, new float3(0, 1.5f, 0.2f), 0.5f, 0.9f, H, 5, -4f); core.Opacity = 0.35f; r.Add(core);
+            r.Add(White.Star(s, 0.3f, tip, 3.0f, 0.6f)).Add(F.Glow(s, 0.4f, tip, 4f, 0.25f));
             r.Add(F.GroundBolts(s + 0.03f, 0.55f, 30, 0.6f, 14f, 0.10f, 0.9f)).Add(F.GroundBolts(s + 0.10f, 0.5f, 24, 0.6f, 9f, 0.05f, 0.7f));
             r.Add(F.Ring(s + 0.02f, 0.5f, 14f, 0.12f, 0.7f)).Add(F.Crack(s + 0.02f, 3.6f, 0, 6.5f, 13, 0.018f)).Add(F.Warp(s, 0.4f, tip, 9f, 0.16f));
             r.Add(F.Burst(s, 0.8f, 420, tip, 22, 0.045f, 1, 8)).Add(F.Arcs(s + 0.1f, 1.4f, 10, new float3(0, 1.3f, 0), 1.6f, 0.03f));
@@ -159,8 +159,8 @@ namespace TuTien.Vfx
             r.Add(Fx.Khoi.Smoke(s + 0.2f, 2.0f, 26, new float3(0, 0.3f, 0), 2.5f, 1.6f, 1.6f, 1.6f, 0.5f));
             // Mây rách, một vạt nắng rọi xuống
             var sunray = new Fx(new float3(1.5f, 1.25f, 0.85f), new float3(0.8f, 0.62f, 0.36f), new float3(0.3f, 0.2f, 0.1f));
-            var ray = sunray.Column(s + 0.7f, 1.8f, new float3(1.5f, 0, 2f), 2.6f, 1.2f, H + 2, 5, -0.05f); ray.Opacity = 0.35f; ray.FadeIn = 0.5f; ray.Euler = new float3(8, 0, 10); r.Add(ray);
-            r.Light(0.3f, s - 0.3f, tip, F.Body * 0.7f * 2.5f, 10).Light(s, 0.5f, tip + new float3(0, 1, 0), F.Hot * 3.2f, 22).Shake(s + 4f / 60f, 0.7f, 1.2f);
+            var ray = sunray.Column(s + 0.7f, 1.8f, new float3(1.5f, 0, 2f), 2.6f, 1.2f, H + 2, 5, -0.05f); ray.Opacity = 0.11f; ray.FadeIn = 0.6f; ray.FadeOut = 0.7f; ray.P0 = new float4(7f, 0.22f, 0.02f, 0.03f); ray.P1.x = 0; ray.P2.x = 0.45f; ray.P2.y = 0.35f; ray.Euler = new float3(8, 0, 10); r.Add(ray);
+            r.Light(0.3f, s - 0.3f, tip, F.Body * 0.7f * 2.5f, 10).Light(s, 0.5f, tip + new float3(0, 1, 0), F.Body * 4f, 22).Shake(s + 4f / 60f, 0.7f, 1.2f);
         }
     }
 }

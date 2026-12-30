@@ -116,7 +116,7 @@ namespace TuTien.Vfx
             Shader.SetGlobalVectorArray(LightCol, lightCol);
             Shader.SetGlobalFloat(WorldDim, dim);
             Dim = dim; Shake = shake;
-            if (grade != null) { grade.postExposure.value = flash * 1.6f; grade.saturation.value = -100f * desat; grade.contrast.value = 60f * contrast; }
+            if (grade != null) { grade.postExposure.value = flash * 0.6f; grade.saturation.value = -100f * desat; grade.contrast.value = 35f * contrast; }
         }
 
         void AddLight(float3 pos, float3 col, float radius, ref int count)

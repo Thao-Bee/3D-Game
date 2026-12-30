@@ -87,7 +87,8 @@ float4 Frag(V2F i) : SV_Target
         a = beam * (0.55 + 0.75 * n.b) * (1 - smoothstep(0.35, 1, t));
         x = beam * 1.5;
     }
-    a *= vfade * SoftFade(i.posCS, i.uv.w);
+    // Vách lửa sát ống kính tan đi, để máy quay lọt vào trong không bị phủ màu cả màn hình
+    a *= vfade * SoftFade(i.posCS, i.uv.w) * smoothstep(1.0, 4.5, i.uv.w);
     clip(a - 0.002);
     return VfxOut(Ramp(x), a);
 }

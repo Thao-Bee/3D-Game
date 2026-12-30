@@ -33,7 +33,7 @@ namespace TuTien.EditorTools
             var camGo = new GameObject("Máy quay") { tag = "MainCamera" };
             camGo.transform.SetPositionAndRotation(new Vector3(0, 3.4f, -9.2f), Quaternion.Euler(20, 0, 0));
             var cam = camGo.AddComponent<Camera>();
-            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.030f, 0.040f, 0.070f).gamma;
+            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.007f, 0.009f, 0.017f).gamma;
             cam.fieldOfView = 50; cam.nearClipPlane = 0.1f; cam.farClipPlane = 200; cam.allowHDR = true;
             camGo.AddComponent<AudioListener>();
             var data = cam.GetUniversalAdditionalCameraData();

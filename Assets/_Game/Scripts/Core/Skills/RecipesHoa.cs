@@ -85,7 +85,7 @@ namespace TuTien.Vfx
 
         static void Slam(VfxRecipe r, Fx F, float t, float3 at, float radius, float power)
         {
-            var ring = F.Ring(t, 0.55f, radius * 1.35f, 0.42f); ring.Pos += at; ring.Glow = 1.7f; r.Add(ring);
+            var ring = F.Ring(t, 0.55f, radius * 1.35f, 0.20f); ring.Pos += at; ring.Glow = 1.0f; r.Add(ring);
             r.Add(F.Crack(t, 3.4f, at, radius * 0.95f, 9, 0.035f));
             r.Add(Fx.Hoa.Ground(t, 3.6f, at, radius * 1.1f, 1.2f, 0.85f, 1.1f));
             r.Add(F.Fire(t, 0.75f, 26 + (int)(16 * power), at + new float3(0, 0.3f, 0), radius * 0.3f, radius * 2.4f, 2.6f, 0.45f + radius * 0.16f, 0.5f));
@@ -96,7 +96,7 @@ namespace TuTien.Vfx
             r.Add(Fx.Hoa.Debris(t, 1.5f, (int)(22 * power + 6), at, VfxMesh.Rock, 1, radius * 0.5f, 5.5f, 3.2f, 0.20f, Ash, 0.4f));
             r.Add(Fx.Khoi.Smoke(t + 0.08f, 1.3f, 22, at + new float3(0, 0.3f, 0), radius * 0.7f, 1.8f, 1.6f, 1.2f * power + 0.5f, 0.7f));
             r.Add(F.Warp(t, 0.35f, at + new float3(0, 0.6f, 0), radius * 1.6f, 0.12f));
-            r.Light(t, 0.6f, at + new float3(0, 1.2f, 0), F.Body * 0.55f * (5 + 6 * power), radius * 3.2f).Shake(t, 0.3f + power * 0.2f, 0.4f + power * 0.4f);
+            r.Light(t, 0.6f, at + new float3(0, 1.2f, 0), F.Body * 0.55f * (3.5f + 2.5f * power), radius * 3.2f).Shake(t, 0.3f + power * 0.2f, 0.4f + power * 0.4f);
         }
 
         static VfxLayer Feathers(Fx F, float delay, float life, int count, float3 pos, float radius, float speed, float size = 0.11f)
@@ -160,10 +160,10 @@ namespace TuTien.Vfx
         {
             var sun = F.Orb(0, s + 0.02f, new float3(0, 4.6f, -0.9f), 1.1f, 2, 0.05f); sun.Scale = 0.15f; sun.ScaleTo = 7.5f; sun.Glow = 1.2f; sun.FadeOut = 0.04f; r.Add(sun);
             r.Add(F.Glow(0, s + 0.05f, new float3(0, 4.6f, -0.9f), 3.2f, 0.8f));
-            var fall = F.Bolt(s - 0.05f, 0.34f, new float3(0, 7.5f, 0), new float3(0, 0, 0), 0.38f, 0.02f, 1, 0, 0); fall.P2 = new float4(0.16f, 0, 0.3f, 1.5f); fall.Glow = 2.4f; r.Add(fall);
-            r.Add(F.Column(s - 0.02f, 0.5f, 0, 1.1f, 0.35f, 7f, 1, 1.6f, 0.30f, 0.95f));
+            var fall = F.Bolt(s - 0.05f, 0.34f, new float3(0, 7.5f, 0), new float3(0, 0, 0), 0.20f, 0.02f, 1, 0, 0); fall.P2 = new float4(0.16f, 0, 0.3f, 1.5f); fall.Glow = 1.0f; r.Add(fall);
+            var pillar = F.Column(s - 0.02f, 0.5f, 0, 1.1f, 0.35f, 7f, 1, 1.6f, 0.36f, 0.95f); pillar.ColC.w = 0.8f; pillar.Glow = 0.8f; r.Add(pillar);
             Slam(r, F, s + 0.02f, 0, 5f, 1.4f);
-            var second = F.Ring(s + 0.10f, 0.6f, 6.2f, 0.16f, 0.5f); second.Glow = 1.4f; r.Add(second);
+            var second = F.Ring(s + 0.10f, 0.6f, 6.2f, 0.16f, 0.5f); second.Glow = 0.9f; r.Add(second);
             r.Screen(new VfxScreen { Delay = s, Life = 0.14f, FadeOut = 0.12f, Flash = 0.5f });
         }
 
@@ -181,20 +181,20 @@ namespace TuTien.Vfx
             // Nén lại rồi hoá thành chấm đen viền trắng, im lặng 10 khung hình
             var shrink = F.Orb(squeeze, dark - squeeze + 0.02f, at, 2.5f, 2, 0.05f); shrink.ScaleTo = 0.22f; shrink.ScaleEase = Ease.In; shrink.Glow = 1.7f; r.Add(shrink);
             r.Add(F.Warp(squeeze, s - squeeze, at, 7f, 0.16f, 2));
-            var hole = white.Orb(dark, s - dark + 0.02f, at, 0.62f, 3, 0.0f); hole.ScaleTo = 0.8f; hole.Order = 36; hole.Glow = 1.5f; hole.P1.y = 1; r.Add(hole);
+            var hole = white.Orb(dark, s - dark, at, 0.62f, 3, 0.0f); hole.ScaleTo = 0.8f; hole.Order = 36; hole.Glow = 1.5f; hole.P1.y = 1; r.Add(hole);
             r.Add(white.Glow(dark, s - dark, at, 1.9f, 0.7f));
             // Nổ: vành trắng đi trước, cầu lửa cuộn theo sau, khói đen đuổi cùng
             r.Screen(new VfxScreen { Delay = s, Life = 0.20f, FadeOut = 0.19f, Flash = 1.0f });
-            var w = white.Ring(s, 0.55f, R * 1.35f, 0.14f, 0.3f, 0.08f); w.Glow = 2f; r.Add(w);
-            var halo = white.Ring(s, 0.5f, R * 1.15f, 0.10f, 0.2f); halo.Pos = at; halo.Glow = 1.6f; r.Add(halo);
-            var ball = F.Orb(s, 0.95f, at - new float3(0, 2.2f, 0), R * 0.22f, 1, 0.5f, 0.12f, 0.92f, 1.3f); ball.ScaleTo = 3.6f; ball.Glow = 1.5f; ball.ColC.w = 0.75f; ball.Order = 13; r.Add(ball);
-            var ball2 = F.Orb(s + 0.05f, 1.2f, at - new float3(0, 2.0f, 0), R * 0.24f, 1, 0.7f, 0.30f, 0.97f, 1.0f); ball2.ScaleTo = 3.9f; ball2.ColC.w = 0.9f; ball2.Order = 9; ball2.Life = 0.8f; r.Add(ball2);
-            r.Add(F.Fire(s + 0.08f, 1.35f, 110, at - new float3(0, 2.6f, 0), R * 0.35f, R * 0.9f, 3.5f, 2.9f, 0.7f)).Add(F.Fire(s + 0.3f, 1.5f, 50, new float3(0, 1.5f, 0), 1.6f, 1.2f, 9f, 2.2f, 0.7f));
+            var w = white.Ring(s, 0.55f, R * 1.35f, 0.14f, 0.3f, 0.08f); w.Glow = 0.45f; r.Add(w);
+            var halo = white.Ring(s, 0.5f, R * 1.15f, 0.10f, 0.2f); halo.Pos = at; halo.Glow = 0.8f; r.Add(halo);
+            var ball = F.Orb(s, 0.95f, at - new float3(0, 2.2f, 0), R * 0.22f, 1, 0.24f, 0.26f, 0.92f, 1.3f); ball.ScaleTo = 3.0f; ball.Glow = 0.75f; ball.ColC.w = 0.95f; ball.Order = 13; r.Add(ball);
+            var ball2 = F.Orb(s + 0.05f, 1.2f, at - new float3(0, 2.0f, 0), R * 0.24f, 1, 0.30f, 0.36f, 0.97f, 1.0f); ball2.ScaleTo = 3.2f; ball2.Glow = 0.7f; ball2.ColC.w = 0.95f; ball2.Order = 9; ball2.Life = 0.8f; r.Add(ball2);
+            r.Add(F.Fire(s + 0.08f, 1.35f, 110, at - new float3(0, 2.6f, 0), R * 0.35f, R * 0.9f, 3.5f, 2.6f, 0.92f)).Add(F.Fire(s + 0.3f, 1.5f, 50, new float3(0, 1.5f, 0), 1.6f, 1.2f, 9f, 2.0f, 0.92f));
             Slam(r, F, s, 0, R * 0.8f, 2.2f);
             r.Add(F.Burst(s, 1.0f, 640, at - new float3(0, 2, 0), 26, 0.07f, 1, 9)).Add(F.Embers(s + 0.2f, 3.0f, 560, 0, R, 3.2f, 0.05f)).Add(Feathers(F, s + 0.1f, 2.6f, 120, at, 2f, 12f, 0.16f));
             r.Add(Fx.Khoi.Smoke(s + 0.22f, 2.6f, 90, new float3(0, 0.8f, 0), R * 0.5f, 3.4f, 2.4f, 3.0f, 0.85f)).Add(Fx.Khoi.Smoke(s + 0.35f, 3.0f, 50, new float3(0, 1f, 0), 1.6f, 0.5f, 6.5f, 2.6f, 0.9f));
             r.Add(F.Warp(s, 0.6f, at - new float3(0, 2, 0), R * 1.1f, 0.2f));
-            r.Light(0.1f, s - 0.3f, at, F.Body * 0.55f * 7, 22).Light(s, 1.0f, new float3(0, 3.5f, 0), F.Body * 6.5f, 28).Shake(s, 0.9f, 1.3f);
+            r.Light(0.1f, s - 0.3f, at, F.Body * 0.55f * 7, 22).Light(s, 1.0f, new float3(0, 3.5f, 0), F.Body * 2.4f, 26).Shake(s, 0.9f, 1.3f);
         }
     }
 }

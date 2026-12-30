@@ -43,7 +43,13 @@ float4 Frag(V2F i) : SV_Target
     }
     float2 uv = ScreenUV(i.posCS);
     off *= _P0.y / max(i.eye * 0.12, 0.4);
-    float3 col = float3(SceneColor(uv + off * 1.08).r, SceneColor(uv + off).g, SceneColor(uv + off * 0.92).b);
+    // Chặn mềm độ lệch, rồi tách màu theo một lượng nhỏ cố định: lệch nhiều cũng không ra sọc cầu vồng
+    float len = length(off);
+    off *= 0.045 / (0.045 + len);
+    float2 ca = off / max(length(off), 1e-5) * min(length(off) * 0.05, 0.0008);
+    // Không kéo hình của vật đứng trước lớp méo vào nền phía sau nó
+    if (SceneEyeDepth(saturate(uv + off)) < i.eye - 0.3) { off = 0; ca = 0; }
+    float3 col = float3(SceneColor(saturate(uv + off + ca)).r, SceneColor(saturate(uv + off)).g, SceneColor(saturate(uv + off - ca)).b);
     col += _ColB.rgb * k * _P0.w * _Fade.z;
     float a = saturate(k * 12) * smoothstep(1, 0.9, r) * _Fade.x;
     return float4(col * a, a);

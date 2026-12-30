@@ -178,7 +178,7 @@ namespace TuTien.Vfx
         public VfxLayer Warp(float delay, float life, float3 pos, float size, float strength = 0.06f, float kind = 0, float width = 0.22f)
             => Paint(new VfxLayer
             {
-                Name = "warp", Shader = VfxShader.Distort, Delay = delay, Life = life, Pos = pos, Scale = size, P0 = new float4(kind, strength, width, 0.02f), Order = -20, Bounds = size, Detail = true,
+                Name = "warp", Shader = VfxShader.Distort, Delay = delay, Life = life, Pos = pos, Scale = size, P0 = new float4(kind, strength, width, 0.003f), Order = -20, Bounds = size, Detail = true,
             });
     }
 }

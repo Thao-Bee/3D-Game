@@ -69,7 +69,7 @@ namespace TuTien.Arena
             go.AddComponent<MeshFilter>().sharedMesh = ground;
             var r = go.AddComponent<MeshRenderer>(); r.sharedMaterial = solid; r.shadowCastingMode = ShadowCastingMode.Off;
             var b = new MaterialPropertyBlock();
-            b.SetVector("_ColA", Vector4.zero); b.SetVector("_ColB", new Vector4(0.105f, 0.11f, 0.125f, 0.2f)); b.SetVector("_ColC", new Vector4(0.018f, 0.02f, 0.028f, 0)); b.SetVector("_P2", new Vector4(0, 0, 0, 1));
+            b.SetVector("_ColA", Vector4.zero); b.SetVector("_ColB", new Vector4(0.040f, 0.043f, 0.052f, 0.2f)); b.SetVector("_ColC", new Vector4(0.007f, 0.008f, 0.012f, 0)); b.SetVector("_P2", new Vector4(0, 0, 0, 1));
             r.SetPropertyBlock(b);
         }
 
@@ -173,7 +173,7 @@ namespace TuTien.Arena
             float s = Vfx.Shake * 0.22f, k = Time.unscaledTime * 31f;
             p += rot * new Vector3(Mathf.PerlinNoise(k, 0.3f) - 0.5f, Mathf.PerlinNoise(0.7f, k) - 0.5f, 0) * (s * 2f);
             t.SetPositionAndRotation(p, rot * Quaternion.Euler(0, 0, (Mathf.PerlinNoise(k, 9f) - 0.5f) * s * 6f));
-            cam.backgroundColor = Color.Lerp(new Color(0.030f, 0.040f, 0.070f).gamma, new Color(0.012f, 0.014f, 0.022f).gamma, Vfx.Dim);
+            cam.backgroundColor = Color.Lerp(new Color(0.007f, 0.009f, 0.017f).gamma, new Color(0.003f, 0.004f, 0.007f).gamma, Vfx.Dim);
         }
     }
 }

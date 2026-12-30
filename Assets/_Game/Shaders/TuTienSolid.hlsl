@@ -122,7 +122,8 @@ float4 Frag(V2F i) : SV_Target
     float gloss = _ColB.a;
     float spec = pow(saturate(dot(N, H)), lerp(8, 90, gloss)) * gloss * 1.6 * shadow;
     float3 col = base * (Lc * ndl + amb) * dim + Lc * spec * dim;
-    col += base * VfxPointLights(i.ws, N);
+    // Sàn tối nhưng vẫn phải ăn màu của chiêu, nên đèn VFX được nhân bù trên sàn
+    col += base * VfxPointLights(i.ws, N) * (_P2.w > 0.5 ? 1.8 : 1);
     float rim = pow(1 - saturate(dot(N, V)), 3);
     if (_P2.w < 0.5) emis += _ColA.rgb * rim * _ColA.a * _Fade.z;
     col += emis;
@@ -130,7 +131,7 @@ float4 Frag(V2F i) : SV_Target
     if (_P2.w > 0.5)            // mép sàn tan vào nền trời
     {
         float r = length(i.ws.xz);
-        col = lerp(col, lerp(float3(0.030, 0.040, 0.070), float3(0.012, 0.014, 0.022), _VfxWorldDim), smoothstep(22, 44, r));
+        col = lerp(col, lerp(float3(0.007, 0.009, 0.017), float3(0.003, 0.004, 0.007), _VfxWorldDim), smoothstep(22, 44, r));
     }
     return float4(col, 1);
 }
