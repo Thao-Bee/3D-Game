@@ -1,3 +1,4 @@
+export const meta={id:'cau-lua-nuot-hon',ten:'Cầu lửa nuốt hồn',he:'Hoả',loai:'Chiêu E',giay:7,bo:'vong',roiCu:true};
 /* SOULEATER — explicitly time-indexed stylized 3D VFX.
    Art direction: incandescent ember/obsidian core and cold opaline spirits.
    Every emitter is analytical (no dependence on preceding frames). */
@@ -233,7 +234,7 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,origin,seed,rn
    bendMannequin(enemyRest[i],e.body,-.22*pull+.49*collapse+grimace,Math.sin(i*7.)*(.06*pull+.12*collapse),.23*collapse,-.91*pull+.06*collapse,-.71*pull+.03*collapse,.23*pull);
   }
  }
- return {update(t,frame){
+ return {update(t,frame){cq.copy(camera.quaternion);camPos.copy(camera.position);camUp.set(0,1,0).applyQuaternion(cq);camRight.set(1,0,0).applyQuaternion(cq);
   bodyAnim(t); center.copy(orbUp(t));cursor=0;
   const summon=smooth(0,.19,t),launch=smooth(.16,.34,t),land=smooth(1.04,1.28,t);
   let absorbed=0,pulse=0;
