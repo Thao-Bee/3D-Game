@@ -37,6 +37,12 @@ namespace TuTien.Arena
         static readonly Vector3[] Spots = { new Vector3(0, 0, 0), new Vector3(-2.3f, 0, 1.4f), new Vector3(2.4f, 0, 1.0f), new Vector3(0.3f, 0, 3.4f), new Vector3(-4.6f, 0, 3.6f), new Vector3(4.8f, 0, 3.4f), new Vector3(-2.0f, 0, 5.8f), new Vector3(2.6f, 0, 6.0f) };
         Material solid; Mesh ground; float clock, stop, camPitch = 20f, camDist = 6.4f, camZoom, lastHit = -99f; Vector3 camFocus; bool step;
 
+        public float Clock => clock;
+        /// Dừng sân rồi tiến đúng một khung hình 1/60 giây.
+        public void StepFrame() { Paused = true; step = true; }
+
+        public void SetCameraYaw(float deg) => CameraYaw = deg;
+
         void Awake()
         {
             Design = JsonUtility.FromJson<DesignFile>(design.text);
@@ -147,7 +153,7 @@ namespace TuTien.Arena
             if (digit >= 1 && digit <= 3) Select(digit - 1); else if (digit >= 4) PlayCombo(digit - 4);
             if (ArenaInput.CursorToggle) Cursor.lockState = Cursor.lockState == CursorLockMode.Locked ? CursorLockMode.None : CursorLockMode.Locked;
             if (ArenaInput.Pause) Paused = !Paused;
-            if (ArenaInput.StepFrame) { Paused = true; step = true; }
+            if (ArenaInput.StepFrame) StepFrame();
             if (ArenaInput.Slower) Speed = Mathf.Max(0.1f, Speed * 0.5f);
             if (ArenaInput.Faster) Speed = Mathf.Min(2f, Speed * 2f);
             if (ArenaInput.Reset) ResetAll();

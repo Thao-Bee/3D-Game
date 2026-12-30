@@ -13,7 +13,7 @@ namespace TuTien.Arena
         static readonly string[] QualityNames = { "Cao", "Vừa", "Thấp" };
         static readonly float[] QualityValues = { 1f, 0.5f, 0.25f };
 
-        ArenaBootstrap arena; GUIStyle label, small, title, number, center; bool visible = true;
+        ArenaBootstrap arena; GUIStyle label, small, title, number, center, wrap; bool visible = true;
         float fpsAvg = 60f, cpuMs, gpuMs; readonly FrameTiming[] timing = new FrameTiming[1];
 
         void Awake() => arena = GetComponent<ArenaBootstrap>();
@@ -30,7 +30,7 @@ namespace TuTien.Arena
         {
             if (label != null) return;
             label = new GUIStyle(GUI.skin.label) { fontSize = 13, wordWrap = true }; small = new GUIStyle(label) { fontSize = 11 }; small.normal.textColor = new Color(0.75f, 0.78f, 0.85f);
-            title = new GUIStyle(label) { fontSize = 17, fontStyle = FontStyle.Bold }; number = new GUIStyle(label) { fontSize = 19, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter, wordWrap = false }; center = new GUIStyle(label) { alignment = TextAnchor.MiddleCenter };
+            title = new GUIStyle(label) { fontSize = 17, fontStyle = FontStyle.Bold }; number = new GUIStyle(label) { fontSize = 19, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter, wordWrap = false }; center = new GUIStyle(label) { alignment = TextAnchor.MiddleCenter }; wrap = new GUIStyle(GUI.skin.button) { fontSize = 12, wordWrap = true };
         }
 
         void OnGUI()
@@ -83,7 +83,7 @@ namespace TuTien.Arena
             GUILayout.Label("Xem từng chiêu", label); GUILayout.BeginHorizontal(); int n = 0;
             foreach (var m in p.Def.light) { if (GUILayout.Button(m.id)) p.Buffer(m.id); n++; }
             GUILayout.EndHorizontal(); GUILayout.BeginHorizontal();
-            foreach (var m in p.Def.moves) if (GUILayout.Button(m.name, GUILayout.Height(34))) p.Buffer(m.id);
+            foreach (var m in p.Def.moves) if (GUILayout.Button(m.name, wrap, GUILayout.Width(272f / p.Def.moves.Length), GUILayout.Height(38))) p.Buffer(m.id);
             GUILayout.EndHorizontal();
             GUILayout.Label("Ấn có sẵn trên bia, để thử phản ứng", label); int mk = GUILayout.SelectionGrid(-1, MarkLabels, 6); if (mk >= 0) arena.MarkAll(Marks[mk]);
             GUILayout.Label("Số bia", label); int dm = GUILayout.SelectionGrid(-1, new[] { "0", "1", "3", "8" }, 4); if (dm >= 0) arena.SetDummies(new[] { 0, 1, 3, 8 }[dm]);

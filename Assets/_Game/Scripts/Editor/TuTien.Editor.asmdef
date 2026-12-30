@@ -1,7 +1,7 @@
 {
     "name": "TuTien.Editor",
     "rootNamespace": "TuTien",
-    "references": ["TuTien.Core", "TuTien.Runtime"],
+    "references": ["TuTien.Core", "TuTien.Runtime", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
     "includePlatforms": ["Editor"],
     "autoReferenced": true
 }
