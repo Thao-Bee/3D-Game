@@ -59,23 +59,8 @@ namespace TuTien.Vfx
                     r.Add(F.Sparks(s + 0.03f, 0.55f, 80, new float3(0, 1.2f, 5.6f), 16, 0.03f, 0.18f));
                     r.Light(s, 0.2f, new float3(0, 1.2f, 3), Lamp * 5, 8).Shake(s, 0.2f, 0.45f);
                     break;
-                case "tham_vo_phong/E":
-                    r.Add(F.Star(s - 0.12f, 0.2f, new float3(0.25f, 1.35f, 0.5f), 0.6f));
-                    break;
-                case "tham_vo_phong/E@target":
-                {
-                    var web = Web(0.06f, s + 0.02f, 30, 4.4f, 1.0f); web.P2 = new float4(0.10f, 0.25f, 0.97f, 3); web.Glow = 1.8f;
-                    r.Add(web);
-                    r.Add(F.Star(s, 0.16f, new float3(0, 1.1f, 0), 1.5f, 2.2f));
-                    var cuts = F.Cuts(s + 0.05f, 0.42f, 14, new float3(0, 1.1f, 0), 2.1f, 0.25f, 0.06f, 0.9f); cuts.Glow = 2.2f;
-                    r.Add(cuts);
-                    r.Add(F.Warp(s + 0.04f, 0.28f, new float3(0, 1.1f, 0), 2.6f, 0.10f));
-                    r.Add(F.Burst(s + 0.05f, 0.5f, 70, new float3(0, 1.1f, 0), 11, 0.028f, 1, 5));
-                    r.Add(GoldDust(s + 0.12f, 1.3f, 90, 1.6f, 2.2f));
-                    r.Add(GroundCut(s + 0.05f, 1.2f, 0, 35, 2.0f)).Add(GroundCut(s + 0.07f, 1.2f, 0, -50, 1.8f)).Add(GroundCut(s + 0.09f, 1.2f, 0, 100, 1.6f));
-                    r.Light(s, 0.3f, new float3(0, 1.4f, 0), Lamp * 6, 9).Shake(s + 0.05f, 0.25f, 0.5f);
-                    break;
-                }
+                case "tham_vo_phong/E": break; // pose lives on the actual puppet hand
+                case "tham_vo_phong/E@target": ThuTy.Target(r,m); break;
                 case "tham_vo_phong/E_HOLD":
                     r.Add(Web(s - 0.05f, 2.6f, 26, 4.6f, 0));
                     r.Add(F.Circle(s - 0.12f, 1.4f, 4.8f, 0.03f, 6, 0.004f));

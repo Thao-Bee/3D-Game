@@ -1,5 +1,6 @@
 using TuTien.Combat;
 using TuTien.Puppet;
+using TuTien.Vfx;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -13,7 +14,8 @@ namespace TuTien.Arena
         public readonly Vector3 Home;
         public Vector3 Pos; Vector3 vel;
         public string Mark = ""; public float MarkUnits, MarkTime;
-        public float Poise, Broken; float poiseDelay, flinch, flash, kneel;
+        public float Poise, Broken; float poiseDelay, flinch, flash, kneel, visualDelay;
+        HitVisualSpec pendingVisual;
         public int Seeds, SeedFx; public float SeedLeft;               // Lôi Chủng của Lục Kinh Trập
         int applyCount; float applyTimer;
 
@@ -38,10 +40,19 @@ namespace TuTien.Arena
         }
 
         public void Knock(Vector3 dir, float power) { vel += dir * power; flinch = 1f; flash = 1f; }
+        public void ScheduleHitVisual(HitVisualSpec spec)
+        {
+            if(spec==null)return;
+            flash=spec.InitialFlash; flinch=spec.InitialFlinch;pendingVisual=spec;visualDelay=spec.Delay;
+        }
 
         public void Tick(float dt, float time)
         {
             applyTimer -= dt; flinch *= math.exp(-6f * dt); flash = math.max(0f, flash - dt / 0.08f);
+            if(pendingVisual!=null&&dt>0f){
+                visualDelay-=dt;
+                if(visualDelay<=.00001f){ flinch=math.max(flinch,pendingVisual.DelayedFlinch);flash=math.max(flash,pendingVisual.DelayedFlash);pendingVisual=null; }
+            }
             if (Mark.Length > 0 && (MarkTime -= dt) <= 0f) { Mark = ""; MarkUnits = 0; }
             if (Seeds > 0 && (SeedLeft -= dt) <= 0f) Seeds = 0;
             if (Broken > 0f) Broken -= dt; else if ((poiseDelay -= dt) <= 0f) Poise = math.max(0f, Poise - 25f * dt);
@@ -51,6 +62,6 @@ namespace TuTien.Arena
             View.SetFlash(flash); View.Apply(Pos, 180f);
         }
 
-        public void ResetState() { Mark = ""; MarkUnits = 0; Poise = 0; Broken = 0; Seeds = 0; Pos = Home; vel = Vector3.zero; }
+        public void ResetState() { Mark = ""; MarkUnits = 0; Poise = 0; Broken = 0; Seeds = 0; Pos = Home; vel = Vector3.zero; visualDelay=0f; pendingVisual=null; }
     }
 }

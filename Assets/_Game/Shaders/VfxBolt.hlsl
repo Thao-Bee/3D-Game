@@ -9,7 +9,9 @@
 // Kiểu 5 vết cắt chồng thành sao: P0 = nửa dài, độ lệch tâm, dẹt theo Y
 #include "VfxCommon.hlsl"
 
-struct V2F { float4 posCS : SV_POSITION; float4 uv : TEXCOORD0; float3 d : TEXCOORD1; };
+struct V2F { float4 posCS : SV_POSITION; float4 uv : TEXCOORD0; float3 d : TEXCOORD1; nointerpolation float primitiveId : TEXCOORD2; noperspective float2 ribbonPx : TEXCOORD3; };
+
+#include "ThuTy.hlsl"
 
 float3 Jag(float u, float seed, float amp)
 {
@@ -74,6 +76,7 @@ V2F Vert(VfxAppdata v)
     V2F o = (V2F)0;
     float id = v.uv.z, u = v.uv.x;
     if (id >= _Fade.y) { o.posCS = float4(2, 2, 2, 1); return o; }
+    if (_P1.x >= 5.5) return ThuTyVert(v);
     float seed = id * 3.71 + _T.w * 77.7;
     float4x4 m = ObjectMatrix();
     float e = 0.012;
@@ -98,6 +101,7 @@ V2F Vert(VfxAppdata v)
 
 float4 Frag(V2F i) : SV_Target
 {
+    if (_P1.x >= 5.5) return ThuTyFrag(i);
     float t = _T.x - i.uv.z;
     clip(t);
     float grow = _P2.x > 0 ? saturate(t / _P2.x) : 1;

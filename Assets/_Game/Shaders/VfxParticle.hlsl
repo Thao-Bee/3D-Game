@@ -29,7 +29,12 @@ V2F Vert(VfxAppdata v)
     else if (_P0.x < 2.5) { dir = float3(cos(ang), 0, sin(ang)); p = dir * r * sqrt(h.y); }
     else if (_P0.x < 3.5) { float c = _ColB.a * sqrt(h.y); dir = float3(cos(ang) * sin(c), sin(ang) * sin(c), cos(c)); p = dir * r * h.z; }
     else if (_P0.x < 4.5) { dir = float3(cos(ang), sin(ang), 0); p = dir * r * h.y + float3(0, 0, h.z * _P0.z); }
-    else                  { dir = float3(cos(ang), 0, sin(ang)); p = dir * r * sqrt(h.y) + float3(0, h.z * _P0.z, 0); }
+    else if(_P0.x<5.5)    { dir = float3(cos(ang), 0, sin(ang)); p = dir * r * sqrt(h.y) + float3(0, h.z * _P0.z, 0); }
+    else { // center-weighted cylinder; broad central density, sparse tails
+        dir=float3(cos(ang),0,sin(ang));
+        float rad=r*pow(saturate(h.y),1.62);
+        p=dir*rad+float3(0,pow(h.z,1.28)*_P0.z*(1-.48*rad/max(r,.001)),0);
+    }
 
     float rnd = lerp(1, 0.25 + 1.5 * g.x, saturate(_P1.w));
     float3 tang = float3(-dir.z, 0, dir.x);
@@ -47,14 +52,23 @@ V2F Vert(VfxAppdata v)
     float3 velNow = velW * ex + float3(0, -_P2.x * s, 0) + tb.yzx * _P2.z;
 
     float size = _P2.w * lerp(0.45, 1.4, k.z * k.z);
+    if(_P0.x>=5.5)size*=lerp(.50,1.54,pow(g.z,2.2));
+    if(_P3.x>8.5&&_P3.x<10.5)size=_P2.w*(_P3.x>9.5 ? .94 : (pt<.334?lerp(.86,1.12,pt/.334):lerp(1.12,.47,saturate((pt-.334)/.666))));
     if (_P3.z < 0.5)      size *= pow(1 - pt, 0.6) * smoothstep(0, 0.06, pt);
     else if (_P3.z < 1.5) size *= lerp(0.35, 1.0, EaseOut(pt, 2.5));
     if (ws.y < 0.03 && _P2.x > 0) { ws.y = 0.03; velNow *= 0.05; }
 
     float3 toCam = normalize(CameraPos() - ws);
+    if(_P3.x>8.5&&_P3.x<10.5)ws+=toCam*.23; // anchor at chest, flare sits just on visible surface
     float3 right, up;
     float sp = length(velNow);
-    if (_P3.y > 0 && sp > 1e-3)
+    if (_P3.y < -.05) // Thu Ty dust: a vertical fleck in side view, a point from overhead
+    {
+        float3 rx=cross(float3(0,1,0),toCam); float l2=dot(rx,rx);
+        right=normalize(l2>.0001 ? rx : cross(float3(0,0,1),toCam));
+        up=normalize(cross(toCam,right))*(1+abs(_P3.y)*sp*saturate(l2*4));
+    }
+    else if (_P3.y > 0 && sp > 1e-3)
     {
         up = velNow / sp;
         right = normalize(cross(up, toCam) + 1e-5);
@@ -125,6 +139,21 @@ float4 Frag(V2F i) : SV_Target
     {
         a = smoothstep(0.7, 0.55, r); x = 0.35 + smoothstep(0.35, 0.65, r) * 0.5 + step(length(c - float2(-0.2, 0.25)), 0.16);
         a *= 1 - pt * pt;
+    }
+    else if(_P3.x>8.5&&_P3.x<10.5){
+        // Faceted 4-point star plus smaller diagonal points. No broad glow.
+        float2 z=abs(c);
+        float2 d=abs(mul(Rot2(.785398),c));
+        float steadyMode=step(9.5,_P3.x);
+        float slender=lerp(.69,1,steadyMode);
+        float a0=max((1-smoothstep(.0,.09*slender*(1-z.x)+.003,z.y))*saturate(1-z.x),
+                     (1-smoothstep(.0,.105*slender*(1-z.y)+.003,z.x))*saturate(1-z.y));
+        float a1=max((1-smoothstep(.0,.056*slender*(1-d.x)+.002,d.y))*saturate(1-1.7*d.x),
+                     (1-smoothstep(.0,.056*slender*(1-d.y)+.002,d.x))*saturate(1-1.7*d.y));
+        float center=1-smoothstep(lerp(.032,.052,steadyMode),lerp(.078,.11,steadyMode),r);
+        a=saturate(max(a0,max(a1*.76,center)))*(steadyMode>.5 ? 1 : 1-smoothstep(.48,1,pt));
+        // Only the needle nucleus is ivory-hot. The long prongs retain golden edges.
+        x=steadyMode>.5?lerp(.84,1.18,saturate(center+a0*.7)):lerp(.66,1.10,saturate(center+.44*a0));
     }
     else if (_P3.x > 7.5)            // cụm lửa: nhiễu cuộn bị bào mòn, nguội từ mép vào lõi
     {

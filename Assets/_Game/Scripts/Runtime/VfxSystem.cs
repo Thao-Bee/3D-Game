@@ -10,7 +10,10 @@ namespace TuTien.Vfx
     /// Không tạo GameObject và không cấp phát bộ nhớ trong lúc đánh.
     public sealed class VfxSystem
     {
-        struct Instance { public VfxRecipe Recipe; public float Time; public float4x4 Root; public float Seed; public int Mastery, Id; }
+        struct Instance { public VfxRecipe Recipe; public float Time; public float4x4 Root; public float Seed; public int Mastery, Id; public Vector4[] EndpointPairs; public int EndpointCount; public float Reach;
+            public Transform TargetRoot, TargetAnchor; public float4x4 BoundRoot; public float3 BoundPoint, EndpointTargetDelta;
+            public bool HasTarget, TargetLocked;
+        }
 
         static readonly int ColA = Shader.PropertyToID("_ColA"), ColB = Shader.PropertyToID("_ColB"), ColC = Shader.PropertyToID("_ColC"), T = Shader.PropertyToID("_T"), Fade = Shader.PropertyToID("_Fade");
         static readonly int P0 = Shader.PropertyToID("_P0"), P1 = Shader.PropertyToID("_P1"), P2 = Shader.PropertyToID("_P2"), P3 = Shader.PropertyToID("_P3");
@@ -21,6 +24,7 @@ namespace TuTien.Vfx
         readonly Dictionary<int, Mesh> meshes = new Dictionary<int, Mesh>();
         readonly Dictionary<int, Material> materials = new Dictionary<int, Material>();
         readonly List<Instance> playing = new List<Instance>(128);
+        readonly Stack<Vector4[]> endpointPool=new Stack<Vector4[]>(8);
         readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
         readonly Vector4[] lightPos = new Vector4[MaxLights], lightCol = new Vector4[MaxLights];
         readonly Texture2D noise;
@@ -38,6 +42,7 @@ namespace TuTien.Vfx
         public VfxSystem(Shader[] shaders, Volume volume)
         {
             this.shaders = shaders;
+            for(int i=0;i<8;i++)endpointPool.Push(new Vector4[EndpointSpec.Capacity*2]);
             noise = new Texture2D(VfxNoise.Size, VfxNoise.Size, TextureFormat.RGBA32, true, true) { name = "VfxNoise", wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Trilinear, hideFlags = HideFlags.DontSave };
             noise.SetPixelData(VfxNoise.Build(), 0);
             noise.Apply(true, true);
@@ -56,7 +61,7 @@ namespace TuTien.Vfx
             foreach (var m in meshes.Values) Object.Destroy(m);
             foreach (var m in materials.Values) Object.Destroy(m);
             Object.Destroy(noise);
-            playing.Clear(); meshes.Clear(); materials.Clear();
+            Clear(); endpointPool.Clear(); meshes.Clear(); materials.Clear();
             Shader.SetGlobalFloat(WorldDim, 0f);
         }
 
@@ -64,20 +69,56 @@ namespace TuTien.Vfx
         {
             if (recipe == null) return 0;
             seed = math.frac(seed + 0.618034f);
-            playing.Add(new Instance { Recipe = recipe, Root = root, Seed = seed, Mastery = mastery, Id = nextId });
+            playing.Add(new Instance { Recipe = recipe, Root = root, BoundRoot=root, Seed = seed, Mastery = mastery, Id = nextId });
             return nextId++;
+        }
+
+        // Snapshot the live marker endpoints once, in target-local space. Each cast owns its binding.
+        // Only the silk draw reads this array: no particle GameObjects or per-frame uploads per strand.
+        public void BindEndpoints(int id, Vector4[] pins, int count, float reach)
+        {
+            for (int i=playing.Count-1;i>=0;i--) if (playing[i].Id==id)
+            {
+                var p=playing[i];
+                if(p.EndpointPairs!=null)endpointPool.Push(p.EndpointPairs);
+                p.EndpointPairs=null;p.EndpointCount=math.clamp(count,0,EndpointSpec.Capacity);p.Reach=reach;
+                if(p.EndpointCount>0&&pins!=null){
+                    p.EndpointPairs=endpointPool.Count>0?endpointPool.Pop():new Vector4[EndpointSpec.Capacity*2];
+                    System.Array.Copy(pins,p.EndpointPairs,p.EndpointCount*2);
+                }else p.EndpointCount=0;
+                playing[i]=p; break;
+            }
         }
 
         public void Stop(int id) { for (int i = playing.Count - 1; i >= 0; i--) if (playing[i].Id == id) { RemoveAt(i); return; } }
 
-        public void Move(int id, float4x4 root) { for (int i = 0; i < playing.Count; i++) if (playing[i].Id == id) { var p = playing[i]; p.Root = root; playing[i] = p; return; } }
+        // Follow a live object, but retain its original anchor-space endpoints. Latch once
+        // at the recipe's configured impact time so decals never slide after contact.
+        public void BindTarget(int id,Transform targetRoot,Transform targetAnchor)
+        {
+            for(int i=0;i<playing.Count;i++)if(playing[i].Id==id){
+                var q=playing[i];q.TargetRoot=targetRoot;q.TargetAnchor=targetAnchor;q.HasTarget=targetRoot!=null;playing[i]=q;break;
+            }
+        }
 
-        public void Clear() => playing.Clear();
+        public void Move(int id, float4x4 root) { for (int i = 0; i < playing.Count; i++) if (playing[i].Id == id) { var p = playing[i]; p.Root = root; if(!p.HasTarget)p.BoundRoot=root; playing[i] = p; return; } }
 
-        void RemoveAt(int i) { playing[i] = playing[playing.Count - 1]; playing.RemoveAt(playing.Count - 1); }
+        public void Clear()
+        {
+            foreach(var a in playing)if(a.EndpointPairs!=null)endpointPool.Push(a.EndpointPairs);
+            playing.Clear();
+        }
+        void RemoveAt(int i) {
+            if(playing[i].EndpointPairs!=null)endpointPool.Push(playing[i].EndpointPairs);
+            playing[i]=playing[playing.Count-1];playing.RemoveAt(playing.Count-1);
+        }
 
         /// Dựng sẵn lưới và vật liệu để lần tung chiêu đầu tiên không khựng.
-        public void Prewarm(VfxRecipe r) { foreach (var l in r.Layers) { GetMesh(l.Shader, l.Mesh, l.Count); GetMaterial(l.Shader, l.Order); } }
+        public void Prewarm(VfxRecipe r) {
+            foreach (var l in r.Layers) { GetMesh(l.Shader,l.Mesh,l.Count);GetMaterial(l.Shader,l.Order); }
+            var hit=r.Cast?.SecondaryHit;
+            if(hit!=null&&hit!=r)Prewarm(hit);
+        }
 
         public void Tick(float dt)
         {
@@ -94,15 +135,44 @@ namespace TuTien.Vfx
             float dim = 0, flash = 0, desat = 0, contrast = 0, shake = 0; int lights = 0;
             for (int i = 0; i < playing.Count; i++)
             {
-                var p = playing[i];
-                var layers = p.Recipe.Layers;
-                for (int k = 0; k < layers.Count; k++)
-                    if (VfxEvaluator.Evaluate(layers[k], p.Time, p.Root, p.Seed, p.Mastery, Density, out var d)) Draw(d, layers[k].Count);
-                foreach (var l in p.Recipe.Lights)
-                {
-                    if (p.Mastery < l.MinMastery) continue;
-                    float e = VfxEvaluator.Envelope(p.Time - l.Delay, l.Life, 0.02f, l.Life * 0.7f);
-                    if (e > 0f) AddLight(math.transform(p.Root, l.Pos), l.Color * e, l.Radius, ref lights);
+                var p=playing[i];
+                if(p.HasTarget&&!p.TargetLocked&&p.TargetRoot!=null){
+                    p.BoundRoot=p.Root; p.BoundRoot.c3.xyz=p.TargetRoot.position;
+                    var offset=p.Recipe.Cast.TargetPointOffset;
+                    float3 expected=math.transform(p.BoundRoot,offset);
+                    float3 anchor=p.TargetAnchor!=null&&p.TargetAnchor!=p.TargetRoot?(float3)p.TargetAnchor.position:expected;
+                    p.BoundPoint=anchor-expected;
+                    p.EndpointTargetDelta=math.transform(math.inverse(p.Root),anchor)-offset;
+                    if(p.Time+.000001f>=p.Recipe.Cast.TargetLockTime)p.TargetLocked=true;
+                    playing[i]=p;
+                }
+                var layers=p.Recipe.Layers;
+                for(int k=0;k<layers.Count;k++){
+                    var layer=layers[k];var root=p.HasTarget?p.BoundRoot:p.Root;
+                    if(layer.EndpointCopies>0)root=p.Root;
+                    else if(layer.UseTargetPoint&&p.HasTarget)root.c3.xyz+=p.BoundPoint;
+                    if(!VfxEvaluator.Evaluate(layer,p.Time,root,p.Seed,p.Mastery,Density,out var d))continue;
+                    if(layer.EndpointCopies>0){
+                        d.P3.y=p.Reach>0?p.Reach:d.P3.y;d.P3.z=p.EndpointCount;
+                        d.P3.w=(float)layer.EndpointBaseCount/layer.EndpointCopies;
+                        d.Fade.y=math.min(layer.Count,layer.EndpointBaseCount+p.EndpointCount*layer.EndpointCopies);
+                        if(p.EndpointCount>0)block.SetVectorArray("_VfxEndpointPairs",p.EndpointPairs);
+                        block.SetVector("_VfxTargetDelta",(Vector4)new float4(p.EndpointTargetDelta,0));
+                    }
+                    // Count of bound endpoints is a cast snapshot even after the gameplay markers disappear.
+                    if(layer.ResponseCountPerEndpoint>0){
+                        int count=math.min(layer.Count,layer.ResponseBaseCount+p.EndpointCount*layer.ResponseCountPerEndpoint);
+                        if(layer.Shader==VfxShader.Particle)count=math.max(1,(int)(count*Density));
+                        d.Fade.y=count; d.Count=count;
+                    }
+                    if(layer.ResponseP3Z)d.P3.z=p.EndpointCount;
+                    if(layer.ResponseP2WPerEndpoint!=0)d.P2.w*=1+p.EndpointCount*layer.ResponseP2WPerEndpoint;
+                    Draw(d,layer.Count);
+                }
+                foreach(var l in p.Recipe.Lights){
+                    if(p.Mastery<l.MinMastery)continue;
+                    float e=VfxEvaluator.Envelope(p.Time-l.Delay,l.Life,l.Attack,l.Life*.7f);
+                    if(e>0f)AddLight(math.transform(p.HasTarget?p.BoundRoot:p.Root,l.Pos),l.Color*e,l.Radius,ref lights);
                 }
                 foreach (var s in p.Recipe.Screens)
                 {

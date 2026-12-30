@@ -20,6 +20,8 @@ namespace TuTien.Arena
         public float LinhLuc, KhiThe; public int HoaHau; float hoaHauLeft;
         public readonly Dictionary<string, float> Cooldowns = new Dictionary<string, float>();
         readonly List<Thread> threads = new List<Thread>();     // Kiếm Ty của Thẩm Vô Phong
+        readonly Vector4[] endpointPairs = new Vector4[EndpointSpec.Capacity*2];
+        VfxCastSpec castVisual;
         readonly Queue<string> script = new Queue<string>();    // combo đang tự diễn
         readonly List<string> keys = new List<string>();
 
@@ -34,9 +36,10 @@ namespace TuTien.Arena
 
         public void Become(CharacterDef d)
         {
-            Def = d; Move = null; script.Clear(); buffer = null; chain = 0; plungeLeft = 0; dashTime = -1; ClearThreads(); HoaHau = 0; Cooldowns.Clear();
+            Def = d; Move = null; castVisual=null; script.Clear(); buffer = null; chain = 0; plungeLeft = 0; dashTime = -1; ClearThreads(); HoaHau = 0; Cooldowns.Clear();
             LinhLuc = arena.Design.rules.linhLuc.@base; KhiThe = arena.Design.rules.khiThe.max;
             view.Dress(d.weapon, new float3(0.62f, 0.47f, 0.32f), arena.Primary(d.element));
+            foreach(var recipe in arena.Library.Prewarm(d))if(recipe.Cast?.Gesture!=null){view.PrepareHandGesture();break;}
         }
 
         public void PlayCombo(ComboDef c) { script.Clear(); foreach (string s in c.seq) script.Enqueue(s); arena.PlaceForCombo(); }
@@ -79,7 +82,10 @@ namespace TuTien.Arena
             if (dashTime >= 0f) TickDash(dt, rules.dash);
             else if (Move != null) TickMove(dt, out yaw, out lift);
             else TickRun(dt, time);
-            view.Apply(Pos, Facing, yaw, lift);
+            var hand=Move!=null ? castVisual?.Gesture : null;
+            if(hand!=null)view.ApplyGesturePose(hand,MoveTime);
+            view.Apply(Pos,Facing,yaw,lift);
+            view.RenderHandGesture(hand,MoveTime);
         }
 
         bool Free => dashTime >= 0f ? dashTime >= arena.Design.rules.dash.cancel / 60f : Move == null || MoveTime >= Move.Cancel || buffer == "D" && MoveTime > Move.Startup + Move.Active;
@@ -124,14 +130,30 @@ namespace TuTien.Arena
             if (move == null || !Pay(move)) return;
             if (id[0] == 'A') { chain = (System.Array.IndexOf(Def.light, move) + 1) % Def.light.Length; chainLeft = move.Total + 0.45f; }
             dashTime = -1; Move = move; MoveTime = 0; hitsDone = 0; swing = PuppetMotion.Classify(Def.id, move); moveStart = Pos; runAmount = 0;
-            target = arena.Nearest(Pos, math.max(move.range + 1.5f, 5f));
-            if (target != null) { var d = target.Pos - Pos; d.y = 0; if (d.sqrMagnitude > 0.01f) Facing = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg; }
+            string key=Def.id+"/"+id;
+            var targetRecipe=arena.Library.Get(key+"@target",Tier);
+            castVisual=targetRecipe?.Cast;
+            target=arena.Nearest(Pos,castVisual!=null&&castVisual.TargetRange>0?castVisual.TargetRange+.0001f:math.max(move.range+1.5f,5f));
+            if(target!=null){var d=target.Pos-Pos;d.y=0;if(d.sqrMagnitude>.01f)Facing=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;}
             if (id == "E" && Def.id == "ha_chuoc_hoa") plungeLeft = move.Total + 1f;
-
-            string key = Def.id + "/" + id;
-            arena.Play(key, Pos, Facing, Tier);
-            Vector3 at = target != null ? target.Pos : Pos + Forward * 4f;
-            arena.Play(key + "@target", at, Facing, Tier);
+            arena.Play(key,Pos,Facing,Tier);
+            float fallback=castVisual!=null&&castVisual.FallbackDistance>0?castVisual.FallbackDistance:4f;
+            Vector3 at=target!=null?target.Pos:Pos+Forward*fallback;
+            int fx=arena.Play(key+"@target",at,Facing,Tier);
+            if(castVisual!=null&&castVisual.FollowTarget&&target!=null)
+                arena.Vfx.BindTarget(fx,target.View.Root,target.View.BodyAnchor());
+            var spec=castVisual?.Endpoints;
+            if(spec!=null){
+                int n=math.min(threads.Count,math.clamp(spec.Limit,0,EndpointSpec.Capacity));
+                var inv=math.inverse(float4x4.TRS((float3)at,quaternion.RotateY(math.radians(Facing)),1f));
+                for(int i=0;i<n;i++){
+                    var t=threads[i];var local=math.mul(inv,t.Root);
+                    endpointPairs[2*i]=new float4(math.transform(local,spec.MarkerStart),1);
+                    endpointPairs[2*i+1]=new float4(math.transform(local,spec.MarkerEnd),1);
+                    if(spec.ConsumeOnHit)arena.Vfx.Stop(t.Fx);
+                }
+                arena.Vfx.BindEndpoints(fx,n>0?endpointPairs:null,n,math.distance((float3)Pos,(float3)at));
+            }
         }
 
         Vector3 Forward => Quaternion.Euler(0, Facing, 0) * Vector3.forward;
@@ -153,7 +175,7 @@ namespace TuTien.Arena
             PuppetMotion.Attack(view.Pose, swing, Move, MoveTime, out yaw, out lift);
             if (swing == Swing.Dash) { Pos = moveStart + Forward * (Move.range * math.saturate((MoveTime - Move.Startup) / math.max(Move.Active, 0.02f))); Clamp(); }
             int hits = math.max(1, Move.hits);
-            while (hitsDone < hits && MoveTime >= Move.Startup + Move.Active * hitsDone / hits) { Strike(hitsDone, hits); hitsDone++; }
+            while (hitsDone < hits && MoveTime + (castVisual!=null && castVisual.FramePrecise ? .000001f : 0f) >= Move.Startup + Move.Active * hitsDone / hits) { Strike(hitsDone, hits); hitsDone++; }
             if (MoveTime >= Move.Total) { Move = null; chainLeft = 0.45f; }
         }
 
@@ -161,8 +183,14 @@ namespace TuTien.Arena
         {
             var m = Move; bool light = m.id[0] == 'A', any = false; float bonus = 1f + 0.12f * (Def.element == "Hoả" ? HoaHau : 0);
             Vector3 center = moveStart; HitArea area = m.Area();
-            if (Def.id == "tham_vo_phong" && m.id == "E") { center = target != null ? target.Pos : moveStart + Forward * 4f; area = new HitArea(HitKind.Circle, 2.6f, 360); bonus += 0.15f * threads.Count; }
-            if (Def.id == "tham_vo_phong" && index == 0 && (m.id == "E" || m.id == "Q")) PopThreads(center);
+            var style=castVisual;
+            if(style!=null&&style.HitRadius>0){
+                center=target!=null?target.Pos:moveStart+Forward*style.FallbackDistance;
+                area=new HitArea(HitKind.Circle,style.HitRadius,360);
+                bonus+=style.MarkerDamageBonus*threads.Count;
+            }
+            if(index==0&&style?.Endpoints!=null&&style.Endpoints.ConsumeOnHit)threads.Clear();
+            else if (Def.id == "tham_vo_phong" && index == 0 && m.id == "Q") PopThreads(center);
             Quaternion inv = Quaternion.Inverse(Quaternion.Euler(0, Facing, 0));
 
             foreach (var d in arena.Dummies)
@@ -174,9 +202,18 @@ namespace TuTien.Arena
                 float3 chest = (float3)d.Pos + new float3(0, 1.12f, 0); Vector3 away = d.Pos - Pos; away.y = 0; away = away.sqrMagnitude > 1e-3f ? away.normalized : Forward;
                 float face = Mathf.Atan2(away.x, away.z) * Mathf.Rad2Deg;
                 if (detonate) { arena.Vfx.Stop(d.SeedFx); d.Seeds = 0; d.SeedFx = 0; arena.Play("Lôi/marker_pop", chest, face, Tier); if (m.id == "Q") Refract(chest); }
-                else arena.Play(Def.element + "/hit", chest - (float3)away * 0.25f, face, Tier);
+                else if(style==null||!style.SuppressDefaultHit) arena.Play(Def.element + "/hit", chest - (float3)away * 0.25f, face, Tier);
                 if (Def.element == "Lôi" && !detonate && m.id != "H") Seed(d);
                 arena.Damage(d, Def.element, m, m.mv / hits * (bonus + extra), m.poise / hits, away, index == 0);
+                if(style?.HitVisual!=null)d.ScheduleHitVisual(style.HitVisual);
+                // Optional additional-hit recipe: this runs ONLY inside the resolved-hit branch.
+                // The primary target already owns the cast visual. No character/skill-specific decision.
+                if(style?.SecondaryHit!=null&&d!=target){
+                    var hit=style.SecondaryHit;
+                    int visual=arena.Vfx.Play(hit,float4x4.TRS((float3)d.Pos,quaternion.RotateY(math.radians(Facing)),1f),Tier);
+                    if(hit.Cast?.FollowTarget==true)
+                        arena.Vfx.BindTarget(visual,d.View.Root,d.View.BodyAnchor());
+                }
             }
             if (light && index == 0 && Def.element == "Kim") AddThread();
             if (!any) return;

@@ -4,6 +4,7 @@
 // Kiểu 0 trận đồ (vành, phù văn, bát quái), 1 sóng chấn vành, 2 vết nứt có nham thạch,
 //      3 quầng hoặc vết cháy, 4 vết cắt thẳng, 5 bóng quạ lửa, 6 xoáy hút
 #include "VfxCommon.hlsl"
+#include "ThuTyCutGeometry.hlsl"
 
 struct V2F { float4 posCS : SV_POSITION; float2 p : TEXCOORD0; float eye : TEXCOORD1; };
 
@@ -146,6 +147,46 @@ float4 Frag(V2F i) : SV_Target
         float n = NoiseTex(p * 0.6 - float2(0, _T.y * 0.35)).r;
         float burn = smoothstep(t * 1.1 - 0.15, t * 1.1 + 0.1, n + (1 - r) * 0.2);
         a = m * burn; x = 0.12 + n * 0.62 * (1 - t * 0.6) + Band(n + (1 - r) * 0.2, t * 1.1, 0.07) * 0.8;
+    }
+    else if (_P0.x > 6.5 && _P0.x < 7.5)
+    {
+        float gap=0,lip=0,hot=0,chip=0;
+        float f=_T.y;
+        [unroll]for(int k=0;k<5;k++){
+            float an=KtFloorAngle(k);
+            float2 q=mul(Rot2(an),p-float2((Hash1(k+9)-.5)*.28,(Hash1(k+17)-.5)*.29));
+            float len=min(.95,KtFloorLength(k));
+            float grow=saturate((f+_P2.x*.8-k*_P2.x*.4)/max(.0001,_P2.x*1.5));
+            float z=q.y/len;
+            float taper=pow(saturate(1-abs(z)),.38);
+            float seg=z*12.0+19.0, cell=floor(seg), phase=frac(seg);
+            float seed=cell+k*31.17;
+            float jitter=lerp(Hash1(seed+1.31),Hash1(seed+2.31),phase)-.5;
+            float sd=q.x+jitter*.021;
+            float d=abs(sd);
+            float w=(.0124+.0060*Hash1(k+4))*taper*lerp(.70,1.35,Hash1(seed+6.2));
+            float aa2=max(.0016,fwidth(sd)*.53);
+            float bevel=.0055*taper*(sd<0?.68:1.22);
+            float inside=1-smoothstep(w-aa2,w+aa2,d);
+            float border=1-smoothstep(w+bevel-aa2,w+bevel+aa2,d);
+            float mask=(1-smoothstep(grow-aa2*2,grow+aa2*2,abs(z)))*smoothstep(1,.83,abs(z));
+            // A small dark side fracture on alternating slashes; never a glowing double rope.
+            float branchPos=(z-lerp(.21,.47,Hash1(k+8)))*3.6;
+            float branchSign=(Hash1(k+29)>.5?1:-1);
+            float branchD=abs(sd-branchSign*(.012+.09*branchPos));
+            float branch=(1-smoothstep(.005-aa2,.005+aa2,branchD))*smoothstep(0,.14,branchPos)*(1-smoothstep(.75,1,branchPos))*mask;
+            gap=max(gap,max(inside*mask,branch*.84));
+            lip=max(lip,max(border*mask,branch*.84));
+            // Broken, asymmetric hot bevel chips; the continuous incision stays dark.
+            float chipped=lerp(.12,1,smoothstep(.31,.57,Hash1(seed+13.7)));
+            float edgeHeat=chipped*(sd<0?.46:1);
+            hot=max(hot,max(0,border-inside)*mask*edgeHeat);
+        }
+        float cool=1-smoothstep(_P2.x,_P2.y,f),end=1-smoothstep(_P2.z,_P2.w,f);
+        float am=saturate(lip*.96)*end;
+        float3 col=lerp(_ColC.rgb,_ColB.rgb,saturate(lip-gap));
+        col+=_ColA.rgb*hot*cool;
+        return float4(col*am,am);
     }
     else
     {

@@ -27,7 +27,7 @@ namespace TuTien.Puppet
         public void Dress(string weapon, float3 woodColor, float3 accentColor)
         {
             for (int i = Root.childCount - 1; i >= 0; i--) Object.Destroy(Root.GetChild(i).gameObject);
-            renderers.Clear(); parts = PuppetRig.Body(weapon);
+            gestureFingers=null; renderers.Clear(); parts = PuppetRig.Body(weapon);
             wood = new Color(woodColor.x, woodColor.y, woodColor.z); accent = new Color(accentColor.x, accentColor.y, accentColor.z);
             foreach (var p in parts)
             {
@@ -52,6 +52,58 @@ namespace TuTien.Puppet
                 block.SetVector(ColC, new Vector4(c.r * 0.45f, c.g * 0.45f, c.b * 0.45f, 0));
                 block.SetVector(P2, new Vector4(0, 0, flash, 0));
                 renderers[i].SetPropertyBlock(block);
+            }
+        }
+
+        Transform[] gestureFingers;
+        // Existing chest mesh is an animated spatial anchor; no new object allocated per cast.
+        public Transform BodyAnchor()
+        {
+            for(int i=0;parts!=null&&i<parts.Count;i++)if(parts[i].Joint==Joint.Spine&&parts[i].Mesh==PartMesh.Chest)return renderers[i].transform;
+            return Root;
+        }
+
+        public void PrepareHandGesture()
+        {
+            if(gestureFingers!=null)return;
+            gestureFingers=new Transform[2];
+            for(int k=0;k<2;k++){
+                var go=new GameObject("Hand gesture digit "+k);
+                gestureFingers[k]=go.transform;gestureFingers[k].SetParent(Root,false);
+                go.AddComponent<MeshFilter>().sharedMesh=Meshes[PartMesh.Limb];
+                var mr=go.AddComponent<MeshRenderer>();mr.sharedMaterial=material;
+                var b=new MaterialPropertyBlock();b.SetVector(ColA,new Vector4(accent.r,accent.g,accent.b,.12f));
+                b.SetVector(ColB,new Vector4(wood.r,wood.g,wood.b,.3f));
+                b.SetVector(ColC,new Vector4(wood.r*.4f,wood.g*.4f,wood.b*.4f,0));mr.SetPropertyBlock(b);go.SetActive(false);
+            }
+        }
+        public void ApplyGesturePose(HandGestureSpec g,float time)
+        {
+            if(g==null)return;
+            float blend=math.smoothstep(0,g.BlendIn,time)*(1-math.smoothstep(g.ReleaseStart,g.ReleaseEnd,time));
+            int arm=(int)(g.Left?Joint.ArmL:Joint.ArmR),fore=(int)(g.Left?Joint.ForeL:Joint.ForeR);
+            Pose.E[arm]=math.lerp(Pose.E[arm],g.ArmEuler,blend);
+            Pose.E[fore]=math.lerp(Pose.E[fore],g.ForeEuler,blend);
+            if(g.PoseOtherArm){
+                int a=(int)(g.Left?Joint.ArmR:Joint.ArmL),f=(int)(g.Left?Joint.ForeR:Joint.ForeL),h=(int)(g.Left?Joint.HandR:Joint.HandL);
+                Pose.E[a]=math.lerp(Pose.E[a],g.OtherArmEuler,blend);
+                Pose.E[f]=math.lerp(Pose.E[f],g.OtherForeEuler,blend);
+                Pose.E[h]=math.lerp(Pose.E[h],g.OtherHandEuler,blend);
+            }
+        }
+        public void RenderHandGesture(HandGestureSpec g,float time)
+        {
+            if(gestureFingers==null)return;
+            bool show=g!=null&&time<g.ReleaseEnd;
+            for(int k=0;k<2;k++){
+                var tr=gestureFingers[k];if(tr.gameObject.activeSelf!=show)tr.gameObject.SetActive(show);
+                if(!show)continue;
+                var j=joints[(int)(g.Left?Joint.HandL:Joint.HandR)];var qr=new quaternion(j);
+                float spread=math.lerp(g.OpenAngle,g.ClosedAngle,math.smoothstep(g.CloseStart,g.CloseEnd,time));
+                float sign=k==0?-1f:1f;
+                tr.localPosition=math.transform(j,g.FingerAnchor+new float3(sign*g.FingerSpacing,0,0));
+                tr.localRotation=math.mul(qr,quaternion.EulerZXY(math.radians(new float3(g.BendAngle,0,sign*spread))));
+                tr.localScale=new Vector3(g.FingerWidth,g.FingerLength*(k==0?.94f:1.06f),g.FingerWidth);
             }
         }
 
