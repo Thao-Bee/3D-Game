@@ -28,5 +28,8 @@
 "van-kiem-quy-nguyen":{"tinhTrang": "dat", "thuTu": 23, "loai": "Chiêu vũ khí", "cao": 5.0},
 "thien-uy-cam-ung":{"tinhTrang": "dat", "thuTu": 33, "loai": "Lĩnh vực", "cao": 6.0},
 "thuan-nghich-phong-hanh":{"tinhTrang": "dat", "thuTu": 38, "loai": "Lĩnh vực", "cao": 6.0},
-"trong-dia-tram-son":{"tinhTrang": "dat", "thuTu": 36, "loai": "Lĩnh vực", "cao": 6.0}
+"trong-dia-tram-son":{"tinhTrang": "dat", "thuTu": 36, "loai": "Lĩnh vực", "cao": 6.0},
+"kho-vinh-dong-mach":{"tinhTrang": "dat", "thuTu": 37, "loai": "Lĩnh vực", "cao": 6.0},
+"tinh-kim-tuyet-tuyen":{"tinhTrang": "dat", "thuTu": 34, "loai": "Lĩnh vực", "cao": 6.0},
+"nhien-nguyen-nghich-menh-kinh":{"tinhTrang": "dat", "thuTu": 46, "loai": "Công pháp", "cao": -1.0}
 }

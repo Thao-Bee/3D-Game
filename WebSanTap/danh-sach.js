@@ -322,6 +322,19 @@ export default [
   "anh": true
  },
  {
+  "id": "tinh-kim-tuyet-tuyen",
+  "ten": "Tĩnh Kim Tuyệt Tuyến",
+  "nguoi": "Thẩm Vô Phong",
+  "he": "Kim",
+  "loai": "Lĩnh vực",
+  "giay": 7,
+  "moTa": "Một miền tĩnh lặng được giăng bằng kim ty. Người đi chậm khiến dây nhường đường, người lao nhanh bị chính đường dây làm khựng.",
+  "tinhTrang": "dat",
+  "thuTu": 34,
+  "cao": 6,
+  "anh": false
+ },
+ {
   "id": "trong-dia-tram-son",
   "ten": "Trọng Địa Trầm Sơn",
   "nguoi": "Thạch Trấn Nhạc",
@@ -331,6 +344,19 @@ export default [
   "moTa": "Đất thu lại vật lìa đất. Lá rơi thẳng; kẻ nhảy bị dằn, cả hàng tên bị bẻ xuống nền trầm tích.",
   "tinhTrang": "dat",
   "thuTu": 36,
+  "cao": 6,
+  "anh": true
+ },
+ {
+  "id": "kho-vinh-dong-mach",
+  "ten": "Khô Vinh Đồng Mạch",
+  "nguoi": "Liễu Thanh Ngâm",
+  "he": "Mộc",
+  "loai": "Lĩnh vực",
+  "giay": 7,
+  "moTa": "Rừng xanh và rừng úa chung một nhịp tim. Kẻ đứng lại bị rễ giữ, độc lan theo một mạch gỗ; người cùng phe nhận lại sức sống.",
+  "tinhTrang": "dat",
+  "thuTu": 37,
   "cao": 6,
   "anh": false
  },
@@ -345,7 +371,7 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 38,
   "cao": 6,
-  "anh": false
+  "anh": true
  },
  {
   "id": "dai-nhat-phan-thien-kinh",
@@ -370,6 +396,19 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 42,
   "anh": true
+ },
+ {
+  "id": "nhien-nguyen-nghich-menh-kinh",
+  "ten": "Nhiên Nguyên Nghịch Mệnh Kinh",
+  "nguoi": "Người luyện công",
+  "he": "Vô hệ",
+  "loai": "Công pháp",
+  "giay": 6,
+  "moTa": "Khi khí lực tưởng đã hết, ba pháp đăng ngà tự cháy, hơi thở lại kết thành ánh sáng.",
+  "tinhTrang": "dat",
+  "thuTu": 46,
+  "cao": -1,
+  "anh": false
  },
  {
   "id": "cau-lua-nuot-hon",
