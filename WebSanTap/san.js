@@ -49,7 +49,7 @@ const tin = id => DS.find(d => d.id === id);
 async function ra(id) { if (!id) return; if (chay && !tha && t < .25) return; if (!bo8().includes(id) && o.includes(id)) { trang = o.indexOf(id) >> 3; sanBo(); } cho = id; veO(); let W; try { W = await lay(id); } catch { cho = null; veO(); $('#tin p').textContent = 'Chiêu này không dựng được trên máy này.'; return; } if (cho !== id) return; cho = null;
   if (nay.W !== nghi && chay && !tha) traQuyen(); if (nay.W !== nghi) phucHoi(nay.W);
   if (tha) nguoi.h = cam.yaw + Math.PI; // ra chiêu theo hướng đang nhìn
-  if (Math.hypot(nguoi.x, nguoi.z) > 9) { nguoi.x = -Math.sin(nguoi.h) * 5.9; nguoi.z = -Math.cos(nguoi.h) * 5.9; nguoi.y = nguoi.vy = 0; cam.x = nguoi.x; cam.z = nguoi.z; } // lao ra khỏi sân: về mép sân, giữ nguyên hướng nhìn
+  if (Math.hypot(nguoi.x, nguoi.z) > 8) { nguoi.x = -Math.sin(nguoi.h) * 5.9; nguoi.z = -Math.cos(nguoi.h) * 5.9; nguoi.y = nguoi.vy = 0; cam.x = nguoi.x; cam.z = nguoi.z; } // lao ra khỏi sân: về mép sân, giữ nguyên hướng nhìn
   datEnv(nguoi.x, nguoi.z, nguoi.h); phucHoi(W); nay = { W, id }; W.scene.add(env); W.caster.root.visible = true; P.root.visible = false; t = 0; chay = true; tha = false; dung_ = false; $('#bDung').classList.remove('bat');
   const d = tin(id); $('#tin h1').textContent = d.ten; $('#tin .phu').textContent = [d.nguoi, d.he, d.loai, d.tinhTrang === 'dat' ? '' : 'chưa đạt, còn sửa'].filter(Boolean).join(' · '); $('#tin p').textContent = d.moTa || ''; veO(); veTua(); }
 function phucHoi(W) { W.enemies.forEach((e, i) => { const g = W.goc?.[i]; if (g) { e.root.position.copy(g.position); e.root.quaternion.copy(g.quaternion); e.root.scale.copy(g.scale); e.root.visible = true; } e.pose?.(); }); }

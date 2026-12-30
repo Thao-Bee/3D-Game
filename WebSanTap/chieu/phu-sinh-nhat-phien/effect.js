@@ -80,6 +80,7 @@ export function createEffect({THREE:T,scene,caster,enemies,seed,rng}){
  k=mix(k,vec3(.035,.049,.044),charcoal);if(layer<.5)k=mix(k,vec3(.54,.62,.57),.28);if(layer>1.5)k*=.87;
  // Water at the foot blooms into an irregular pale passage; the arena remains visible in the valleys.
  float foot=(1.-smoothstep(.055,.62+.34*(n-.5),LP.y));k=mix(k,vec3(.56,.65,.59),foot*.65);
+ {float q=1.-abs(v),nb=fb(vec3(LP.x*1.7+layer*3.,LP.y*1.2-tm*.10,LP.z*1.4)),ho=smoothstep(.22,1.,q+.55*(nb-.5));float bui=.5+.5*sin(axis*3.1+LP.y*2.2+m*4.);float muc=clamp(ho*(.40+.60*bui)+.55*topInk*(.4+.6*m)+.28*pow(1.-lit,2.)*smoothstep(.12,.5,q),0.,1.);muc*=layer<.5?.55:layer<1.5?1.:.86;muc*=mix(1.,smoothstep(.30,.52,fb(vec3(LP.x*13.,LP.y*3.2,LP.z*9.))),.45*(1.-ho));vec3 giay=vec3(.80,.83,.78);k=mix(giay,vec3(.020,.032,.034),muc*.95);k=mix(k,vec3(.30,.40,.38),.22*(1.-muc)*(layer<.5?1.:.5));a*=mix(.20+.25*nb,1.,smoothstep(.02,.55,muc+.35*q));}
  float rag=.75+.24*smoothstep(.15,.63,m);float op=layer<.5?.71:layer<1.5?.94:.83;float ends=smoothstep(.004,.10,1.-abs(x));
  gl_FragColor=vec4(k,a*op*ends*rag*(1.-.84*foot)*smoothstep(.008,.19+.11*(n-.5),LP.y));`;
  const sMat=(j,mat,extra={})=>shader(landV,mat,{fade:{value:0},opening:{value:0},layer:{value:j},...extra},{side:T.DoubleSide,transparent:true,depthWrite:true,forceSinglePass:true});

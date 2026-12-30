@@ -1,5 +1,6 @@
 /* Tam Túc Hàm Chúc — spirit of the Xích Ô spear. Geometry and timing are authored in world space. */
 export const meta={id:'tam-tuc-ham-chuc',ten:'Tam Túc Hàm Chúc',nguoi:'Hạ Chước Hoa',he:'Hoả',loai:'Vũ khí · Xích Ô',bo:'vong',giay:4.5,tha:.9,moTa:'Quạ ba chân tách khỏi mũi thương, thắp năm đèn rồi đem lửa về.',nhip:[[0,'Xù lông'],[.5,'Thắp năm đèn'],[1.8,'Thu cánh'],[2.1,'Xuyên tâm'],[2.35,'Ngũ chúc'],[2.8,'Về thương']]};
+import {khoi} from '../../bo-khung/cong-cu.js';
 export function createEffect({THREE:T,scene,camera,caster,enemies,rng,seed}){
  const root=new T.Group();root.name='Tam Túc Hàm Chúc';scene.add(root);
  const G=(p,n)=>{const g=new T.Group();g.name=n||'';p.add(g);return g},V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),C=x=>new T.Color(x),P=Math.PI,TA=P*2,S=(a,b,t)=>{let u=Math.min(1,Math.max(0,(t-a)/(b-a)));return u*u*(3-2*u)},mix=(a,b,v)=>a+(b-a)*v,cl=t=>Math.max(0,Math.min(1,t)),env=(a,b,c,d,t)=>S(a,b,t)*(1-S(c,d,t)),R=rng((seed^0xcf33ca)>>>0),rand=(a,b)=>mix(a,b,R());
@@ -7,7 +8,15 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,rng,seed}){
  const glEnd='\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
  const vertexSolid=new T.MeshStandardMaterial({vertexColors:true,metalness:.21,roughness:.62,envMapIntensity:.75,emissive:0x301205,emissiveIntensity:.53,side:T.DoubleSide});
  const wingSolid=vertexSolid.clone();wingSolid.metalness=.18;wingSolid.roughness=.69;
- const plumeShader=shader=>{shader.vertexShader='attribute vec2 plume; varying vec2 plumeQ;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n plumeQ=plume;');shader.fragmentShader='varying vec2 plumeQ;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+const noise=`
+float hs(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+float no(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){return no(p)*.56+no(p*2.05+4.71)*.28+no(p*4.19-1.73)*.16;}
+vec3 fire(float h){vec3 dark=vec3(.178,.007,.0025),red=vec3(.90,.039,.007),body=vec3(2.45,.29,.024),gold=vec3(3.15,1.08,.102),ivory=vec3(4.,2.92,1.75);h=clamp(h,0.,1.);vec3 a=mix(dark,red,smoothstep(.04,.36,h));a=mix(a,body,smoothstep(.31,.62,h));a=mix(a,gold,smoothstep(.58,.83,h));return mix(a,ivory,smoothstep(.84,.99,h));}
+`;
+ const plumeShader=shader=>{shader.uniforms.tm=tm;shader.vertexShader='attribute vec2 plume; varying vec2 plumeQ;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n plumeQ=plume;');shader.fragmentShader='uniform float tm;varying vec2 plumeQ;\n'+noise+shader.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+ {float u=plumeQ.x<0.?.22:plumeQ.x,k=plumeQ.x<0.?.4:abs(plumeQ.y);vec3 q=vViewPosition*1.9;float n=fb(vec3(q.xy*2.6,u*4.-tm*5.)),m=fb(vec3(u*9.-tm*9.,plumeQ.y*2.6,n*3.));
+ if(plumeQ.x>=0.&&smoothstep(.52,1.,u)*(.45+.55*k)>.28+.95*m)discard;float h=.30+.34*u+.30*n+.22*(1.-k)*u-.10;totalEmissiveRadiance+=fire(h)*(.16+.52*u);}`).replace('#include <color_fragment>',`#include <color_fragment>
  if(plumeQ.x>=0.){float u=plumeQ.x,k=plumeQ.y;float ft=sin(67.*u-11.*abs(k)+1.32*sin(u*8.+k*3.));
  float vaneMask=smoothstep(.52,.91,ft);float warm=.65+.23*(1.-abs(k))+.12*vaneMask;
  diffuseColor.rgb*=warm;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.24,.064,.013),.36*smoothstep(.73,1.,abs(k))*(.47+.53*u));
@@ -75,12 +84,7 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,rng,seed}){
  for(let i=0;i<6;i++)bone(staff,[0,.92+i*.077,0],[0,.956+i*.077,0],.050,.050,gold);
  loft(staff,14,8,(u,v)=>{let a=TA*v,r=Math.pow(Math.sin(P*u),.70)*(.129-.055*u)+.004;return[V(r*Math.cos(a),1.33+.46*u,.48*r*Math.sin(a)),colorBetween(0x4b2b21,0xffd983,.45+.48*Math.sin(a)+.082*u)]});mesh(spear,staff.geo(),vertexSolid,'Thân thương');
  const quills=[];for(let i=0;i<6;i++){let q=G(spear,'Lông khóa chân thương'),geo=batch(),a=TA*i/6;q.position.set(.04*Math.cos(a),1.40,.04*Math.sin(a));vane(geo,[0,0,0],[.18*Math.cos(a),.34,.18*Math.sin(a)],.048,gold,0,.026);mesh(q,geo.geo(),wingSolid);quills.push(q)}
-const noise=`
-float hs(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
-float no(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
-float fb(vec3 p){return no(p)*.56+no(p*2.05+4.71)*.28+no(p*4.19-1.73)*.16;}
-vec3 fire(float h){vec3 dark=vec3(.178,.007,.0025),red=vec3(.90,.039,.007),body=vec3(2.45,.29,.024),gold=vec3(3.15,1.08,.102),ivory=vec3(4.,2.92,1.75);h=clamp(h,0.,1.);vec3 a=mix(dark,red,smoothstep(.04,.36,h));a=mix(a,body,smoothstep(.31,.62,h));a=mix(a,gold,smoothstep(.58,.83,h));return mix(a,ivory,smoothstep(.84,.99,h));}
-`;
+
  // Closed flame envelopes, painted by the approved Xích Ô palette. Plane light is only the cast light on stone.
  const fireVS=`varying vec2 U;varying vec3 PP;uniform float tm,tip,seedA;void main(){U=uv;PP=position;float z=uv.y,a=uv.x*6.283185;
  float twist=.38*sin(z*3.4-tm*5.1+seedA)+.23*sin(z*6.+tm*2.+seedA);float ca=cos(twist),sa=sin(twist);
@@ -171,9 +175,9 @@ vec3 fire(float h){vec3 dark=vec3(.178,.007,.0025),red=vec3(.90,.039,.007),body=
  function lampAt(t){let intensity=0;const bary=V();for(const q of lamps){let age=t-q.drop,burst=t-q.at,fall=S(0,.17,age),g=S(-.012,.075,age),off=1-S(-.016,.09,burst),signal=env(1.80,1.99,q.at,q.at+.095,t);
  q.lamp.visible=g*off>.002;q.lamp.position.copy(q.spawn).lerp(q.center,fall);q.lamp.scale.setScalar(g*Math.max(.01,off));q.lamp.quaternion.setFromUnitVectors(up,V(-.48*q.center.x/5,.96,-.48*q.center.z/5).normalize());q.lamp.quaternion.slerp(new T.Quaternion(),1-signal);
  q.f.scale.set(.25+.037*Math.sin(t*17+q.i),.71+.095*Math.sin(t*13+q.i*.5),.25);q.f.material.uniforms.fade.value=.94;
- const h=env(-.001,.059,.135,.48,burst);q.pillar.visible=h>.002;q.pillar.position.set(q.center.x,.065,q.center.z);
+ const h=env(-.001,.059,.20,.62,burst);q.pillar.visible=h>.002;q.pillar.position.set(q.center.x,.065,q.center.z);
  let incline=.13+.42*S(.015,.25,burst);q.pillar.quaternion.setFromUnitVectors(up,V(-incline*q.center.x/4.7,1,-incline*q.center.z/4.7).normalize());
- let y=.45+2.60*S(-.001,.12,burst),r=.27+.40*h;q.pl.scale.set(r,y*(.65+.35*h),r);q.pl.material.uniforms.fade.value=h;q.sleeve.scale.set(r*.63,y*.78,r*.65);q.sleeve.material.uniforms.fade.value=h*.73;
+ let y=.5+3.7*S(-.001,.12,burst),r=.42+.52*h;q.pl.scale.set(r,y*(.65+.35*h),r);q.pl.material.uniforms.fade.value=h;q.sleeve.scale.set(r*.63,y*.78,r*.65);q.sleeve.material.uniforms.fade.value=h*.73;
  let heat=g*(.42+.13*Math.sin(t*12+q.i))*(1-S(-.02,.19,burst))+1.24*h;let ash=S(.04,.19,burst)*(1-S(.34,1.60,burst));q.pool.visible=heat+ash>.014;q.pool.material.uniforms.heat.value=heat;q.pool.material.uniforms.te.value=ash;q.pool.scale.setScalar(.57+.51*S(.01,.21,burst));
  bary.addScaledVector(q.center,h*h);intensity+=h*h}blastLight.intensity=7.5*Math.min(intensity,2.4);if(intensity>0)blastLight.position.copy(bary.multiplyScalar(1/intensity)).y=1.02;else blastLight.position.set(0,1.02,0)}
  function ptAt(t,bird){let any=false;for(let i=0;i<N;i++){const [a,b,c,d,e]=rr[i];let p=V(),s=0,h=.57;if(i<125){let qi=i%5,q=lamps[qi],age=t-q.at-.076*a,life=.29+.39*c;const u=cl(age/life);if(age>0&&age<life){let ang=b*TA,rad=u*(.44+1.09*e);p.copy(q.center);p.x+=Math.sin(ang)*rad-q.center.x*.15*u;p.z+=Math.cos(ang)*rad-q.center.z*.15*u;p.y=.25+(.58+2.12*c)*Math.sin(P*u*.79)+.22*u;s=(.032+.079*d)*Math.sin(P*u)**.50;h=.24+.52*(1-u)}}else{let born=.28+a*1.57,age=t-born,life=.18+.36*c;if(age>0&&age<life){let u=age/life;p.copy(xyz(born));p.x+=(b-.5)*.53*u;p.y-=(.12+.56*e)*u*u;p.z+=(d-.5)*.66*u;s=(.023+.040*b)*(1-u);h=.56+.16*(1-u)}}pts.set(p.toArray(),i*3);radii[i]=s;let kc=s>0?colorBetween(0x832910,0xffb44d,h):C(0);col.set([kc.r,kc.g,kc.b],i*3);if(s>.002)any=true}sparks.visible=any;for(const a of Object.values(pointsG.attributes))a.needsUpdate=true}
@@ -181,7 +185,9 @@ vec3 fire(float h){vec3 dark=vec3(.178,.007,.0025),red=vec3(.90,.039,.007),body=
  scene.onBeforeRender=function(...args){origBefore?.apply(this,args);if(dim>.001){let sceneEnv=scene.children.find(x=>x.userData?.key?.isDirectionalLight);for(const l of sceneEnv?.children||[]){if(l.isDirectionalLight||l.isHemisphereLight){saved.push([l,l.intensity]);l.intensity*=1-dim}}}};
  scene.onAfterRender=function(...args){for(const [l,k] of saved)l.intensity=k;saved.length=0;origAfter?.apply(this,args)};
  const waking=flame(root,'Lửa thu nhỏ trước khi quạ tỉnh',24);
- const at=t=>{tm.value=t;root.visible=t<4.4995;getPerch(t);dim=.23*env(1.80,1.99,2.27,2.46,t);const bird=birdAt(t);const sleep=S(4.08,4.49,t);crow.scale.multiplyScalar(1-.987*sleep);crow.position.y-=.18*sleep;shaftLight.intensity*=1-sleep;
+ const duoi=[khoi(root,90,0xff4a10,{cong:true,sang:.95}),khoi(root,40,0xffb04a,{cong:true,sang:1.0})],dq=Array.from({length:90},()=>[R(),R(),R(),R(),R()]);duoi.forEach(o=>o.renderOrder=6);
+ function veDuoi(t){const m0=env(.10,.35,2.75,3.05,t);duoi.forEach((o,l)=>o.dat((i,g)=>{const [a,b,c,d,e]=dq[i],u=(t*(1.5+.8*d)+a)%1,age=u*(l?.16:.42),s=t-age;if(s<.06||m0<.01)return;const p=xyz(s),v=xyz(s+.01).sub(xyz(s-.01));v.y=0;v.normalize();const ngang=(b-.5)*2*(e<.6?.62:.18)*(1-.5*u);g(p.x-v.z*ngang,p.y+(c-.5)*.22+.45*u*u,p.z+v.x*ngang,(l?.13:.20+.20*c)*(1-.55*u),m0*(l?.42:.36)*(1-u)*(1-u),a*6+u*2)}))}
+ const at=t=>{tm.value=t;veDuoi(t);root.visible=t<4.4995;getPerch(t);dim=.23*env(1.80,1.99,2.27,2.46,t);const bird=birdAt(t);const sleep=S(4.08,4.49,t);crow.scale.multiplyScalar(1-.987*sleep);crow.position.y-=.18*sleep;shaftLight.intensity*=1-sleep;
  spear.scale.setScalar(1-.997*S(4.28,4.497,t));if(t<4.28)spear.scale.setScalar(1);const wake=(1-S(.018,.31,t))*.66;waking.visible=wake>.003;waking.position.copy(resting).y-=.29;waking.scale.set(wake*.37,wake*.98,wake*.37);lampAt(t);ptAt(t,bird);
  for(let i=0;i<enemies.length;i++){let e=enemies[i],p=e.root.position,q=lamps.reduce((a,b)=>Math.hypot(p.x-a.center.x,p.z-a.center.z)<=Math.hypot(p.x-b.center.x,p.z-b.center.z)?a:b);let h=env(q.at,q.at+.045,q.at+.10,q.at+.37,t);e.pose({cui:-.26*h,nghieng:((i%2)?1:-1)*h*.14,vaiT:[-.46*h,.12+.12*h],vaiP:[-.28*h,.12+.17*h],goiT:.19*h,y:-.057*h})}};
  return{update:at,dispose(){scene.onBeforeRender=origBefore;scene.onAfterRender=origAfter;for(let [l,k] of saved)l.intensity=k;saved.length=0;root.removeFromParent();root.traverse(o=>{if(o.geometry)privateResources.add(o.geometry);for(let m of [].concat(o.material||[]))privateResources.add(m);if(o.isLight||o.isInstancedMesh)privateResources.add(o)});for(const r of privateResources)r?.dispose?.();caster.pose();enemies.forEach(e=>e.pose())}};

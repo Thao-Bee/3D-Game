@@ -33,7 +33,7 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
  // Adaptation of the approved rolled bodies and longitudinal fibres. All 16
  // currents are true world-space tubes, advected toward +X, split between
  // ankle height and chest height. Their sparse interior strands add depth.
- const flows=Array.from({length:18},(_,i)=>({lane:mix(-8.1,8.1,i%9/8)+R(-.37,.37),height:i<9?R(.18,.36):R(1.05,1.53),len:R(3.85,7.10),ph:R(.0,23.0),width:i<9?R(.36,.59):R(.43,.70)}));
+ const flows=Array.from({length:18},(_,i)=>({lane:mix(-8.1,8.1,i%9/8)+R(-.37,.37),height:i<9?R(.55,.95):R(1.7,3.0),len:R(8.5,14.5),ph:R(.0,23.0),width:i<9?R(.20,.34):R(.26,.46)}));
  const flowG=`uniform float t,ret,s,rad;uniform vec3 fanPos;attribute vec4 lane;attribute vec2 strand;varying vec3 w,N;varying vec2 st;varying float seed,B;
  void main(){float u=uv.x,v=uv.y,z0=lane.x,y0=lane.y,len=lane.z,ph=lane.w,wt=strand.x,kind=strand.y;float speed=2.16+.29*sin(ph);float x=mod(ph+t*speed,18.+len)-9.-len+u*len;float roll=ph*.53+t*.7+u*3.5;
  vec3 p=vec3(x,y0+.09*sin(u*4.3+ph+t*.56),z0+.22*sin(u*4.9+ph+t*.51)+.08*sin(u*9.3-t*.85));
@@ -48,8 +48,8 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
  float adv=u*5.-t*2.0+seed*.39;float vapor=fb(vec3(adv,cos(a)*2.2,sin(a)*2.4+seed));float folds=fb(vec3(adv*1.61,cos(a)*4.4,seed*.21+t*.17));float streak=v+.023*sin(u*8.6+seed+t*1.63)+.057*(vapor-.50);
  float fibers=1.-smoothstep(.03,.16,abs(fract(streak*12.)-.5));float faint=pow(.5+.5*cos(a*3.+u*2.9+seed*.82),2.);
  float fade=smoothstep(0.,.22,u)*(1.-smoothstep(.77,1.,u));float clipR=(1.-smoothstep(rad-.64,rad+.02,r));clipR=mix(clipR,1.-smoothstep(8.45,9.03,r),ret);
- vec3 col=mix(vec3(.080,.184,.159),vec3(.68,.86,.78),.34*vapor+.34*fres+.18*faint);col+=vec3(.21,.33,.27)*fibers*(.12+.42*faint);
- float opacity=s*(1.-smoothstep(.85,1.,ret))*fade*clipR*(.16+.33*vapor+.12*fres+.062*fibers*faint)*(.39+.61*folds);
+ vec3 col=mix(vec3(.16,.27,.25),vec3(.86,.95,.90),.62*vapor+.34*fres+.18*faint);col+=vec3(.21,.33,.27)*fibers*(.12+.42*faint);
+ float opacity=s*(1.-smoothstep(.85,1.,ret))*fade*clipR*(.05+.95*smoothstep(.34,.72,vapor)+.10*fres+.062*fibers*faint)*(.39+.61*folds);
  if(opacity<.006)discard;gl_FragColor=vec4(col,opacity);`+fin+`}`;
  const strandFS=`varying vec3 w,N;varying vec2 st;varying float seed,B;uniform float s,t,ret,rad;void main(){float r=length(w.xz);if(r>9.06)discard;float u=st.x,leave=1.-smoothstep(.83,1.,ret),taper=smoothstep(0.,.19,u)*(1.-smoothstep(.77,1.,u)),clipR=mix(1.-smoothstep(rad-.64,rad+.02,r),1.-smoothstep(8.45,9.03,r),ret),a=s*taper*clipR*leave*(.064+.14*pow(.5+.5*sin(u*19.-t*8.+seed),2.));gl_FragColor=vec4(.61,.83,.75,a);`+fin+`}`;
  function makeWind(detail,inner=false){let p=[],uv=[],data=[],a2=[],idx=[],countU=52;
@@ -59,12 +59,12 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
  // Grass grows into the domain at the frame of the passing edge, then every
  // blade bends in positive X. The world-space bend is added after base/shape
  // placement so local leaf orientations cannot accidentally reverse direction.
- const gp=[],gc=[],gh=[],ga=[];const nClumps=294;for(let i=0;i<nClumps;i++){let a=i*2.39996+R(-.15,.15),rad=8.66*Math.sqrt((i+.5)/nClumps),x=Math.cos(a)*rad,z=Math.sin(a)*rad;let n=3+i%2,h0=R(.19,.46),seed=R(.0,2.2);for(let j=0;j<n;j++){let bx=x+R(-.14,.14),bz=z+R(-.15,.15),h=h0*R(.66,1.23),wid=R(.018,.043),angle=R(0,tau);const sid=V(Math.cos(angle),0,Math.sin(angle)),green=C(j%2?0x416b58:0x567d63),deep=C(0x263e31),rows=[];
+ const gp=[],gc=[],gh=[],ga=[];const nClumps=900;for(let i=0;i<nClumps;i++){let a=i*2.39996+R(-.15,.15),rad=8.66*Math.sqrt((i+.5)/nClumps),x=Math.cos(a)*rad,z=Math.sin(a)*rad;let n=3+i%2,h0=R(.42,.86),seed=R(.0,2.2);for(let j=0;j<n;j++){let bx=x+R(-.14,.14),bz=z+R(-.15,.15),h=h0*R(.66,1.23),wid=R(.020,.044),angle=R(0,tau);const sid=V(Math.cos(angle),0,Math.sin(angle)),green=C(j%2?0x5f9466:0x86b07a),deep=C(0x16281f),rows=[];
  for(let k=0;k<=6;k++){let u=k/6,w=wid*Math.sin(pi*u)**.57,mid=V(bx+.026*u*u,h*u,bz+.03*Math.sin(angle)*u);rows.push([mid.clone().addScaledVector(sid,-w),mid.clone().addScaledVector(sid,w)]);}
  for(let k=0;k<6;k++)for(let [u,j] of [[k,0],[k+1,0],[k+1,1],[k,0],[k+1,1],[k,1]]){let p=rows[u][j];gp.push(...p.toArray());ga.push(bx,bz,h,seed);gh.push(u/6);let c=deep.clone().lerp(green,.28+.72*u/6).multiplyScalar(j?.91:1.05);gc.push(c.r,c.g,c.b);}}}
  const gg=new T.BufferGeometry();for(let [name,p,n] of [['position',gp,3],['tint',gc,3],['rootData',ga,4],['height',gh,1]])gg.setAttribute(name,new T.Float32BufferAttribute(p,n));
  const grass=mesh(gg,shader(`attribute vec3 tint;attribute vec4 rootData;attribute float height;uniform float t,rad,ret;uniform vec3 hub;varying vec3 c,w;varying float g,h;void main(){vec2 root=rootData.xy;float d=length(root-hub.xz);float keep=1.-smoothstep(rad-.14,rad+.06,d);vec3 p=position;
- float wave=.50+.50*sin(root.x*1.82-t*4.1+.42*sin(root.y*.98)+.12*rootData.w);float lean=(.34+.41*wave)*rootData.z*pow(height,1.77);p.x+=lean*keep;p.y*=keep;p.y-=rootData.z*.17*wave*height*height*keep;p.z+=.024*sin(root.y+t*1.2+rootData.w)*height*height;
+ float wave=.50+.50*sin(root.x*1.82-t*4.1+.42*sin(root.y*.98)+.12*rootData.w);float lean=(.22+.62*wave)*rootData.z*pow(height,1.77);p.x+=lean*keep;p.y*=keep;p.y-=rootData.z*.17*wave*height*height*keep;p.z+=.024*sin(root.y+t*1.2+rootData.w)*height*height;
  w=p;c=tint*(.84+.16*wave);g=keep;h=height;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,`varying vec3 c,w;varying float g,h;void main(){if(g<.015||length(w.xz)>9.)discard;vec3 col=c*(.79+.47*h)+vec3(.017,.044,.028)*pow(h,4.);gl_FragColor=vec4(col,1.);`+fin+`}`,
  {t:clock,rad:boundary,ret:retreat,hub},{side:T.DoubleSide}));grass.name='Cỏ rạp thuận +X';grass.frustumCulled=false;
  // A few drifting long leaves are additional direction cues: their positions
