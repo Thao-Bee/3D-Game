@@ -22,10 +22,11 @@ const kho = new Map(), GIU = 12; let nay = { W: nghi, id: null };
 function vaDiem(o) { for (const m of [].concat(o.material || [])) if (m.isShaderMaterial && /gl_PointSize\s*=/.test(m.vertexShader) && !m.uniforms.uPx) { m.uniforms.uPx = px; m.vertexShader = 'uniform float uPx;\n' + m.vertexShader.replace(/gl_PointSize\s*=\s*([^;]+);/g, 'gl_PointSize=($1)*uPx;'); m.needsUpdate = true; } }
 const lay = id => { let k = kho.get(id); if (k) { k.dung = performance.now(); return k.hua; } k = { dung: performance.now() }; k.hua = dung(id).then(W => (k.W = W, W)); k.hua.catch(e => { console.error(id, e); kho.delete(id); }); kho.set(id, k); don(); return k.hua; };
 let hang = Promise.resolve();
+let envThu = null;
 function dung(id) { const viec = async () => { const mod = await import(`./chieu/${id}/effect.js`), W = startEffect(R, mod, { khongMoiTruong: true });
   W.goc = W.enemies.map(e => e.root.clone(false)); W.scene.traverse(vaDiem); W.update(0);
   // biên dịch trước mọi shader với đủ đèn
-  const an = []; W.scene.traverse(o => { if (!o.visible && !o.isLight) { an.push(o); o.visible = true; } }); const cha = env.parent; W.scene.add(env); try { await R.compileAsync(W.scene, W.camera); } finally { an.forEach(o => o.visible = false); if (cha) cha.add(env); }
+  const an = []; W.scene.traverse(o => { if (!o.visible && !o.isLight) { an.push(o); o.visible = true; } }); envThu ??= env.clone(); W.scene.add(envThu); try { await R.compileAsync(W.scene, W.camera); } finally { an.forEach(o => o.visible = false); W.scene.remove(envThu); } // bản sao để sân đang chơi không bị mất đèn
   return W; }; const h = hang.then(viec, viec); hang = h.catch(() => {}); return h; }
 function don() { const x = [...kho].filter(([id, k]) => k.W && id !== nay.id && !bo8().includes(id)).sort((a, b) => a[1].dung - b[1].dung); while (kho.size > GIU && x.length) { const [id, k] = x.shift(); k.W.dispose(); kho.delete(id); } }
 

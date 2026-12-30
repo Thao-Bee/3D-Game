@@ -140,6 +140,20 @@ export default [
   "anh": true
  },
  {
+  "id": "trieu-sinh-nguyet-lac",
+  "ten": "Triều Sinh Nguyệt Lạc",
+  "nguoi": "Giang Tịch Dao",
+  "he": "Thuỷ",
+  "loai": "Chiêu cuối Q",
+  "giay": 6,
+  "moTa": "Biển rút trước khi biển tới; trăng ở trong ngọn triều và còn lại trên mặt hồ.",
+  "tinhTrang": "chua",
+  "thuTu": 14,
+  "cao": 8,
+  "ghiChu": "Trăng còn thô, sóng che người đánh. MM đang sửa.",
+  "anh": true
+ },
+ {
   "id": "huyen-nhac-tran-the",
   "ten": "Huyền Nhạc Trấn Thế",
   "nguoi": "Thạch Trấn Nhạc",
@@ -150,6 +164,72 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 15,
   "cao": 15,
+  "anh": true
+ },
+ {
+  "id": "van-lai-cau-tich",
+  "ten": "Vạn Lại Câu Tịch",
+  "nguoi": "Cố Hàn Y",
+  "he": "Băng",
+  "loai": "Chiêu cuối Q",
+  "giay": 5.5,
+  "moTa": "Bảy tiếng đàn đóng băng vạn vật, một tiếng cuối làm thinh không vỡ.",
+  "tinhTrang": "dat",
+  "thuTu": 16,
+  "cao": 3,
+  "anh": true
+ },
+ {
+  "id": "nhat-niem-xuan-thu",
+  "ten": "Nhất Niệm Xuân Thu",
+  "nguoi": "Liễu Thanh Ngâm",
+  "he": "Mộc",
+  "loai": "Chiêu cuối Q",
+  "giay": 6,
+  "moTa": "Mầm gieo xuống đất, hoa nở một niệm để chữa lành, lá lìa cành một niệm để trấn địch.",
+  "tinhTrang": "dat",
+  "thuTu": 17,
+  "cao": 12,
+  "anh": true
+ },
+ {
+  "id": "phu-van-dai-mong",
+  "ten": "Phù Vân Đại Mộng",
+  "nguoi": "Phó Du Vân",
+  "he": "Phong",
+  "loai": "Chiêu cuối Q",
+  "giay": 6.5,
+  "moTa": "Một đám mây mơ giữa sân, mượn lam của nước và tím của sét rồi trở về màu trắng.",
+  "tinhTrang": "chua",
+  "thuTu": 18,
+  "cao": 8,
+  "ghiChu": "Mây và lốc còn nhỏ, chưa ra khí thế chiêu cuối. MM đang sửa.",
+  "anh": true
+ },
+ {
+  "id": "tam-tuc-ham-chuc",
+  "ten": "Tam Túc Hàm Chúc",
+  "nguoi": "Hạ Chước Hoa",
+  "he": "Hoả",
+  "loai": "Chiêu vũ khí",
+  "giay": 4.5,
+  "moTa": "Quạ ba chân tách khỏi mũi thương, thắp năm đèn rồi đem lửa về.",
+  "tinhTrang": "dat",
+  "thuTu": 21,
+  "cao": 5,
+  "anh": true
+ },
+ {
+  "id": "that-tuyet-doan-truong-khuc",
+  "ten": "Thất Tuyết Đoạn Trường Khúc",
+  "nguoi": "Cố Hàn Y",
+  "he": "Băng",
+  "loai": "Chiêu vũ khí",
+  "giay": 5,
+  "moTa": "Bảy tiếng đàn kết bảy cánh sen băng quanh đối thủ, nốt khép cuối giấu ánh trời trong nụ rồi tan thành một đời tuyết.",
+  "tinhTrang": "dat",
+  "thuTu": 24,
+  "cao": 2,
   "anh": true
  },
  {
