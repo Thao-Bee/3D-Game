@@ -309,6 +309,19 @@ export default [
   "anh": true
  },
  {
+  "id": "thien-uy-cam-ung",
+  "ten": "Thiên Uy Cảm Ứng",
+  "nguoi": "Lục Kinh Trập",
+  "he": "Lôi",
+  "loai": "Lĩnh vực",
+  "giay": 7,
+  "moTa": "Trời đang nhìn; mỗi lần xuất chiêu ghi một khóa sét, đủ ba lần mới bị thiên uy giáng.",
+  "tinhTrang": "dat",
+  "thuTu": 33,
+  "cao": 6,
+  "anh": false
+ },
+ {
   "id": "dai-nhat-phan-thien-kinh",
   "ten": "Đại Nhật Phần Thiên Kinh",
   "nguoi": "Người luyện Hỏa",
