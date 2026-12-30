@@ -36,7 +36,7 @@ try { const s = JSON.parse(localStorage.sanTapO2 || 'null'); if (s) for (const [
 async function sanBo() { const n = trang; for (const id of bo8()) { if (n !== trang) return; if (id) await lay(id).catch(() => {}); } }
 const doiBo = k => { if (SO < 2) return; trang = (trang + k + SO) % SO; veO(); sanBo(); };
 const tin = id => DS.find(d => d.id === id);
-async function ra(id) { if (!id) return; if (chay && !tha && t < .25) return; cho = id; veO(); let W; try { W = await lay(id); } catch { cho = null; veO(); $('#tin p').textContent = 'Chiêu này không dựng được trên máy này.'; return; } if (cho !== id) return; cho = null;
+async function ra(id) { if (!id) return; if (chay && !tha && t < .25) return; if (!bo8().includes(id) && o.includes(id)) { trang = o.indexOf(id) >> 3; sanBo(); } cho = id; veO(); let W; try { W = await lay(id); } catch { cho = null; veO(); $('#tin p').textContent = 'Chiêu này không dựng được trên máy này.'; return; } if (cho !== id) return; cho = null;
   if (nay.W !== nghi && chay && !tha) traQuyen(); if (nay.W !== nghi) phucHoi(nay.W);
   if (tha) nguoi.h = cam.yaw + Math.PI; // ra chiêu theo hướng đang nhìn
   datEnv(nguoi.x, nguoi.z, nguoi.h); phucHoi(W); nay = { W, id }; W.scene.add(env); W.caster.root.visible = true; P.root.visible = false; t = 0; chay = true; tha = false; dung_ = false; $('#bDung').classList.remove('bat');

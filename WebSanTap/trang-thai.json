@@ -1,10 +1,13 @@
 {
-"cau-lua-nuot-hon":{"tinhTrang": "dat", "thuTu": 0, "nguoi": "Bản thử", "moTa": "Quả cầu lửa bay ra giữa sân, nuốt linh hồn kẻ địch xung quanh rồi tan thành tàn lửa."},
+"cau-lua-nuot-hon":{"tinhTrang": "dat", "thuTu": 99, "nguoi": "Bản thử", "moTa": "Quả cầu lửa bay ra giữa sân, nuốt linh hồn kẻ địch xung quanh rồi tan thành tàn lửa."},
 "kim-o-truc-nhat":{"tinhTrang": "dat", "thuTu": 1, "cao": 5, "loai": "Chiêu E"},
 "nhat-thiem-quy-sao":{"tinhTrang": "dat", "thuTu": 2, "loai": "Chiêu E"},
 "thu-ty":{"tinhTrang": "chua", "thuTu": 3, "ghiChu": "Lưới tơ còn thưa, nhát cắt còn nhỏ. MM đang làm lại."},
 "kinh-thuy-phan-nguyet":{"tinhTrang": "dat", "thuTu": 4, "loai": "Chiêu E"},
 "huyen-thach":{"tinhTrang": "dat", "thuTu": 5, "cao": 8},
 "doan-huyen":{"tinhTrang": "dat", "thuTu": 6},
-"tu-phong":{"tinhTrang": "chua", "thuTu": 8, "ghiChu": "Dải gió còn thưa và cứng. MM đang làm lại."}
+"tu-phong":{"tinhTrang": "chua", "thuTu": 8, "ghiChu": "Dải gió còn thưa và cứng. MM đang làm lại."},
+"nay-mam":{"tinhTrang": "dat", "thuTu": 7, "loai": "Chiêu E"},
+"thien-ti-kiem-tran":{"tinhTrang": "dat", "thuTu": 13, "loai": "Chiêu cuối Q", "cao": 7.0},
+"kinh-trap-thien-loi":{"tinhTrang": "dat", "thuTu": 12, "loai": "Chiêu cuối Q", "cao": 10.0}
 }

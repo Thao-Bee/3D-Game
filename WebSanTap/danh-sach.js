@@ -1,17 +1,5 @@
 export default [
  {
-  "id": "cau-lua-nuot-hon",
-  "ten": "Cầu lửa nuốt hồn",
-  "nguoi": "Bản thử",
-  "he": "Hoả",
-  "loai": "Chiêu E",
-  "giay": 7,
-  "moTa": "Quả cầu lửa bay ra giữa sân, nuốt linh hồn kẻ địch xung quanh rồi tan thành tàn lửa.",
-  "tinhTrang": "dat",
-  "thuTu": 0,
-  "anh": true
- },
- {
   "id": "kim-o-truc-nhat",
   "ten": "Kim Ô Trục Nhật · Lạc Nhật",
   "nguoi": "Hạ Chước Hoa",
@@ -87,6 +75,18 @@ export default [
   "anh": true
  },
  {
+  "id": "nay-mam",
+  "ten": "Nảy Mầm",
+  "nguoi": "Liễu Thanh Ngâm",
+  "he": "Mộc",
+  "loai": "Chiêu E",
+  "giay": 3.6,
+  "moTa": "Năm hạt roi đã gieo: mạch đất trỗi dậy, rễ mùa xuân khóa ba địch rồi tàn đi chỉ còn mầm.",
+  "tinhTrang": "dat",
+  "thuTu": 7,
+  "anh": true
+ },
+ {
   "id": "tu-phong",
   "ten": "Tụ Phong",
   "nguoi": "Phó Du Vân",
@@ -97,6 +97,44 @@ export default [
   "tinhTrang": "chua",
   "thuTu": 8,
   "ghiChu": "Dải gió còn thưa và cứng. MM đang làm lại.",
+  "anh": true
+ },
+ {
+  "id": "kinh-trap-thien-loi",
+  "ten": "Kinh Trập Thiên Lôi",
+  "nguoi": "Lục Kinh Trập",
+  "he": "Lôi",
+  "loai": "Chiêu cuối Q",
+  "giay": 5,
+  "moTa": "Xin trời một tia, bẻ ở đao chia cho sáu địch. Mây tách, nắng rọi cho lộc xuân.",
+  "tinhTrang": "dat",
+  "thuTu": 12,
+  "cao": 10,
+  "anh": true
+ },
+ {
+  "id": "thien-ti-kiem-tran",
+  "ten": "Thiên Ti Kiếm Trận",
+  "nguoi": "Thẩm Vô Phong",
+  "he": "Kim",
+  "loai": "Chiêu cuối Q",
+  "giay": 4.5,
+  "moTa": "Hắn dệt một chiếc lồng bằng tơ kiếm, quay lưng rồi búng tay. Cái chết đến sau khi chiếc lồng đã biến mất.",
+  "tinhTrang": "dat",
+  "thuTu": 13,
+  "cao": 7,
+  "anh": true
+ },
+ {
+  "id": "cau-lua-nuot-hon",
+  "ten": "Cầu lửa nuốt hồn",
+  "nguoi": "Bản thử",
+  "he": "Hoả",
+  "loai": "Chiêu E",
+  "giay": 7,
+  "moTa": "Quả cầu lửa bay ra giữa sân, nuốt linh hồn kẻ địch xung quanh rồi tan thành tàn lửa.",
+  "tinhTrang": "dat",
+  "thuTu": 99,
   "anh": true
  }
 ];
