@@ -20,3 +20,5 @@
 # Khu nháp
 /Assets/_Sandbox/*
 !/Assets/_Sandbox/README.md
+# Nơi Dot làm việc: xoá cả thư mục này game vẫn chạy
+/_DotWork/
