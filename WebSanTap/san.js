@@ -10,7 +10,7 @@ const env = createEnv(), { key, fill } = env.userData;
   for (let i = 0; i < 12; i++) { const a = (i + .5) / 12 * Math.PI * 2, x = Math.sin(a) * 25, z = Math.cos(a) * 25; tru.setMatrixAt(i, m.makeScale(1.7, 1.7, 1.7).setPosition(x, 2.9, z)); dau.setMatrixAt(i, m.makeScale(1.7, 1.7, 1.7).setPosition(x, 6, z)); }
   tru.castShadow = tru.receiveShadow = dau.castShadow = true; env.add(tru, dau);
   for (let k = 0; k < 3; k++) { const n = 180, p = [], id = [], R0 = 62 + k * 7, ph = r() * 9; for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, h = 3 + k * 3.2 + (3.4 + k) * Math.pow(Math.abs(Math.sin(a * (3 + k) + ph)), 1.6) + 1.7 * Math.sin(a * 13 + ph * 2) + .7 * Math.sin(a * 31 + ph); p.push(Math.sin(a) * R0, -1, Math.cos(a) * R0, Math.sin(a) * R0, Math.max(1.5, h), Math.cos(a) * R0); if (i < n) { const j = i * 2; id.push(j, j + 1, j + 2, j + 1, j + 3, j + 2); } }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(id); env.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: [0x181c25, 0x1b2029, 0x1f252f][k], fog: false, side: THREE.DoubleSide }))); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(id); const nui = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: [0x181c25, 0x1b2029, 0x1f252f][k], fog: false, side: THREE.DoubleSide })), goc = nui.material.color.clone(); nui.onBeforeRender = (r, sc) => { const b = sc.background; if (b?.isColor) { sc.userData.nen0 ??= Math.max(b.r + b.g + b.b, .001); nui.material.color.copy(goc).multiplyScalar(kep((b.r + b.g + b.b) / sc.userData.nen0, .1, 1.3)); } }; env.add(nui); }
 }
 const P = mannequin(0x9fb0bb, 0x46515c); env.add(P.root);
 const nguoi = { x: 0, z: 5.9, h: Math.PI, y: 0, vy: 0, di: 0, pha: 0 }, cam = { yaw: 0, pitch: .36, xa: 11, x: 0, z: 0, y: 1.3 };
@@ -71,8 +71,8 @@ function veBang() { const he = ['Tất cả', ...(DS.some(d => d.tinhTrang !== '
     const n = document.createElement('div'); n.className = 'nut'; const p = document.createElement('button'), q = document.createElement('button'); p.textContent = 'Ra chiêu'; q.textContent = 'Gắn vào ô'; p.onclick = () => { mo(false); ra(d.id); }; q.onclick = () => { gan = d.id; mo(false); veO(); $('#tin p').textContent = `Chọn một ô bên dưới để gắn ${d.ten}.`; }; n.append(p, q); c.append(n); e.append(a, c); return e; })); }
 
 // ---- Vòng lặp
-let keo = 0, truoc = performance.now(), tb = 16, dpr = Math.min(devicePixelRatio || 1, 1.5), dem = 0;
-const co = () => { R.setPixelRatio(dpr); R.setSize(innerWidth, innerHeight, false); px.value = R.domElement.height / 720; }; addEventListener('resize', co); co();
+let doiCo = false, keo = 0, truoc = performance.now(), tb = 16, dpr = Math.min(devicePixelRatio || 1, 1.5), dem = 0;
+const co = () => { R.setPixelRatio(dpr); R.setSize(innerWidth, innerHeight, false); px.value = R.domElement.height / 720; }; addEventListener('resize', () => doiCo = true); co();
 function diChuyen(dt) { let x = can.x, z = can.y; if (phim.has('KeyA') || phim.has('ArrowLeft')) x -= 1; if (phim.has('KeyD') || phim.has('ArrowRight')) x += 1; if (phim.has('KeyW') || phim.has('ArrowUp')) z -= 1; if (phim.has('KeyS') || phim.has('ArrowDown')) z += 1; const l = Math.hypot(x, z), chayNhanh = phim.has('ShiftLeft') || phim.has('ShiftRight') || Math.hypot(can.x, can.y) > .92, v = l > .1 ? (chayNhanh ? 7.4 : 3.9) * Math.min(1, l) : 0; nguoi.di += (v - nguoi.di) * Math.min(1, dt * 12);
   if (l > .1) { const c = Math.cos(cam.yaw), s = Math.sin(cam.yaw), wx = (x * c + z * s) / l, wz = (-x * s + z * c) / l; let d = Math.atan2(wx, wz) - nguoi.h; d = Math.atan2(Math.sin(d), Math.cos(d)); nguoi.h += d * Math.min(1, dt * 13); nguoi.x += wx * nguoi.di * dt; nguoi.z += wz * nguoi.di * dt; const r = Math.hypot(nguoi.x, nguoi.z); if (r > 30) { nguoi.x *= 30 / r; nguoi.z *= 30 / r; } }
   nguoi.vy -= 17 * dt; nguoi.y = Math.max(0, nguoi.y + nguoi.vy * dt); if (!nguoi.y) nguoi.vy = Math.max(0, nguoi.vy); nguoi.pha += nguoi.di * dt * 1.75;
@@ -86,8 +86,8 @@ function vong(gio) { requestAnimationFrame(vong); const that = Math.min(100, gio
   // Nhìn lệch lên trước một chút để thấy cả người đánh lẫn địch
   const cao = keo * (nay.id && tin(nay.id).cao || 0), pt = Math.max(Math.min(cam.pitch, .06), cam.pitch - cao * .022), xa = cam.xa * (1 + .28 * keo + .05 * cao), toi = 1.9 + 2.3 * keo, cp = Math.cos(pt), L = V(cam.x - Math.sin(cam.yaw) * toi * cp, cam.y + cao * .24, cam.z - Math.cos(cam.yaw) * toi * cp), E = V(L.x + Math.sin(cam.yaw) * cp * xa, Math.max(.3, L.y + Math.sin(pt) * xa), L.z + Math.cos(cam.yaw) * cp * xa);
   env.updateMatrixWorld(true); C.position.copy(env.localToWorld(E)); C.lookAt(env.localToWorld(L)); C.aspect = innerWidth / innerHeight; C.fov = C.aspect < 1 ? 58 : 46; C.updateProjectionMatrix(); C.updateMatrixWorld(true);
-  R.render(W.scene, C); tb += (that - tb) * .04;
-  if (++dem % 60 === 0) { $('#so').textContent = Math.round(1000 / tb) + ' khung/giây'; if (tb > 24 && dpr > .75) { dpr = Math.max(.75, dpr * .85); co(); tb = 17; } }
+  if (doiCo) { doiCo = false; co(); } R.render(W.scene, C); tb += (that - tb) * .04;
+  if (++dem % 60 === 0) { $('#so').textContent = Math.round(1000 / tb) + ' khung/giây'; if (tb > 24 && dpr > .75) { dpr = Math.max(.75, dpr * .85); doiCo = true; tb = 17; } }
 }
 datEnv(nguoi.x, nguoi.z, nguoi.h); nghi.scene.add(env); veO(); await Promise.race([lay(o[0]).catch(() => {}), new Promise(r => setTimeout(r, 6000))]); nay.W.scene.add(env);
 requestAnimationFrame(vong); $('#cho').classList.add('xong'); cv.focus({ preventScroll: true }); sanBo();

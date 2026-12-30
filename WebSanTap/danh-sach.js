@@ -31,10 +31,10 @@ export default [
   "he": "Kim",
   "loai": "Chiêu E",
   "giay": 3,
-  "moTa": "Khi hai ngón tay khép lại, mười hai sợi kim ty bỏ lại trong không khí cùng kéo về một điểm.",
-  "tinhTrang": "chua",
+  "moTa": "Hai ngón tay thu về hai mươi bốn sợi kim ty treo sẵn, lưới giống đàn hạc cầu khép như sen rồi bung mười hai lưỡi vàng.",
+  "tinhTrang": "dat",
   "thuTu": 3,
-  "ghiChu": "Lưới tơ còn thưa, nhát cắt còn nhỏ. MM đang làm lại.",
+  "cao": 2,
   "anh": true
  },
  {
@@ -94,9 +94,23 @@ export default [
   "loai": "Chiêu E",
   "giay": 3,
   "moTa": "Khép quạt, gió mượn sắc của một đốm lửa rồi trả lại bằng cả một vành lửa.",
-  "tinhTrang": "chua",
+  "tinhTrang": "dat",
   "thuTu": 8,
-  "ghiChu": "Dải gió còn thưa và cứng. MM đang làm lại.",
+  "cao": 3,
+  "anh": true
+ },
+ {
+  "id": "nhat-thuc",
+  "ten": "Nhật Thực",
+  "nguoi": "Hạ Chước Hoa",
+  "he": "Hoả",
+  "loai": "Chiêu cuối Q",
+  "giay": 5,
+  "moTa": "Một mặt trời co thành mắt đen trên mũi thương. Ánh sáng chạy qua sân trước khi lửa kịp trở về.",
+  "tinhTrang": "chua",
+  "thuTu": 11,
+  "cao": 8,
+  "ghiChu": "Mặt trời và nhật thực đẹp, nhưng vụ nổ sau đó còn giống khối nhựa. MM đang sửa.",
   "anh": true
  },
  {
@@ -123,6 +137,19 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 13,
   "cao": 7,
+  "anh": true
+ },
+ {
+  "id": "huyen-nhac-tran-the",
+  "ten": "Huyền Nhạc Trấn Thế",
+  "nguoi": "Thạch Trấn Nhạc",
+  "he": "Thổ",
+  "loai": "Chiêu cuối Q",
+  "giay": 6,
+  "moTa": "Một ngọn núi ngược đứng im trên đầu, trước khi cú hạ quyền trả nó về cát.",
+  "tinhTrang": "dat",
+  "thuTu": 15,
+  "cao": 15,
   "anh": true
  },
  {
