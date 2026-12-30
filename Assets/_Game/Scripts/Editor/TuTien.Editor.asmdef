@@ -1,0 +1,7 @@
+{
+    "name": "TuTien.Editor",
+    "rootNamespace": "TuTien",
+    "references": ["TuTien.Core", "TuTien.Runtime"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

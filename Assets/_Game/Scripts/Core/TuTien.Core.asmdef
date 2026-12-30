@@ -1,0 +1,6 @@
+{
+    "name": "TuTien.Core",
+    "rootNamespace": "TuTien",
+    "references": ["Unity.Mathematics"],
+    "autoReferenced": true
+}

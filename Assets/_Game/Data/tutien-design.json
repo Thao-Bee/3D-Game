@@ -1,0 +1,2695 @@
+{
+ "version": "0.1",
+ "units": "Khung hình ở 60 fps, tầm đánh tính bằng mét, mv là % Công",
+ "rules": {
+  "fps": 60,
+  "inputBufferFrames": 10,
+  "dash": {
+   "startup": 2,
+   "active": 12,
+   "recovery": 8,
+   "cancel": 14,
+   "invuln": 12,
+   "perfectWindow": 8,
+   "stamina": 20
+  },
+  "linhLuc": {
+   "base": 100,
+   "regenPerSec": 5,
+   "perLightHit": 3
+  },
+  "khiThe": {
+   "max": 100,
+   "perLightHit": 4,
+   "perSkill": 18,
+   "perReaction": 8
+  },
+  "nguyenKhi": {
+   "max": 3,
+   "burnSeconds": 8,
+   "dmgMul": 1.35,
+   "note": "Không tự hồi khi giao chiến, hồi đầy tại tế đàn"
+  },
+  "mark": {
+   "weakUnits": 1,
+   "strongUnits": 2,
+   "maxUnits": 2,
+   "weakSeconds": 10,
+   "strongSeconds": 15,
+   "applyEveryHits": 3,
+   "applyResetSeconds": 2.5
+  },
+  "poise": {
+   "max": 100,
+   "regenDelay": 4,
+   "breakSeconds": 4,
+   "breakDmgMul": 1.4
+  },
+  "suppression": {
+   "perRealm": 0.15,
+   "capPvE": 0.45,
+   "capPvP": 0.15
+  },
+  "vfxBudget": {
+   "target": "1080p, 60 fps, card tầm trung, cần đo lại",
+   "light": {
+    "gpuMs": 0.5,
+    "particles": 500
+   },
+   "skill": {
+    "gpuMs": 1.5,
+    "particles": 5000
+   },
+   "ultimate": {
+    "gpuMs": 3.0,
+    "particles": 40000
+   },
+   "particleScale": {
+    "self": 1.0,
+    "team": 0.5,
+    "others": 0.25
+   }
+  }
+ },
+ "realms": [
+  {
+   "tier": 0,
+   "name": "Phàm Nhân",
+   "sub": [],
+   "power": 1.0,
+   "unlock": "Đòn thường 2 nhịp đầu, đi, nhảy, lướt",
+   "vfxTier": "V0"
+  },
+  {
+   "tier": 1,
+   "name": "Luyện Khí",
+   "sub": [
+    "Tầng 1",
+    "Tầng 2",
+    "Tầng 3",
+    "Tầng 4",
+    "Tầng 5",
+    "Tầng 6",
+    "Tầng 7",
+    "Tầng 8",
+    "Tầng 9",
+    "Tầng 10",
+    "Tầng 11",
+    "Tầng 12",
+    "Tầng 13",
+    "Tầng 14",
+    "Tầng 15"
+   ],
+   "power": 1.5,
+   "unlock": "Tầng 1: thanh Linh lực, ấn linh căn. Tầng 5: đủ chuỗi đòn thường. Tầng 9: E. Tầng 12: đòn nặng. Tầng 15: giữ E",
+   "vfxTier": "V1"
+  },
+  {
+   "tier": 2,
+   "name": "Trúc Cơ",
+   "sub": [
+    "Sơ kỳ",
+    "Trung kỳ",
+    "Hậu kỳ",
+    "Đại viên mãn"
+   ],
+   "power": 3.4,
+   "unlock": "Q, ngự kiếm phi hành ngắn, ô công pháp thứ nhất",
+   "vfxTier": "V2"
+  },
+  {
+   "tier": 3,
+   "name": "Kết Đan",
+   "sub": [
+    "Sơ kỳ",
+    "Trung kỳ",
+    "Hậu kỳ",
+    "Đại viên mãn"
+   ],
+   "power": 7.0,
+   "unlock": "Nội tại thứ nhất, bản mệnh pháp bảo, ô công pháp thứ hai",
+   "vfxTier": "V3"
+  },
+  {
+   "tier": 4,
+   "name": "Nguyên Anh",
+   "sub": [
+    "Sơ kỳ",
+    "Trung kỳ",
+    "Hậu kỳ",
+    "Đại viên mãn"
+   ],
+   "power": 14.0,
+   "unlock": "Nội tại thứ hai, Nguyên Anh xuất khiếu đánh thay 5 giây, thoát chết một lần mỗi trận",
+   "vfxTier": "V4"
+  },
+  {
+   "tier": 5,
+   "name": "Hoá Thần",
+   "sub": [
+    "Sơ kỳ",
+    "Trung kỳ",
+    "Hậu kỳ",
+    "Đại viên mãn"
+   ],
+   "power": 28.0,
+   "unlock": "Cảm ứng thiên địa Nguyên khí, chiêu Q đổi thiên tượng, lĩnh vực 10 giây",
+   "vfxTier": "V5"
+  },
+  {
+   "tier": 6,
+   "name": "Luyện Hư",
+   "sub": [
+    "Sơ kỳ",
+    "Trung kỳ",
+    "Hậu kỳ",
+    "Đại viên mãn"
+   ],
+   "power": 55.0,
+   "unlock": "Hư Không Bộ, lướt xuyên vật cản",
+   "vfxTier": "V5"
+  },
+  {
+   "tier": 7,
+   "name": "Hợp Thể",
+   "sub": [
+    "Sơ kỳ",
+    "Trung kỳ",
+    "Hậu kỳ",
+    "Đại viên mãn"
+   ],
+   "power": 105.0,
+   "unlock": "Pháp Tướng khổng lồ",
+   "vfxTier": "V5"
+  },
+  {
+   "tier": 8,
+   "name": "Đại Thừa",
+   "sub": [
+    "Sơ kỳ",
+    "Trung kỳ",
+    "Hậu kỳ",
+    "Đại viên mãn"
+   ],
+   "power": 200.0,
+   "unlock": "Nắm một phần pháp tắc, đón Phi Thăng kiếp",
+   "vfxTier": "V5"
+  },
+  {
+   "tier": 9,
+   "name": "Chân Tiên",
+   "sub": [
+    "Sơ kỳ",
+    "Trung kỳ",
+    "Hậu kỳ",
+    "Đại viên mãn"
+   ],
+   "power": 400.0,
+   "unlock": "Linh lực đổi thành Tiên linh lực, dùng được Tiên khí",
+   "vfxTier": "V6"
+  }
+ ],
+ "elements": [
+  {
+   "id": "Kim",
+   "primary": "#FFE9A8",
+   "shadow": "#C9A227",
+   "accent": "#FFFFFF",
+   "shape": "Đường thẳng, sợi mảnh, góc nhọn",
+   "motion": "Tức thời rồi đứng yên",
+   "sound": "Tiếng ngân kim loại rất cao, tắt nhanh"
+  },
+  {
+   "id": "Mộc",
+   "primary": "#4FC978",
+   "shadow": "#1F6B3A",
+   "accent": "#F3C6D8",
+   "shape": "Đường cong mọc nhánh, lá, cánh hoa",
+   "motion": "Chậm lúc nảy mầm, nhanh dần khi vươn",
+   "sound": "Gỗ căng, lá xào xạc"
+  },
+  {
+   "id": "Thuỷ",
+   "primary": "#2F7FE0",
+   "shadow": "#0B2F6B",
+   "accent": "#DDF1FF",
+   "shape": "Dải lụa liền mạch, cung trăng",
+   "motion": "Lùi về trước, dâng lên sau, không đứt nhịp",
+   "sound": "Nước rút rồi vỗ, trầm và tròn"
+  },
+  {
+   "id": "Hoả",
+   "primary": "#FF5A1F",
+   "shadow": "#8E1B0A",
+   "accent": "#FFF1C2",
+   "shape": "Lưỡi lửa, lông vũ, vòng nhật thực",
+   "motion": "Bốc lên, liếm quanh, nén rồi nổ",
+   "sound": "Hút không khí rồi nổ trầm"
+  },
+  {
+   "id": "Thổ",
+   "primary": "#B9803C",
+   "shadow": "#4A3322",
+   "accent": "#E8C98F",
+   "shape": "Khối đa diện, phiến đá, vết nứt",
+   "motion": "Nặng, treo lâu, rơi rất nhanh",
+   "sound": "Một tiếng ầm duy nhất, đuôi dài"
+  },
+  {
+   "id": "Lôi",
+   "primary": "#9A6BFF",
+   "shadow": "#3A1A8C",
+   "accent": "#F5F0FF",
+   "shape": "Đường gãy khúc, phân nhánh",
+   "motion": "Xuất hiện trọn vẹn trong 1 đến 2 khung hình",
+   "sound": "Nổ giòn, tiếng rền đến sau ánh sáng"
+  },
+  {
+   "id": "Băng",
+   "primary": "#BFF3FF",
+   "shadow": "#5AA7C7",
+   "accent": "#FFFFFF",
+   "shape": "Mặt cắt tinh thể, lục giác",
+   "motion": "Lan chậm, đứng im, vỡ đột ngột",
+   "sound": "Im lặng, một tiếng dây đàn, tiếng thuỷ tinh"
+  },
+  {
+   "id": "Phong",
+   "primary": "#A9D9C8",
+   "shadow": "#5E7F78",
+   "accent": "#F2FFF9",
+   "shape": "Vòng cung hở, xoắn ốc, khúc xạ",
+   "motion": "Quay liên tục, có quán tính",
+   "sound": "Rít nhẹ, đổi cao độ theo tốc độ"
+  }
+ ],
+ "reactions": [
+  {
+   "mark": "Mộc",
+   "trigger": "Hoả",
+   "name": "Liệu Nguyên",
+   "kind": "sinh",
+   "dmgMul": 1.3,
+   "markConsumed": 0.5,
+   "poiseBonus": 0,
+   "effect": "Lửa lan sang mọi mục tiêu trong 5 m, cháy 4 giây"
+  },
+  {
+   "mark": "Hoả",
+   "trigger": "Thổ",
+   "name": "Dung Nham",
+   "kind": "sinh",
+   "dmgMul": 1.3,
+   "markConsumed": 0.5,
+   "poiseBonus": 0,
+   "effect": "Mặt đất chảy thành vũng dung nham 4 m trong 5 giây"
+  },
+  {
+   "mark": "Thổ",
+   "trigger": "Kim",
+   "name": "Xuất Phong",
+   "kind": "sinh",
+   "dmgMul": 1.3,
+   "markConsumed": 0.5,
+   "poiseBonus": 0,
+   "effect": "Gai kim loại trồi lên, đòn này chắc chắn bạo kích"
+  },
+  {
+   "mark": "Kim",
+   "trigger": "Thuỷ",
+   "name": "Ngưng Lộ",
+   "kind": "sinh",
+   "dmgMul": 1.3,
+   "markConsumed": 0.5,
+   "poiseBonus": 0,
+   "effect": "Hoàn 15 Linh lực cho người ra đòn"
+  },
+  {
+   "mark": "Thuỷ",
+   "trigger": "Mộc",
+   "name": "Trường Sinh",
+   "kind": "sinh",
+   "dmgMul": 1.3,
+   "markConsumed": 0.5,
+   "poiseBonus": 0,
+   "effect": "Rễ trói mục tiêu 1,5 giây, hồi 5% máu cho đồng đội trong 5 m"
+  },
+  {
+   "mark": "Mộc",
+   "trigger": "Kim",
+   "name": "Đoạn Căn",
+   "kind": "khắc",
+   "dmgMul": 1.6,
+   "markConsumed": 2,
+   "poiseBonus": 40,
+   "effect": "Cắt đứt hồi máu của mục tiêu trong 6 giây"
+  },
+  {
+   "mark": "Thổ",
+   "trigger": "Mộc",
+   "name": "Phá Nhưỡng",
+   "kind": "khắc",
+   "dmgMul": 1.6,
+   "markConsumed": 2,
+   "poiseBonus": 40,
+   "effect": "Khiên và giáp đá nhận gấp đôi sát thương từ đòn này"
+  },
+  {
+   "mark": "Thuỷ",
+   "trigger": "Thổ",
+   "name": "Trấn Lưu",
+   "kind": "khắc",
+   "dmgMul": 1.6,
+   "markConsumed": 2,
+   "poiseBonus": 40,
+   "effect": "Làm chậm 40% trong 4 giây"
+  },
+  {
+   "mark": "Hoả",
+   "trigger": "Thuỷ",
+   "name": "Chưng Vân",
+   "kind": "khắc",
+   "dmgMul": 1.6,
+   "markConsumed": 2,
+   "poiseBonus": 40,
+   "effect": "Hơi nước nổ 4 m, mục tiêu mất khoá ngắm 2 giây"
+  },
+  {
+   "mark": "Kim",
+   "trigger": "Hoả",
+   "name": "Dung Kim",
+   "kind": "khắc",
+   "dmgMul": 1.6,
+   "markConsumed": 2,
+   "poiseBonus": 40,
+   "effect": "Giảm 25% phòng ngự trong 6 giây"
+  },
+  {
+   "mark": "Kim",
+   "trigger": "Mộc",
+   "name": "Phản Khắc",
+   "kind": "vũ",
+   "dmgMul": 0.85,
+   "markConsumed": 0.5,
+   "poiseBonus": 0,
+   "effect": "Đòn yếu đi, hiệu ứng va chạm nhỏ và xỉn màu"
+  },
+  {
+   "mark": "Mộc",
+   "trigger": "Thổ",
+   "name": "Phản Khắc",
+   "kind": "vũ",
+   "dmgMul": 0.85,
+   "markConsumed": 0.5,
+   "poiseBonus": 0,
+   "effect": "Đòn yếu đi, hiệu ứng va chạm nhỏ và xỉn màu"
+  },
+  {
+   "mark": "Thổ",
+   "trigger": "Thuỷ",
+   "name": "Phản Khắc",
+   "kind": "vũ",
+   "dmgMul": 0.85,
+   "markConsumed": 0.5,
+   "poiseBonus": 0,
+   "effect": "Đòn yếu đi, hiệu ứng va chạm nhỏ và xỉn màu"
+  },
+  {
+   "mark": "Thuỷ",
+   "trigger": "Hoả",
+   "name": "Phản Khắc",
+   "kind": "vũ",
+   "dmgMul": 0.85,
+   "markConsumed": 0.5,
+   "poiseBonus": 0,
+   "effect": "Đòn yếu đi, hiệu ứng va chạm nhỏ và xỉn màu"
+  },
+  {
+   "mark": "Hoả",
+   "trigger": "Kim",
+   "name": "Phản Khắc",
+   "kind": "vũ",
+   "dmgMul": 0.85,
+   "markConsumed": 0.5,
+   "poiseBonus": 0,
+   "effect": "Đòn yếu đi, hiệu ứng va chạm nhỏ và xỉn màu"
+  },
+  {
+   "mark": "Hoả",
+   "trigger": "Mộc",
+   "name": "Dưỡng Ấn",
+   "kind": "tiết",
+   "dmgMul": 1.0,
+   "markConsumed": 0,
+   "poiseBonus": 0,
+   "effect": "Ấn trên mục tiêu được nuôi, làm mới về đầy thời gian"
+  },
+  {
+   "mark": "Thổ",
+   "trigger": "Hoả",
+   "name": "Dưỡng Ấn",
+   "kind": "tiết",
+   "dmgMul": 1.0,
+   "markConsumed": 0,
+   "poiseBonus": 0,
+   "effect": "Ấn trên mục tiêu được nuôi, làm mới về đầy thời gian"
+  },
+  {
+   "mark": "Kim",
+   "trigger": "Thổ",
+   "name": "Dưỡng Ấn",
+   "kind": "tiết",
+   "dmgMul": 1.0,
+   "markConsumed": 0,
+   "poiseBonus": 0,
+   "effect": "Ấn trên mục tiêu được nuôi, làm mới về đầy thời gian"
+  },
+  {
+   "mark": "Thuỷ",
+   "trigger": "Kim",
+   "name": "Dưỡng Ấn",
+   "kind": "tiết",
+   "dmgMul": 1.0,
+   "markConsumed": 0,
+   "poiseBonus": 0,
+   "effect": "Ấn trên mục tiêu được nuôi, làm mới về đầy thời gian"
+  },
+  {
+   "mark": "Mộc",
+   "trigger": "Thuỷ",
+   "name": "Dưỡng Ấn",
+   "kind": "tiết",
+   "dmgMul": 1.0,
+   "markConsumed": 0,
+   "poiseBonus": 0,
+   "effect": "Ấn trên mục tiêu được nuôi, làm mới về đầy thời gian"
+  },
+  {
+   "mark": "*",
+   "trigger": "Lôi",
+   "name": "Cảm Ứng",
+   "kind": "dị",
+   "dmgMul": 1.2,
+   "markConsumed": 1,
+   "poiseBonus": 15,
+   "effect": "Sét nhảy tới mọi kẻ đang mang ấn trong 8 m"
+  },
+  {
+   "mark": "Thuỷ",
+   "trigger": "Băng",
+   "name": "Đông Kết",
+   "kind": "dị",
+   "dmgMul": 1.0,
+   "markConsumed": 1,
+   "poiseBonus": 0,
+   "effect": "Đóng băng 2 giây, đòn nặng kế tiếp đánh vỡ băng với hệ số 1,5"
+  },
+  {
+   "mark": "*",
+   "trigger": "Băng",
+   "name": "Phong Ấn",
+   "kind": "dị",
+   "dmgMul": 1.0,
+   "markConsumed": 0,
+   "poiseBonus": 0,
+   "effect": "Ấn trên mục tiêu ngừng phai trong 5 giây"
+  },
+  {
+   "mark": "*",
+   "trigger": "Phong",
+   "name": "Quyển Vân",
+   "kind": "dị",
+   "dmgMul": 1.1,
+   "markConsumed": 0.5,
+   "poiseBonus": 0,
+   "effect": "Cuốn ấn sang mọi mục tiêu trong 6 m, gió nhuộm màu của ấn"
+  }
+ ],
+ "characters": [
+  {
+   "id": "tham_vo_phong",
+   "name": "Thẩm Vô Phong",
+   "weapon": "Kiếm",
+   "role": "Chủ công, dựng thế rồi thu",
+   "concept": "Kiếm của hắn không có lưỡi. Thứ giết người là sợi Kiếm Ty mảnh như tóc mà mỗi nhát chém bỏ lại trong không khí.",
+   "light": [
+    {
+     "id": "A1",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 8,
+     "active": 3,
+     "recovery": 14,
+     "cancel": 15,
+     "mv": 45,
+     "poise": 6,
+     "shape": "Cung 120°",
+     "range": 2.6,
+     "motion": "Chém ngang từ trái",
+     "hits": 1
+    },
+    {
+     "id": "A2",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 7,
+     "active": 3,
+     "recovery": 14,
+     "cancel": 14,
+     "mv": 48,
+     "poise": 6,
+     "shape": "Cung 120°",
+     "range": 2.6,
+     "motion": "Lật cổ tay chém ngược",
+     "hits": 1
+    },
+    {
+     "id": "A3",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 9,
+     "active": 3,
+     "recovery": 16,
+     "cancel": 17,
+     "mv": 55,
+     "poise": 8,
+     "shape": "Đường thẳng",
+     "range": 3.2,
+     "motion": "Đâm thẳng",
+     "hits": 1
+    },
+    {
+     "id": "A4",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 8,
+     "active": 6,
+     "recovery": 16,
+     "cancel": 20,
+     "mv": 62,
+     "poise": 8,
+     "shape": "Vòng 360°",
+     "range": 2.8,
+     "motion": "Xoay người hai vòng",
+     "hits": 2
+    },
+    {
+     "id": "A5",
+     "hitstop": 6,
+     "gauge": 1,
+     "startup": 14,
+     "active": 4,
+     "recovery": 26,
+     "cancel": 30,
+     "mv": 98,
+     "poise": 18,
+     "shape": "Bổ dọc",
+     "range": 3.6,
+     "motion": "Bổ từ trên đầu xuống",
+     "hits": 1
+    }
+   ],
+   "moves": [
+    {
+     "id": "H",
+     "name": "Điểm Kim",
+     "input": "Giữ đòn thường",
+     "startup": 22,
+     "active": 4,
+     "recovery": 24,
+     "cancel": 30,
+     "mv": 150,
+     "poise": 22,
+     "gauge": 1,
+     "shape": "Đường thẳng",
+     "range": 6,
+     "hitstop": 7,
+     "hits": 1,
+     "linhLuc": 10,
+     "cooldown": 0,
+     "invuln": 0,
+     "gameplay": "Đâm xa 6 m, kéo mọi Kiếm Ty trên đường đi dồn về đầu mũi kiếm.",
+     "vfx": {
+      "anticipation": "Kiếm lùi sát hông, sợi sáng gom về mũi",
+      "release": "Một đường trắng 6 m, không có quầng",
+      "impact": "Lỗ thủng nhỏ, tia lửa phun về phía sau mục tiêu",
+      "aftermath": "Đường trắng co lại thành sợi chỉ rồi biến mất"
+     },
+     "sound": "Tiếng rít ngắn"
+    },
+    {
+     "id": "E",
+     "name": "Thu Ty",
+     "input": "E",
+     "startup": 12,
+     "active": 10,
+     "recovery": 18,
+     "cancel": 26,
+     "mv": 180,
+     "poise": 24,
+     "gauge": 1,
+     "shape": "Các sợi hội tụ",
+     "range": 10,
+     "hitstop": 6,
+     "hits": 1,
+     "linhLuc": 20,
+     "cooldown": 7,
+     "invuln": 0,
+     "gameplay": "Siết mọi Kiếm Ty đang treo về phía mục tiêu. Mỗi sợi thêm hệ số 15%, tối đa 12 sợi. Có hai lượt dùng chung với Bố Ty.",
+     "vfx": {
+      "anticipation": "Hai ngón tay khép lại, mọi sợi cùng sáng lên trong 4 khung hình",
+      "release": "Các sợi căng thẳng rồi quét về một điểm",
+      "impact": "Vết cắt chồng nhau thành hình sao, hiện chậm 3 khung hình sau cú siết",
+      "aftermath": "Bụi vàng rơi thẳng xuống"
+     },
+     "sound": "Dây đàn căng rồi đứt",
+     "charges": 2
+    },
+    {
+     "id": "E_HOLD",
+     "name": "Bố Ty",
+     "input": "Giữ E",
+     "startup": 20,
+     "active": 2,
+     "recovery": 16,
+     "cancel": 24,
+     "mv": 40,
+     "poise": 4,
+     "gauge": 0,
+     "shape": "Vùng tròn",
+     "range": 5,
+     "hitstop": 0,
+     "hits": 1,
+     "linhLuc": 20,
+     "cooldown": 7,
+     "invuln": 0,
+     "gameplay": "Giăng sẵn 6 Kiếm Ty tại chỗ. Địch lướt qua bị cắt và khựng lại.",
+     "vfx": {
+      "anticipation": "Tay kéo ngang như kéo tơ",
+      "release": "Sáu sợi bắn ra ghim vào đất và không khí",
+      "impact": "Địch chạm sợi thì sợi rung và sáng",
+      "aftermath": "Sợi mờ dần xuống 8%"
+     },
+     "sound": "Tiếng tơ kéo rất khẽ",
+     "charges": 2
+    },
+    {
+     "id": "Q",
+     "name": "Thiên Ti Kiếm Trận",
+     "input": "Q",
+     "startup": 66,
+     "active": 40,
+     "recovery": 40,
+     "cancel": 130,
+     "mv": 720,
+     "poise": 60,
+     "gauge": 2,
+     "shape": "Vòm cầu",
+     "range": 12,
+     "hitstop": 12,
+     "hits": 8,
+     "linhLuc": 0,
+     "cooldown": 16,
+     "invuln": 60,
+     "gameplay": "Giăng nghìn sợi trong vòm 12 m rồi khép lại. Mọi Kiếm Ty còn treo đều nổ thêm một lần.",
+     "vfx": {
+      "anticipation": "Âm thanh tắt hẳn, cảnh tối đi 30%, từng lớp sợi vàng đan kín vòm trong 0,6 giây",
+      "release": "Hắn quay lưng, búng tay. Mọi sợi biến mất cùng lúc",
+      "impact": "Trễ 6 khung hình, vết cắt trắng xuất hiện trên mọi thứ trong vòm, bụi cỏ và đá trượt lệch khỏi nhau",
+      "aftermath": "Ánh sáng trở lại, mảnh vụn rơi theo mặt cắt phẳng"
+     },
+     "sound": "Im lặng, một tiếng búng tay, rồi trăm tiếng kim loại chồng nhau"
+    }
+   ],
+   "passive": "Kết Đan: Kiếm Ty tồn tại 15 giây. Nguyên Anh: Thu Ty không xoá sợi, mỗi sợi dùng được hai lần.",
+   "combos": [
+    {
+     "name": "Nhập môn",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "E"
+     ],
+     "note": "Bỏ 3 sợi rồi siết ngay."
+    },
+    {
+     "name": "Thuần thục",
+     "seq": [
+      "E_HOLD",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "D",
+      "A1",
+      "A2",
+      "H",
+      "E"
+     ],
+     "note": "Lướt giữa chừng để đổi góc sợi, Thu Ty cắt từ hai phía."
+    },
+    {
+     "name": "Tuyệt sát",
+     "seq": [
+      "E_HOLD",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "Q"
+     ],
+     "note": "Dồn sợi rồi khép trận, sợi cũ nổ chồng lên kiếm trận."
+    }
+   ],
+   "element": "Kim",
+   "mechanic": "Mỗi đòn thường trúng hoặc trượt đều để lại 1 Kiếm Ty, tối đa 12 sợi, tồn tại 10 giây. Kiếm Ty gần như vô hình, chỉ loé khi máy quay lướt qua.",
+   "lightVfx": {
+    "anticipation": "Mũi kiếm loé một chấm trắng",
+    "release": "Vệt chém mảnh 2 cm, sáng ở mép dẫn, tắt sau 6 khung hình",
+    "impact": "Tia lửa thẳng hàng theo hướng chém",
+    "aftermath": "Một sợi vàng nhạt treo lại, độ sáng 8%"
+   }
+  },
+  {
+   "id": "lieu_thanh_ngam",
+   "name": "Liễu Thanh Ngâm",
+   "weapon": "Trường tiên",
+   "role": "Khống chế và hồi phục",
+   "concept": "Mỗi ngọn roi gieo một hạt. Nàng không vội, vì cả sân đấu rồi sẽ là vườn của nàng.",
+   "light": [
+    {
+     "id": "A1",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 12,
+     "active": 4,
+     "recovery": 16,
+     "cancel": 20,
+     "mv": 42,
+     "poise": 5,
+     "shape": "Cung 90°",
+     "range": 4.5,
+     "motion": "Quất chéo xuống",
+     "hits": 1
+    },
+    {
+     "id": "A2",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 11,
+     "active": 4,
+     "recovery": 16,
+     "cancel": 19,
+     "mv": 44,
+     "poise": 5,
+     "shape": "Cung 90°",
+     "range": 4.5,
+     "motion": "Quất chéo lên",
+     "hits": 1
+    },
+    {
+     "id": "A3",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 14,
+     "active": 8,
+     "recovery": 18,
+     "cancel": 26,
+     "mv": 60,
+     "poise": 8,
+     "shape": "Vòng 360°",
+     "range": 4.0,
+     "motion": "Xoay roi quanh thân",
+     "hits": 2
+    },
+    {
+     "id": "A4",
+     "hitstop": 6,
+     "gauge": 1,
+     "startup": 18,
+     "active": 4,
+     "recovery": 26,
+     "cancel": 34,
+     "mv": 92,
+     "poise": 16,
+     "shape": "Đường thẳng",
+     "range": 6.0,
+     "motion": "Quất thẳng xuống đất",
+     "hits": 1
+    }
+   ],
+   "moves": [
+    {
+     "id": "H",
+     "name": "Phất Liễu",
+     "input": "Giữ đòn thường",
+     "startup": 24,
+     "active": 6,
+     "recovery": 24,
+     "cancel": 34,
+     "mv": 130,
+     "poise": 20,
+     "gauge": 1,
+     "shape": "Quạt 60°",
+     "range": 7,
+     "hitstop": 6,
+     "hits": 3,
+     "linhLuc": 10,
+     "cooldown": 0,
+     "invuln": 0,
+     "gameplay": "Quất rộng, kéo mục tiêu nhẹ về phía mình 2 m.",
+     "vfx": {
+      "anticipation": "Roi kéo dài thành ba nhánh liễu",
+      "release": "Ba dải cong quét lệch nhịp nhau",
+      "impact": "Lá xoáy quấn quanh mục tiêu",
+      "aftermath": "Lá rơi chậm, mỗi mục tiêu trúng đòn có một hạt"
+     },
+     "sound": "Vút dài, đuôi lá xào xạc"
+    },
+    {
+     "id": "E",
+     "name": "Nảy Mầm",
+     "input": "E",
+     "startup": 14,
+     "active": 12,
+     "recovery": 18,
+     "cancel": 30,
+     "mv": 170,
+     "poise": 20,
+     "gauge": 1,
+     "shape": "Quanh mỗi hạt",
+     "range": 2.5,
+     "hitstop": 5,
+     "hits": 1,
+     "linhLuc": 25,
+     "cooldown": 9,
+     "invuln": 0,
+     "gameplay": "Mọi Chủng Tử trồi rễ, trói 1,2 giây. Mỗi hạt thêm hệ số 25%.",
+     "vfx": {
+      "anticipation": "Mặt đất quanh hạt phồng lên 6 khung hình",
+      "release": "Rễ xoắn phóng lên theo thứ tự gần đến xa",
+      "impact": "Rễ siết, vỏ cây nứt ra ánh xanh",
+      "aftermath": "Rễ hoá gỗ rồi tan thành mùn"
+     },
+     "sound": "Đất nứt, gỗ kẽo kẹt",
+     "charges": 1
+    },
+    {
+     "id": "E_HOLD",
+     "name": "Dưỡng Căn",
+     "input": "Giữ E",
+     "startup": 26,
+     "active": 2,
+     "recovery": 16,
+     "cancel": 30,
+     "mv": 0,
+     "poise": 0,
+     "gauge": 0,
+     "shape": "Vùng tròn",
+     "range": 5,
+     "hitstop": 0,
+     "hits": 1,
+     "linhLuc": 30,
+     "cooldown": 9,
+     "invuln": 0,
+     "gameplay": "Thu các hạt thành vườn 5 m, hồi 4% máu mỗi giây trong 5 giây.",
+     "vfx": {
+      "anticipation": "Nàng đặt bàn tay xuống đất",
+      "release": "Vòng cỏ mọc lan ra từ lòng bàn tay",
+      "impact": "Đốm sáng xanh bay lên thân đồng đội",
+      "aftermath": "Hoa khép lại theo thứ tự nở"
+     },
+     "sound": "Chuông gió xa",
+     "charges": 1
+    },
+    {
+     "id": "Q",
+     "name": "Nhất Niệm Xuân Thu",
+     "input": "Q",
+     "startup": 60,
+     "active": 70,
+     "recovery": 40,
+     "cancel": 150,
+     "mv": 640,
+     "poise": 40,
+     "gauge": 2,
+     "shape": "Trụ tròn",
+     "range": 10,
+     "hitstop": 10,
+     "hits": 8,
+     "linhLuc": 0,
+     "cooldown": 18,
+     "invuln": 50,
+     "gameplay": "Một gốc cây lớn mọc, nở, tàn trong một niệm. Lúc nở hồi 20% máu cho đồng đội, lúc tàn lá hoá thành lưỡi dao.",
+     "vfx": {
+      "anticipation": "Một hạt rơi xuống, cảnh ấm lên màu xuân",
+      "release": "Thân cây vọt lên 14 m trong 0,7 giây, tán hoa hồng nhạt bung mở",
+      "impact": "Hoa chuyển vàng rồi nâu, nghìn lá đồng loạt xoay mũi nhọn xuống và lao đi",
+      "aftermath": "Thân cây khô thành tro, để lại một mầm xanh"
+     },
+     "sound": "Đàn tranh dâng cao, ngắt, rồi tiếng lá cắt gió"
+    }
+   ],
+   "passive": "Kết Đan: hạt tự gieo khi đồng đội kích hoạt phản ứng sinh. Nguyên Anh: rễ trói truyền ấn Mộc sang mục tiêu bên cạnh.",
+   "combos": [
+    {
+     "name": "Nhập môn",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "E"
+     ],
+     "note": "Gieo hạt rồi trói."
+    },
+    {
+     "name": "Thuần thục",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "H",
+      "E",
+      "D",
+      "A1"
+     ],
+     "note": "Kéo địch vào giữa vườn hạt trước khi nảy mầm."
+    },
+    {
+     "name": "Tuyệt sát",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "E",
+      "Q"
+     ],
+     "note": "Rễ giữ địch đứng yên đúng lúc lá rơi."
+    }
+   ],
+   "element": "Mộc",
+   "mechanic": "Đòn thường gieo Chủng Tử tại điểm chạm, tối đa 5 hạt, tồn tại 15 giây.",
+   "lightVfx": {
+    "anticipation": "Roi cuộn lại, lá khép vào thân roi",
+    "release": "Vệt roi cong màu ngọc, lá bung theo sau",
+    "impact": "Nước lá bắn thành giọt sáng",
+    "aftermath": "Một chấm mầm phát sáng trên mặt đất"
+   }
+  },
+  {
+   "id": "giang_tich_dao",
+   "name": "Giang Tịch Dao",
+   "weapon": "Song nhận",
+   "role": "Phản đòn, giữ nhịp",
+   "concept": "Nàng không đỡ đòn. Nàng để đòn đánh chìm vào mặt nước rồi trả nó về dưới dạng ánh trăng.",
+   "light": [
+    {
+     "id": "A1",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 6,
+     "active": 3,
+     "recovery": 11,
+     "cancel": 11,
+     "mv": 34,
+     "poise": 4,
+     "shape": "Cung 100°",
+     "range": 2.2,
+     "motion": "Tay trái lướt ngang",
+     "hits": 1
+    },
+    {
+     "id": "A2",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 6,
+     "active": 3,
+     "recovery": 11,
+     "cancel": 11,
+     "mv": 34,
+     "poise": 4,
+     "shape": "Cung 100°",
+     "range": 2.2,
+     "motion": "Tay phải lướt ngang",
+     "hits": 1
+    },
+    {
+     "id": "A3",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 7,
+     "active": 6,
+     "recovery": 12,
+     "cancel": 16,
+     "mv": 50,
+     "poise": 6,
+     "shape": "Cung 180°",
+     "range": 2.4,
+     "motion": "Hai tay bắt chéo",
+     "hits": 2
+    },
+    {
+     "id": "A4",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 8,
+     "active": 8,
+     "recovery": 14,
+     "cancel": 20,
+     "mv": 60,
+     "poise": 8,
+     "shape": "Vòng 360°",
+     "range": 2.6,
+     "motion": "Xoay múa",
+     "hits": 3
+    },
+    {
+     "id": "A5",
+     "hitstop": 6,
+     "gauge": 1,
+     "startup": 12,
+     "active": 4,
+     "recovery": 22,
+     "cancel": 26,
+     "mv": 84,
+     "poise": 14,
+     "shape": "Bán nguyệt",
+     "range": 4.0,
+     "motion": "Hai lưỡi khép thành trăng khuyết",
+     "hits": 1
+    }
+   ],
+   "moves": [
+    {
+     "id": "H",
+     "name": "Trảm Nguyệt",
+     "input": "Giữ đòn thường",
+     "startup": 20,
+     "active": 5,
+     "recovery": 22,
+     "cancel": 28,
+     "mv": 135,
+     "poise": 20,
+     "gauge": 1,
+     "shape": "Bán nguyệt bay",
+     "range": 9,
+     "hitstop": 6,
+     "hits": 1,
+     "linhLuc": 10,
+     "cooldown": 0,
+     "invuln": 0,
+     "gameplay": "Phóng một vầng trăng nước bay 9 m, xuyên mục tiêu.",
+     "vfx": {
+      "anticipation": "Hai lưỡi khép lại, nước cuộn thành vành",
+      "release": "Vành trăng bay sát đất, rẽ nước hai bên",
+      "impact": "Vành vỡ thành màn sương",
+      "aftermath": "Rãnh nước trên đất tự lấp lại"
+     },
+     "sound": "Nước xé rồi khép"
+    },
+    {
+     "id": "E",
+     "name": "Kính Thuỷ",
+     "input": "E",
+     "startup": 4,
+     "active": 14,
+     "recovery": 20,
+     "cancel": 30,
+     "mv": 0,
+     "poise": 0,
+     "gauge": 0,
+     "shape": "Tấm gương trước mặt",
+     "range": 2,
+     "hitstop": 8,
+     "hits": 1,
+     "linhLuc": 15,
+     "cooldown": 6,
+     "invuln": 14,
+     "gameplay": "Cửa sổ đỡ 14 khung hình. Đỡ được thì chuyển ngay sang Phản Nguyệt.",
+     "vfx": {
+      "anticipation": "Nàng khép mi, một giọt nước rơi",
+      "release": "Mặt gương nước tròn dựng lên, bên trong là bóng của địch",
+      "impact": "Đòn địch chìm vào gương, vòng sóng lan ra",
+      "aftermath": "Gương chảy xuống nếu không có đòn nào tới"
+     },
+     "sound": "Một giọt nước, rồi im",
+     "charges": 1
+    },
+    {
+     "id": "E_HOLD",
+     "name": "Phản Nguyệt",
+     "input": "Tự động sau khi Kính Thuỷ đỡ được",
+     "startup": 6,
+     "active": 8,
+     "recovery": 20,
+     "cancel": 24,
+     "mv": 260,
+     "poise": 45,
+     "gauge": 2,
+     "shape": "Quạt 120°",
+     "range": 6,
+     "hitstop": 9,
+     "hits": 1,
+     "linhLuc": 0,
+     "cooldown": 0,
+     "invuln": 0,
+     "gameplay": "Trả lại đòn đánh. Cộng 30% sát thương vừa đỡ được.",
+     "vfx": {
+      "anticipation": "Bóng địch trong gương vung đòn",
+      "release": "Đòn đó bước ra khỏi gương bằng nước và ánh trăng",
+      "impact": "Nước đập vuông góc vào mục tiêu, tung màn trắng",
+      "aftermath": "Trăng vỡ trên mặt nước rồi liền lại"
+     },
+     "sound": "Tiếng đòn địch phát ngược"
+    },
+    {
+     "id": "Q",
+     "name": "Triều Sinh Nguyệt Lạc",
+     "input": "Q",
+     "startup": 70,
+     "active": 50,
+     "recovery": 40,
+     "cancel": 140,
+     "mv": 680,
+     "poise": 55,
+     "gauge": 2,
+     "shape": "Sóng 14 × 16 m",
+     "range": 16,
+     "hitstop": 11,
+     "hits": 4,
+     "linhLuc": 0,
+     "cooldown": 17,
+     "invuln": 55,
+     "gameplay": "Nước rút về sau lưng nàng rồi trở lại thành một con sóng. Đẩy lùi và phủ ấn Thuỷ mạnh.",
+     "vfx": {
+      "anticipation": "Nước trên sân bị hút ngược về phía sau nàng, để lại nền khô, trăng hiện lên",
+      "release": "Sóng cao 9 m dựng thành vách trong suốt, trăng nằm bên trong",
+      "impact": "Sóng đổ một nhịp duy nhất, bọt trắng che màn hình 8 khung hình",
+      "aftermath": "Sân thành mặt hồ phẳng phản chiếu trăng trong 4 giây"
+     },
+     "sound": "Tiếng rút dài, khoảng lặng, một tiếng vỗ trầm"
+    }
+   ],
+   "passive": "Kết Đan: Thuỷ Thế không mất khi lướt. Nguyên Anh: gương che được cả đồng đội đứng sau lưng.",
+   "combos": [
+    {
+     "name": "Nhập môn",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5"
+     ],
+     "note": "Giữ dải nước không đứt."
+    },
+    {
+     "name": "Thuần thục",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "E",
+      "E_HOLD",
+      "A4",
+      "A5"
+     ],
+     "note": "Đỡ đúng lúc rồi nối tiếp chuỗi đang dở."
+    },
+    {
+     "name": "Tuyệt sát",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "H",
+      "Q"
+     ],
+     "note": "Đủ 5 tầng Thuỷ Thế trước khi gọi triều."
+    }
+   ],
+   "element": "Thuỷ",
+   "mechanic": "Đánh liên tục không ngắt quá 1 giây tạo Thuỷ Thế, từ 0 đến 5 tầng. Mỗi tầng làm dải nước dài thêm và tăng 4% sát thương.",
+   "lightVfx": {
+    "anticipation": "Nước dâng theo lưỡi dao",
+    "release": "Hai dải lụa nước liền nhau, không đứt giữa các đòn",
+    "impact": "Giọt nước văng thành vành tròn",
+    "aftermath": "Mặt đất ướt, phản chiếu 2 giây"
+   }
+  },
+  {
+   "id": "ha_chuoc_hoa",
+   "name": "Hạ Chước Hoa",
+   "weapon": "Thương",
+   "role": "Chủ công bùng nổ",
+   "concept": "Lửa của nàng nói thật: đỏ là doạ, vàng là giận, trắng là giết.",
+   "light": [
+    {
+     "id": "A1",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 9,
+     "active": 3,
+     "recovery": 14,
+     "cancel": 16,
+     "mv": 48,
+     "poise": 6,
+     "shape": "Đường thẳng",
+     "range": 3.8,
+     "motion": "Đâm thẳng",
+     "hits": 1
+    },
+    {
+     "id": "A2",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 8,
+     "active": 4,
+     "recovery": 14,
+     "cancel": 16,
+     "mv": 50,
+     "poise": 6,
+     "shape": "Cung 140°",
+     "range": 3.4,
+     "motion": "Quét ngang",
+     "hits": 1
+    },
+    {
+     "id": "A3",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 9,
+     "active": 9,
+     "recovery": 16,
+     "cancel": 24,
+     "mv": 72,
+     "poise": 9,
+     "shape": "Đường thẳng",
+     "range": 3.8,
+     "motion": "Ba nhát đâm liền",
+     "hits": 3
+    },
+    {
+     "id": "A4",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 12,
+     "active": 5,
+     "recovery": 18,
+     "cancel": 24,
+     "mv": 70,
+     "poise": 12,
+     "shape": "Vòng cung lên",
+     "range": 3.4,
+     "motion": "Hất tung",
+     "hits": 1
+    },
+    {
+     "id": "A5",
+     "hitstop": 6,
+     "gauge": 1,
+     "startup": 16,
+     "active": 4,
+     "recovery": 28,
+     "cancel": 34,
+     "mv": 115,
+     "poise": 20,
+     "shape": "Bổ tròn",
+     "range": 4.0,
+     "motion": "Nhảy bổ thương xuống",
+     "hits": 1
+    }
+   ],
+   "moves": [
+    {
+     "id": "H",
+     "name": "Xích Vũ",
+     "input": "Giữ đòn thường",
+     "startup": 22,
+     "active": 6,
+     "recovery": 24,
+     "cancel": 32,
+     "mv": 160,
+     "poise": 24,
+     "gauge": 1,
+     "shape": "Đường thẳng",
+     "range": 8,
+     "hitstop": 7,
+     "hits": 1,
+     "linhLuc": 10,
+     "cooldown": 0,
+     "invuln": 0,
+     "gameplay": "Phóng cái bóng lửa của ngọn thương đi 8 m.",
+     "vfx": {
+      "anticipation": "Thương kéo về sau, lông vũ lửa mọc dọc thân",
+      "release": "Bóng thương bay đi, lông vũ tróc lại phía sau",
+      "impact": "Mũi thương nở thành đoá lửa",
+      "aftermath": "Lông vũ cháy thành tro giữa không trung"
+     },
+     "sound": "Phập, rồi gió nóng"
+    },
+    {
+     "id": "E",
+     "name": "Kim Ô Trục Nhật",
+     "input": "E",
+     "startup": 10,
+     "active": 12,
+     "recovery": 16,
+     "cancel": 24,
+     "mv": 170,
+     "poise": 22,
+     "gauge": 1,
+     "shape": "Lao thẳng",
+     "range": 7,
+     "hitstop": 6,
+     "hits": 1,
+     "linhLuc": 20,
+     "cooldown": 8,
+     "invuln": 10,
+     "gameplay": "Lao tới 7 m và hất tung. Bấm E lần nữa trong 1 giây để ra Lạc Nhật.",
+     "vfx": {
+      "anticipation": "Nàng hạ thấp người, đôi cánh lửa khép quanh vai",
+      "release": "Cánh bung, để lại bóng con quạ ba chân trên đất",
+      "impact": "Mục tiêu bị hất lên trong cột lửa hẹp",
+      "aftermath": "Lông vũ rơi, cháy hết trước khi chạm đất"
+     },
+     "sound": "Tiếng quạ kêu lẫn trong lửa",
+     "charges": 1
+    },
+    {
+     "id": "E_HOLD",
+     "name": "Lạc Nhật",
+     "input": "E lần hai",
+     "startup": 14,
+     "active": 5,
+     "recovery": 24,
+     "cancel": 30,
+     "mv": 230,
+     "poise": 38,
+     "gauge": 1,
+     "shape": "Vòng tròn",
+     "range": 5,
+     "hitstop": 9,
+     "hits": 1,
+     "linhLuc": 0,
+     "cooldown": 0,
+     "invuln": 8,
+     "gameplay": "Từ trên không cắm thương xuống, nổ vòng 5 m.",
+     "vfx": {
+      "anticipation": "Nàng lộn ngược, mặt trời nhỏ sáng sau lưng",
+      "release": "Vệt rơi thẳng đứng màu vàng trắng",
+      "impact": "Sóng lửa vòng tròn, mép ngoài sáng hơn tâm",
+      "aftermath": "Nền đỏ rực nguội dần thành đen trong 4 giây"
+     },
+     "sound": "Hút hơi, rồi nổ trầm"
+    },
+    {
+     "id": "Q",
+     "name": "Nhật Thực",
+     "input": "Q",
+     "startup": 78,
+     "active": 30,
+     "recovery": 44,
+     "cancel": 140,
+     "mv": 860,
+     "poise": 70,
+     "gauge": 2,
+     "shape": "Cầu nổ",
+     "range": 11,
+     "hitstop": 14,
+     "hits": 3,
+     "linhLuc": 0,
+     "cooldown": 20,
+     "invuln": 70,
+     "gameplay": "Nén một mặt trời thành chấm đen rồi thả ra. Hoả Hầu trắng thì bán kính tăng lên 13 m.",
+     "vfx": {
+      "anticipation": "Mặt trời 5 m hình thành trên mũi thương, mọi nguồn sáng khác tối dần, bóng đổ dài",
+      "release": "Mặt trời co lại thành chấm đen có viền trắng, im lặng 10 khung hình",
+      "impact": "Vòng sáng trắng quét ngang trước, quả cầu lửa vàng cuộn ra sau, khói đen theo cùng",
+      "aftermath": "Cột khói, tro bay chậm, ánh sáng cảnh trở lại trong 1,5 giây"
+     },
+     "sound": "Mọi âm thanh bị hút vào, một nhịp tim, rồi nổ"
+    }
+   ],
+   "passive": "Kết Đan: Hoả Hầu trắng giúp đòn thường xuyên giáp 15%. Nguyên Anh: hạ gục mục tiêu khi Hoả Hầu trắng thì hồi ngay Kim Ô Trục Nhật.",
+   "combos": [
+    {
+     "name": "Nhập môn",
+     "seq": [
+      "A1",
+      "A2",
+      "E",
+      "E_HOLD"
+     ],
+     "note": "Đâm, hất, cắm xuống."
+    },
+    {
+     "name": "Thuần thục",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "E",
+      "E_HOLD",
+      "D",
+      "A1",
+      "A2",
+      "H"
+     ],
+     "note": "Giữ địch trên không từ đòn 4 tới Lạc Nhật."
+    },
+    {
+     "name": "Tuyệt sát",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "E",
+      "E_HOLD",
+      "Q"
+     ],
+     "note": "Lên Hoả Hầu trắng rồi mới nén mặt trời."
+    }
+   ],
+   "element": "Hoả",
+   "mechanic": "Đánh trúng tăng Hoả Hầu, ba bậc đỏ, vàng, trắng. Mỗi bậc tăng 12% sát thương và rút nhỏ ngọn lửa lại. Không đánh trúng trong 5 giây thì tụt một bậc.",
+   "lightVfx": {
+    "anticipation": "Đầu thương hút tàn lửa vào",
+    "release": "Vệt lửa có lõi sáng và mép rách",
+    "impact": "Hoa lửa bung theo hướng đâm",
+    "aftermath": "Tàn lửa bay lên, vết cháy trên đất 3 giây"
+   }
+  },
+  {
+   "id": "thach_tran_nhac",
+   "name": "Thạch Trấn Nhạc",
+   "weapon": "Quyền giáp",
+   "role": "Trấn giữ, phá thế",
+   "concept": "Cái đáng sợ của ngọn núi không phải lúc nó rơi, mà là lúc nó treo trên đầu và chưa rơi.",
+   "light": [
+    {
+     "id": "A1",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 14,
+     "active": 4,
+     "recovery": 18,
+     "cancel": 24,
+     "mv": 64,
+     "poise": 12,
+     "shape": "Đường thẳng",
+     "range": 2.2,
+     "motion": "Đấm thẳng",
+     "hits": 1
+    },
+    {
+     "id": "A2",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 15,
+     "active": 4,
+     "recovery": 18,
+     "cancel": 25,
+     "mv": 68,
+     "poise": 12,
+     "shape": "Cung 90°",
+     "range": 2.2,
+     "motion": "Móc ngang",
+     "hits": 1
+    },
+    {
+     "id": "A3",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 18,
+     "active": 5,
+     "recovery": 22,
+     "cancel": 32,
+     "mv": 95,
+     "poise": 20,
+     "shape": "Vòng tròn",
+     "range": 3.0,
+     "motion": "Dậm chân",
+     "hits": 1
+    },
+    {
+     "id": "A4",
+     "hitstop": 6,
+     "gauge": 1,
+     "startup": 24,
+     "active": 5,
+     "recovery": 34,
+     "cancel": 46,
+     "mv": 150,
+     "poise": 34,
+     "shape": "Quạt 80°",
+     "range": 4.5,
+     "motion": "Hai tay đập đất",
+     "hits": 1
+    }
+   ],
+   "moves": [
+    {
+     "id": "H",
+     "name": "Băng Sơn Kình",
+     "input": "Giữ đòn thường",
+     "startup": 32,
+     "active": 5,
+     "recovery": 32,
+     "cancel": 44,
+     "mv": 210,
+     "poise": 45,
+     "gauge": 1,
+     "shape": "Đường thẳng",
+     "range": 3.5,
+     "hitstop": 10,
+     "hits": 1,
+     "linhLuc": 10,
+     "cooldown": 0,
+     "invuln": 0,
+     "gameplay": "Một quyền chậm, không bị ngắt trong lúc gồng.",
+     "vfx": {
+      "anticipation": "Đất dưới chân lún xuống, bụi bị hút vào quyền",
+      "release": "Quyền đi thẳng, đất phía sau lưng hắn nổ trước",
+      "impact": "Lực xuyên qua, mặt đất sau mục tiêu nứt hình quạt",
+      "aftermath": "Đá vụn rơi lộp độp"
+     },
+     "sound": "Ầm đặc, không vang"
+    },
+    {
+     "id": "E",
+     "name": "Di Sơn",
+     "input": "E",
+     "startup": 16,
+     "active": 6,
+     "recovery": 20,
+     "cancel": 30,
+     "mv": 150,
+     "poise": 30,
+     "gauge": 1,
+     "shape": "Vòng tròn",
+     "range": 4,
+     "hitstop": 7,
+     "hits": 1,
+     "linhLuc": 25,
+     "cooldown": 10,
+     "invuln": 0,
+     "gameplay": "Dựng vách đá quanh mình, khiên bằng 12% máu tối đa trong 8 giây. Có hai lượt dùng chung với Huyền Thạch.",
+     "vfx": {
+      "anticipation": "Hắn móc tay xuống đất",
+      "release": "Sáu phiến đá bật lên thành vòng",
+      "impact": "Địch sát người bị hất ra",
+      "aftermath": "Phiến đá quay chậm, nứt dần theo lượng khiên còn lại"
+     },
+     "sound": "Đá nghiến đá",
+     "charges": 2
+    },
+    {
+     "id": "E_HOLD",
+     "name": "Huyền Thạch",
+     "input": "Giữ E",
+     "startup": 20,
+     "active": 40,
+     "recovery": 24,
+     "cancel": 74,
+     "mv": 280,
+     "poise": 50,
+     "gauge": 2,
+     "shape": "Vòng tròn",
+     "range": 4,
+     "hitstop": 10,
+     "hits": 1,
+     "linhLuc": 30,
+     "cooldown": 10,
+     "invuln": 0,
+     "gameplay": "Nhấc một tảng đá treo trên đầu mục tiêu. Thả nút thì rơi, treo tối đa 2 giây.",
+     "vfx": {
+      "anticipation": "Bóng tối hình tròn xuất hiện dưới chân địch và đậm dần",
+      "release": "Tảng đá treo bất động, bụi rơi lả tả từ mép",
+      "impact": "Rơi trong 5 khung hình, một tiếng ầm",
+      "aftermath": "Tảng đá cắm lại sân 5 giây, dùng làm vật cản"
+     },
+     "sound": "Im lặng khi treo, ầm khi rơi",
+     "charges": 2
+    },
+    {
+     "id": "Q",
+     "name": "Huyền Nhạc Trấn Thế",
+     "input": "Q",
+     "startup": 96,
+     "active": 10,
+     "recovery": 50,
+     "cancel": 140,
+     "mv": 820,
+     "poise": 100,
+     "gauge": 2,
+     "shape": "Vòng tròn",
+     "range": 12,
+     "hitstop": 16,
+     "hits": 1,
+     "linhLuc": 0,
+     "cooldown": 20,
+     "invuln": 80,
+     "gameplay": "Một ngọn núi lộn ngược treo giữa trời rồi rơi. Phá thế gần như mọi mục tiêu.",
+     "vfx": {
+      "anticipation": "Trời tối vì có vật che nắng, bóng núi phủ kín sân. Đỉnh núi lộn ngược ló ra từ mây và dừng lại, 0,8 giây không một tiếng động",
+      "release": "Núi rơi, 7 khung hình cho 40 m",
+      "impact": "Màn hình trắng 2 khung hình, sóng đất vòng tròn hất tung mảnh vỡ",
+      "aftermath": "Bụi che mặt trời 2 giây rồi lắng, núi tan thành cát"
+     },
+     "sound": "Gió ngừng, im lặng, một tiếng ầm, đuôi vang 3 giây"
+    }
+   ],
+   "passive": "Kết Đan: đủ 3 Nhạc Ấn thì không bị đẩy lùi. Nguyên Anh: đá từ Huyền Thạch vỡ ra khi trúng đòn của đồng đội, gây lại một nửa sát thương.",
+   "combos": [
+    {
+     "name": "Nhập môn",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "E"
+     ],
+     "note": "Đánh, dậm, dựng khiên."
+    },
+    {
+     "name": "Thuần thục",
+     "seq": [
+      "E",
+      "A1",
+      "A2",
+      "H",
+      "D",
+      "E_HOLD"
+     ],
+     "note": "Khiên giúp gồng Băng Sơn Kình mà không bị ngắt."
+    },
+    {
+     "name": "Tuyệt sát",
+     "seq": [
+      "E_HOLD",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "Q"
+     ],
+     "note": "Đá rơi giữ chân địch, núi rơi phá thế."
+    }
+   ],
+   "element": "Thổ",
+   "mechanic": "Mỗi đòn trúng tích 1 Nhạc Ấn, tối đa 3. Nhạc Ấn biến thành đá bay quanh người, mỗi viên chặn một đòn nhẹ.",
+   "lightVfx": {
+    "anticipation": "Sỏi rung và nổi lên quanh nắm tay",
+    "release": "Không có vệt sáng, chỉ có không khí bị ép",
+    "impact": "Mảnh đá vỡ, bụi hình nón",
+    "aftermath": "Vết nứt trên đất tồn tại 6 giây"
+   }
+  },
+  {
+   "id": "luc_kinh_trap",
+   "name": "Lục Kinh Trập",
+   "weapon": "Đao",
+   "role": "Sát thủ, tính giờ",
+   "concept": "Đao đã tra vỏ thì sấm mới tới. Ánh sáng đi trước, tiếng sấm và cái chết đi sau.",
+   "light": [
+    {
+     "id": "A1",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 5,
+     "active": 2,
+     "recovery": 12,
+     "cancel": 11,
+     "mv": 36,
+     "poise": 4,
+     "shape": "Cung 100°",
+     "range": 2.6,
+     "motion": "Rút đao chém",
+     "hits": 1
+    },
+    {
+     "id": "A2",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 6,
+     "active": 2,
+     "recovery": 12,
+     "cancel": 12,
+     "mv": 38,
+     "poise": 4,
+     "shape": "Cung 100°",
+     "range": 2.6,
+     "motion": "Chém ngược",
+     "hits": 1
+    },
+    {
+     "id": "A3",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 6,
+     "active": 5,
+     "recovery": 13,
+     "cancel": 16,
+     "mv": 54,
+     "poise": 6,
+     "shape": "Chữ X",
+     "range": 2.8,
+     "motion": "Hai nhát chéo",
+     "hits": 2
+    },
+    {
+     "id": "A4",
+     "hitstop": 6,
+     "gauge": 1,
+     "startup": 9,
+     "active": 3,
+     "recovery": 18,
+     "cancel": 20,
+     "mv": 72,
+     "poise": 12,
+     "shape": "Đường thẳng",
+     "range": 4.5,
+     "motion": "Lướt chém xuyên qua",
+     "hits": 1
+    }
+   ],
+   "moves": [
+    {
+     "id": "H",
+     "name": "Quy Sao",
+     "input": "Giữ đòn thường",
+     "startup": 26,
+     "active": 3,
+     "recovery": 20,
+     "cancel": 30,
+     "mv": 140,
+     "poise": 22,
+     "gauge": 1,
+     "shape": "Quanh mọi Lôi Chủng",
+     "range": 12,
+     "hitstop": 8,
+     "hits": 1,
+     "linhLuc": 10,
+     "cooldown": 0,
+     "invuln": 0,
+     "gameplay": "Tra đao vào vỏ, mọi Lôi Chủng nổ. Mỗi Lôi Chủng thêm hệ số 25%.",
+     "vfx": {
+      "anticipation": "Hắn đứng thẳng, đưa đao vào vỏ thật chậm",
+      "release": "Tiếng cạch, 3 khung hình im",
+      "impact": "Sét nổ từ trong ra trên từng mục tiêu",
+      "aftermath": "Khói mỏng từ vết cháy phân nhánh"
+     },
+     "sound": "Cạch. Rồi nổ"
+    },
+    {
+     "id": "E",
+     "name": "Nhất Thiểm",
+     "input": "E",
+     "startup": 8,
+     "active": 2,
+     "recovery": 16,
+     "cancel": 20,
+     "mv": 190,
+     "poise": 20,
+     "gauge": 1,
+     "shape": "Đường thẳng",
+     "range": 10,
+     "hitstop": 6,
+     "hits": 1,
+     "linhLuc": 20,
+     "cooldown": 8,
+     "invuln": 10,
+     "gameplay": "Biến mất và hiện ra cách 10 m, mọi kẻ trên đường nhận 1 Lôi Chủng. Có hai lượt dùng.",
+     "vfx": {
+      "anticipation": "Hắn hạ trọng tâm, mặt đất loé",
+      "release": "Không có chuyển động, chỉ có một đường sét nối hai điểm",
+      "impact": "Vết chém hiện trễ 8 khung hình",
+      "aftermath": "Dấu chân cháy ở hai đầu đường sét"
+     },
+     "sound": "Nổ giòn ở điểm đến",
+     "charges": 2
+    },
+    {
+     "id": "Q",
+     "name": "Kinh Trập Thiên Lôi",
+     "input": "Q",
+     "startup": 90,
+     "active": 20,
+     "recovery": 40,
+     "cancel": 132,
+     "mv": 800,
+     "poise": 60,
+     "gauge": 2,
+     "shape": "Cột sét rồi khúc xạ",
+     "range": 14,
+     "hitstop": 14,
+     "hits": 4,
+     "linhLuc": 0,
+     "cooldown": 20,
+     "invuln": 0,
+     "gameplay": "Gọi sét trời đánh vào đao, đao bẻ sét sang mọi mục tiêu mang Lôi Chủng. Bị phá thế lúc đang gọi thì chịu phản phệ, mất 1 đạo Nguyên khí.",
+     "vfx": {
+      "anticipation": "Mây xoáy thành vực đen ngược trên đầu, gió nổi, sấm rền xa. Đao sáng dần, máu rỉ ở khoé môi",
+      "release": "Sét dồn về một điểm giữa vực rồi rơi một cột xuống mũi đao",
+      "impact": "Cột sáng gãy tại thân đao, toả ra từng mục tiêu trong 2 khung hình, cảnh thành hai màu đen trắng",
+      "aftermath": "Mây rách ra, một vạt nắng rọi xuống, khói bốc từ đao"
+     },
+     "sound": "Sấm xa, tĩnh điện, một tiếng xé trời đến trễ 4 khung hình"
+    }
+   ],
+   "passive": "Kết Đan: Nhất Thiểm xuyên qua kẻ có Lôi Chủng thì hoàn một lượt. Nguyên Anh: trong lúc gọi sét có hộ thể cương khí, giảm 50% sát thương nhận vào.",
+   "combos": [
+    {
+     "name": "Nhập môn",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "H"
+     ],
+     "note": "Gieo rồi tra đao."
+    },
+    {
+     "name": "Thuần thục",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "E",
+      "A1",
+      "A2",
+      "A3",
+      "E",
+      "H"
+     ],
+     "note": "Đi về hai lần qua địch rồi mới tra đao."
+    },
+    {
+     "name": "Tuyệt sát",
+     "seq": [
+      "E",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "E",
+      "Q"
+     ],
+     "note": "Gieo khắp sân, một cột sét chia cho tất cả."
+    }
+   ],
+   "element": "Lôi",
+   "mechanic": "Đòn thường chỉ gieo Lôi Chủng, tối đa 6. Tiếng tra đao của Quy Sao cho nổ tất cả.",
+   "lightVfx": {
+    "anticipation": "Một tia nhỏ chạy dọc vỏ đao",
+    "release": "Vệt đao gãy khúc, hiện trọn 2 khung hình rồi mất",
+    "impact": "Không nổ, chỉ một đốm tím dính trên người địch",
+    "aftermath": "Đốm tím nhấp nháy theo số Lôi Chủng"
+   }
+  },
+  {
+   "id": "co_han_y",
+   "name": "Cố Hàn Y",
+   "weapon": "Cổ cầm",
+   "role": "Khống chế diện rộng, bày trận",
+   "concept": "Nàng đánh đàn cho đến khi thế giới ngừng thở. Tiếng đàn cuối cùng làm nó vỡ.",
+   "light": [
+    {
+     "id": "A1",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 12,
+     "active": 2,
+     "recovery": 14,
+     "cancel": 20,
+     "mv": 38,
+     "poise": 3,
+     "shape": "Sóng âm thẳng",
+     "range": 9,
+     "motion": "Gảy dây thứ nhất",
+     "hits": 1
+    },
+    {
+     "id": "A2",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 12,
+     "active": 2,
+     "recovery": 14,
+     "cancel": 20,
+     "mv": 38,
+     "poise": 3,
+     "shape": "Sóng âm thẳng",
+     "range": 9,
+     "motion": "Gảy dây thứ hai",
+     "hits": 1
+    },
+    {
+     "id": "A3",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 14,
+     "active": 2,
+     "recovery": 16,
+     "cancel": 22,
+     "mv": 50,
+     "poise": 5,
+     "shape": "Ba mũi băng",
+     "range": 10,
+     "motion": "Vuốt ba dây",
+     "hits": 3
+    },
+    {
+     "id": "A4",
+     "hitstop": 6,
+     "gauge": 1,
+     "startup": 20,
+     "active": 3,
+     "recovery": 26,
+     "cancel": 34,
+     "mv": 95,
+     "poise": 14,
+     "shape": "Quạt 60°",
+     "range": 8,
+     "motion": "Đập cả bảy dây",
+     "hits": 1
+    }
+   ],
+   "moves": [
+    {
+     "id": "H",
+     "name": "Hàn Giang Độc Điếu",
+     "input": "Giữ đòn thường",
+     "startup": 30,
+     "active": 3,
+     "recovery": 24,
+     "cancel": 36,
+     "mv": 165,
+     "poise": 20,
+     "gauge": 1,
+     "shape": "Đường thẳng",
+     "range": 14,
+     "hitstop": 6,
+     "hits": 1,
+     "linhLuc": 10,
+     "cooldown": 0,
+     "invuln": 0,
+     "gameplay": "Một nốt tầm xa 14 m, đánh vỡ mục tiêu đang đóng băng.",
+     "vfx": {
+      "anticipation": "Một dây kéo căng, hơi thở nàng thành khói",
+      "release": "Một sợi chỉ trắng đi thẳng, không vang",
+      "impact": "Mặt băng nứt theo vân rồi vỡ",
+      "aftermath": "Bụi băng treo lơ lửng"
+     },
+     "sound": "Một nốt trầm"
+    },
+    {
+     "id": "E",
+     "name": "Đoạn Huyền",
+     "input": "E",
+     "startup": 12,
+     "active": 4,
+     "recovery": 20,
+     "cancel": 28,
+     "mv": 160,
+     "poise": 24,
+     "gauge": 1,
+     "shape": "Vòng tròn quanh mình",
+     "range": 6,
+     "hitstop": 6,
+     "hits": 1,
+     "linhLuc": 25,
+     "cooldown": 9,
+     "invuln": 0,
+     "gameplay": "Dứt một dây, sóng lạnh đẩy lùi và cộng 40 Hàn Ý.",
+     "vfx": {
+      "anticipation": "Ngón tay móc dây đàn lên cao",
+      "release": "Dây đứt, vòng cung trắng quét ra",
+      "impact": "Gai băng mọc hướng ra ngoài",
+      "aftermath": "Gai băng đứng yên 3 giây"
+     },
+     "sound": "Dây đứt chát",
+     "charges": 1
+    },
+    {
+     "id": "E_HOLD",
+     "name": "Bày Cầm",
+     "input": "Giữ E",
+     "startup": 24,
+     "active": 2,
+     "recovery": 16,
+     "cancel": 28,
+     "mv": 30,
+     "poise": 0,
+     "gauge": 1,
+     "shape": "Vùng tròn",
+     "range": 6,
+     "hitstop": 0,
+     "hits": 8,
+     "linhLuc": 30,
+     "cooldown": 12,
+     "invuln": 0,
+     "gameplay": "Đặt đàn băng tự gảy tại chỗ 8 giây, mỗi giây cộng 12 Hàn Ý trong 6 m.",
+     "vfx": {
+      "anticipation": "Nàng đặt đàn xuống khoảng không",
+      "release": "Bản sao băng của cây đàn kết tinh",
+      "impact": "Mỗi nốt toả một vòng sương",
+      "aftermath": "Đàn nứt theo từng giây còn lại"
+     },
+     "sound": "Bảy nốt lặp lại",
+     "charges": 1
+    },
+    {
+     "id": "Q",
+     "name": "Vạn Lại Câu Tịch",
+     "input": "Q",
+     "startup": 72,
+     "active": 60,
+     "recovery": 40,
+     "cancel": 156,
+     "mv": 700,
+     "poise": 50,
+     "gauge": 2,
+     "shape": "Vòng tròn",
+     "range": 14,
+     "hitstop": 12,
+     "hits": 2,
+     "linhLuc": 0,
+     "cooldown": 19,
+     "invuln": 70,
+     "gameplay": "Mọi thứ trong 14 m đứng yên 1,5 giây rồi vỡ. Mục tiêu chưa đủ Hàn Ý chỉ bị làm chậm 60%.",
+     "vfx": {
+      "anticipation": "Màu sắc cạn dần khỏi cảnh, mọi hạt đang bay dừng giữa không trung",
+      "release": "Mặt băng phẳng lan ra trong im lặng tuyệt đối, tuyết ngừng rơi",
+      "impact": "Nàng gảy một dây duy nhất, tất cả vỡ thành mặt cắt tinh thể",
+      "aftermath": "Màu sắc chảy trở lại từ chân nàng"
+     },
+     "sound": "Lọc sạch mọi âm cao, im lặng, một nốt"
+    }
+   ],
+   "passive": "Kết Đan: đồng đội đứng trong vùng Bày Cầm hồi thêm 3 Linh lực mỗi giây. Nguyên Anh: băng vỡ bắn mảnh, cộng 30 Hàn Ý cho kẻ xung quanh.",
+   "combos": [
+    {
+     "name": "Nhập môn",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "E"
+     ],
+     "note": "Tích Hàn Ý rồi dứt dây."
+    },
+    {
+     "name": "Thuần thục",
+     "seq": [
+      "E_HOLD",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "D",
+      "H"
+     ],
+     "note": "Đàn băng đánh nền, nốt cuối làm vỡ."
+    },
+    {
+     "name": "Tuyệt sát",
+     "seq": [
+      "E_HOLD",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "Q"
+     ],
+     "note": "Đủ Hàn Ý thì cả sân cùng vỡ."
+    }
+   ],
+   "element": "Băng",
+   "mechanic": "Mỗi nốt đúng nhịp tăng Hàn Ý trên mục tiêu, từ 0 đến 100. Đủ 100 thì mục tiêu đóng băng 2 giây.",
+   "lightVfx": {
+    "anticipation": "Dây đàn phủ sương",
+    "release": "Vòng sóng âm mỏng, sương đọng dọc đường đi",
+    "impact": "Hoa tuyết sáu cánh nở trên mục tiêu",
+    "aftermath": "Sương lan trên đất theo hình vân"
+   }
+  },
+  {
+   "id": "pho_du_van",
+   "name": "Phó Du Vân",
+   "weapon": "Quạt",
+   "role": "Gom địch, truyền ấn",
+   "concept": "Gió không có màu. Nó mượn màu của người khác, rồi trả lại nhiều hơn.",
+   "light": [
+    {
+     "id": "A1",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 8,
+     "active": 4,
+     "recovery": 13,
+     "cancel": 15,
+     "mv": 38,
+     "poise": 4,
+     "shape": "Cung 110°",
+     "range": 4,
+     "motion": "Phẩy quạt",
+     "hits": 1
+    },
+    {
+     "id": "A2",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 8,
+     "active": 4,
+     "recovery": 13,
+     "cancel": 15,
+     "mv": 38,
+     "poise": 4,
+     "shape": "Cung 110°",
+     "range": 4,
+     "motion": "Phẩy ngược",
+     "hits": 1
+    },
+    {
+     "id": "A3",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 10,
+     "active": 8,
+     "recovery": 15,
+     "cancel": 22,
+     "mv": 56,
+     "poise": 6,
+     "shape": "Lưỡi gió bay",
+     "range": 7,
+     "motion": "Hai lưỡi gió",
+     "hits": 2
+    },
+    {
+     "id": "A4",
+     "hitstop": 3,
+     "gauge": 1,
+     "startup": 12,
+     "active": 5,
+     "recovery": 16,
+     "cancel": 22,
+     "mv": 64,
+     "poise": 10,
+     "shape": "Vòng cung lên",
+     "range": 4,
+     "motion": "Quạt hất lên",
+     "hits": 1
+    },
+    {
+     "id": "A5",
+     "hitstop": 6,
+     "gauge": 1,
+     "startup": 16,
+     "active": 5,
+     "recovery": 24,
+     "cancel": 30,
+     "mv": 90,
+     "poise": 15,
+     "shape": "Xoáy tròn",
+     "range": 5,
+     "motion": "Ném quạt bay vòng",
+     "hits": 1
+    }
+   ],
+   "moves": [
+    {
+     "id": "H",
+     "name": "Đăng Phong",
+     "input": "Giữ đòn thường",
+     "startup": 18,
+     "active": 6,
+     "recovery": 18,
+     "cancel": 24,
+     "mv": 120,
+     "poise": 16,
+     "gauge": 1,
+     "shape": "Trụ đứng",
+     "range": 4,
+     "hitstop": 5,
+     "hits": 1,
+     "linhLuc": 10,
+     "cooldown": 0,
+     "invuln": 0,
+     "gameplay": "Cột gió nâng mình và mục tiêu lên cao 4 m.",
+     "vfx": {
+      "anticipation": "Quạt xoè úp xuống đất",
+      "release": "Cột gió xoắn đi lên",
+      "impact": "Mục tiêu xoay nhẹ trên không",
+      "aftermath": "Lá rơi theo hình xoắn"
+     },
+     "sound": "Vù lên cao độ"
+    },
+    {
+     "id": "E",
+     "name": "Tụ Phong",
+     "input": "E",
+     "startup": 14,
+     "active": 30,
+     "recovery": 16,
+     "cancel": 28,
+     "mv": 150,
+     "poise": 18,
+     "gauge": 1,
+     "shape": "Vùng xoáy",
+     "range": 6,
+     "hitstop": 3,
+     "hits": 5,
+     "linhLuc": 20,
+     "cooldown": 7,
+     "invuln": 0,
+     "gameplay": "Xoáy hút mọi địch trong 6 m về tâm trong 0,5 giây.",
+     "vfx": {
+      "anticipation": "Quạt gập lại, không khí chùng xuống",
+      "release": "Các vòng cung hở quay vào tâm",
+      "impact": "Mục tiêu chụm lại, màu ấn trộn vào gió",
+      "aftermath": "Xoáy bung ra thành một vòng cỏ rạp"
+     },
+     "sound": "Hút vào, đổi cao độ",
+     "charges": 1
+    },
+    {
+     "id": "E_HOLD",
+     "name": "Ngự Phong",
+     "input": "Giữ E",
+     "startup": 20,
+     "active": 10,
+     "recovery": 14,
+     "cancel": 24,
+     "mv": 130,
+     "poise": 20,
+     "gauge": 1,
+     "shape": "Lao lên rồi bổ xuống",
+     "range": 8,
+     "hitstop": 6,
+     "hits": 1,
+     "linhLuc": 25,
+     "cooldown": 9,
+     "invuln": 8,
+     "gameplay": "Cưỡi gió lên 8 m. Trong lúc trên không có thể bổ xuống bằng đòn thường.",
+     "vfx": {
+      "anticipation": "Vạt áo phồng lên",
+      "release": "Hắn đi, áo và tóc đến sau",
+      "impact": "Vòng gió đẩy mọi thứ ra xa",
+      "aftermath": "Vệt mây mỏng thẳng đứng"
+     },
+     "sound": "Gió thốc",
+     "charges": 1
+    },
+    {
+     "id": "Q",
+     "name": "Phù Vân Đại Mộng",
+     "input": "Q",
+     "startup": 60,
+     "active": 90,
+     "recovery": 36,
+     "cancel": 140,
+     "mv": 620,
+     "poise": 40,
+     "gauge": 2,
+     "shape": "Lốc di động",
+     "range": 7,
+     "hitstop": 8,
+     "hits": 10,
+     "linhLuc": 0,
+     "cooldown": 16,
+     "invuln": 45,
+     "gameplay": "Lốc xoáy 3 giây, đi chậm về phía trước, hút và truyền ấn liên tục. Mang tối đa 2 màu.",
+     "vfx": {
+      "anticipation": "Mây hạ thấp, hắn ngáp và khép quạt",
+      "release": "Lốc trong suốt hạ xuống từ mây, chạm đất mới thấy rõ hình",
+      "impact": "Chạm ấn nào, màu đó loang từ chân lốc lên tới mây",
+      "aftermath": "Lốc tan thành mây ngũ sắc rồi trắng"
+     },
+     "sound": "Tiếng tiêu ẩn trong gió"
+    }
+   ],
+   "passive": "Kết Đan: mỗi lần Quyển Vân truyền ấn thì hồi 4 Linh lực. Nguyên Anh: lốc mang được 3 màu.",
+   "combos": [
+    {
+     "name": "Nhập môn",
+     "seq": [
+      "A1",
+      "A2",
+      "E"
+     ],
+     "note": "Gom địch cho đồng đội."
+    },
+    {
+     "name": "Thuần thục",
+     "seq": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "H",
+      "A5",
+      "E"
+     ],
+     "note": "Nâng, xoáy, gom lại."
+    },
+    {
+     "name": "Tuyệt sát",
+     "seq": [
+      "E",
+      "A1",
+      "A2",
+      "A3",
+      "Q"
+     ],
+     "note": "Gom trước, lốc giữ sau."
+    }
+   ],
+   "element": "Phong",
+   "mechanic": "Chiêu của hắn nhuộm màu theo ấn đầu tiên nó chạm phải và mang ấn đó đi tiếp.",
+   "lightVfx": {
+    "anticipation": "Vạt áo và cỏ ngả theo hướng quạt",
+    "release": "Cung gió chủ yếu là khúc xạ, viền sáng rất mảnh",
+    "impact": "Lá và bụi bị xoáy lên",
+    "aftermath": "Cỏ rạp rồi dựng lại"
+   }
+  }
+ ],
+ "teams": [
+  {
+   "name": "Kim Thuỷ tuần hoàn",
+   "members": [
+    "Thẩm Vô Phong",
+    "Giang Tịch Dao"
+   ],
+   "order": "Bố Ty và 3 đòn thường phủ ấn Kim, đổi người, Trảm Nguyệt",
+   "chain": [
+    [
+     "Kim",
+     "Thuỷ"
+    ]
+   ],
+   "result": "Ngưng Lộ hoàn 15 Linh lực, đủ trả cho Kính Thuỷ"
+  },
+  {
+   "name": "Rừng cháy",
+   "members": [
+    "Giang Tịch Dao",
+    "Liễu Thanh Ngâm",
+    "Hạ Chước Hoa"
+   ],
+   "order": "Triều Sinh Nguyệt Lạc phủ ấn Thuỷ, Nảy Mầm trói, Lạc Nhật đốt",
+   "chain": [
+    [
+     "Thuỷ",
+     "Mộc"
+    ],
+    [
+     "Mộc",
+     "Hoả"
+    ]
+   ],
+   "result": "Trường Sinh rồi Liệu Nguyên, lửa lan khắp đám đông đang bị trói"
+  },
+  {
+   "name": "Núi lửa",
+   "members": [
+    "Hạ Chước Hoa",
+    "Thạch Trấn Nhạc",
+    "Thẩm Vô Phong"
+   ],
+   "order": "Nhật Thực phủ ấn Hoả, Huyền Thạch, Thu Ty",
+   "chain": [
+    [
+     "Hoả",
+     "Thổ"
+    ],
+    [
+     "Thổ",
+     "Kim"
+    ]
+   ],
+   "result": "Dung Nham dưới chân, Xuất Phong bạo kích chắc chắn"
+  },
+  {
+   "name": "Sấm trên hồ",
+   "members": [
+    "Giang Tịch Dao",
+    "Phó Du Vân",
+    "Lục Kinh Trập"
+   ],
+   "order": "Sóng phủ ấn Thuỷ, Tụ Phong truyền ấn, Kinh Trập Thiên Lôi",
+   "chain": [
+    [
+     "Thuỷ",
+     "Phong"
+    ],
+    [
+     "Thuỷ",
+     "Lôi"
+    ]
+   ],
+   "result": "Cảm Ứng nhảy qua mọi kẻ mang ấn"
+  },
+  {
+   "name": "Vỡ hồ",
+   "members": [
+    "Giang Tịch Dao",
+    "Cố Hàn Y",
+    "Thạch Trấn Nhạc"
+   ],
+   "order": "Trảm Nguyệt, Đoạn Huyền đóng băng, Băng Sơn Kình đánh vỡ",
+   "chain": [
+    [
+     "Thuỷ",
+     "Băng"
+    ]
+   ],
+   "result": "Đông Kết rồi vỡ băng hệ số 1,5"
+  },
+  {
+   "name": "Khắc giáp",
+   "members": [
+    "Thẩm Vô Phong",
+    "Hạ Chước Hoa"
+   ],
+   "order": "Thu Ty phủ ấn Kim, Kim Ô Trục Nhật",
+   "chain": [
+    [
+     "Kim",
+     "Hoả"
+    ]
+   ],
+   "result": "Dung Kim giảm phòng ngự và cộng 40 phá thế"
+  }
+ ],
+ "congPhap": [
+  {
+   "name": "Canh Kim Luyện Phong Quyết",
+   "grade": "Thiên Giai",
+   "element": "Kim",
+   "soThanh": "Bạo kích +8%",
+   "banThanh": "Đòn đâm và chém bắn thêm một tia kiếm khí 4 m",
+   "daiThanh": "Bạo kích để lại vết cắt, nổ lại 30% sát thương sau 1 giây",
+   "vfx": "Tia mảnh, rồi hai tia, rồi vết cắt trắng treo trong không khí"
+  },
+  {
+   "name": "Khô Vinh Trường Sinh Kinh",
+   "grade": "Thiên Giai",
+   "element": "Mộc",
+   "soThanh": "Hồi máu +10%",
+   "banThanh": "Hồi máu dư chuyển thành khiên, tối đa 15% máu",
+   "daiThanh": "Nhân vật ngã xuống thì để lại cây non, đồng đội chạm vào để cứu dậy",
+   "vfx": "Lá xanh, rồi hoa nở quanh khiên, rồi thân cây nửa khô nửa tươi"
+  },
+  {
+   "name": "Thái Âm Huyền Thuỷ Lục",
+   "grade": "Địa Giai",
+   "element": "Thuỷ",
+   "soThanh": "Linh lực tối đa +15",
+   "banThanh": "Lướt né chuẩn để lại bóng nước, bóng nổ gây chậm",
+   "daiThanh": "Mỗi 100 Linh lực đã dùng thì chiêu kế tiếp miễn phí",
+   "vfx": "Vệt ướt, rồi bóng nước trong, rồi vầng trăng sau lưng khi chiêu miễn phí"
+  },
+  {
+   "name": "Đại Nhật Phần Thiên Kinh",
+   "grade": "Chí Tôn",
+   "element": "Hoả",
+   "soThanh": "Sát thương Hoả +12%",
+   "banThanh": "Cháy cộng dồn 3 tầng, lửa đổi từ đỏ sang vàng",
+   "daiThanh": "Mục tiêu cháy đủ 3 tầng mà chết thì nổ thành mặt trời nhỏ 5 m",
+   "vfx": "Lửa đỏ, rồi vàng, rồi trắng có viền đen"
+  },
+  {
+   "name": "Bất Động Huyền Nhạc Công",
+   "grade": "Địa Giai",
+   "element": "Thổ",
+   "soThanh": "Phòng ngự +12%",
+   "banThanh": "Đứng yên 1 giây thì mọc giáp đá, giảm 20% sát thương",
+   "daiThanh": "Giáp đá vỡ gây chấn động 5 m và 30 phá thế",
+   "vfx": "Bụi quanh chân, rồi phiến đá trên vai, rồi bóng núi sau lưng"
+  },
+  {
+   "name": "Ngũ Lôi Chính Pháp",
+   "grade": "Thiên Giai",
+   "element": "Lôi",
+   "soThanh": "Tốc độ ra đòn +6%",
+   "banThanh": "Đòn thứ năm gọi sét nhỏ",
+   "daiThanh": "Năm lần sét nhỏ hợp thành một Chính Lôi, xoá ấn và gây choáng 1 giây",
+   "vfx": "Tia tím, rồi sét đơn, rồi năm lá bùa sáng lần lượt quanh vai"
+  },
+  {
+   "name": "Cửu U Hàn Phách Quyết",
+   "grade": "Địa Giai",
+   "element": "Băng",
+   "soThanh": "Làm chậm mạnh thêm 10%",
+   "banThanh": "Mục tiêu bị chậm nhận thêm 10% bạo kích",
+   "daiThanh": "Kẻ bị đóng băng truyền lạnh sang kẻ bên cạnh",
+   "vfx": "Hơi lạnh, rồi tinh thể bám trên vũ khí, rồi mặt đất đóng gương"
+  },
+  {
+   "name": "Tiêu Dao Ngự Phong Quyết",
+   "grade": "Huyền Giai",
+   "element": "Phong",
+   "soThanh": "Tốc độ di chuyển +8%",
+   "banThanh": "Lướt thêm một lần trên không",
+   "daiThanh": "Sau khi lướt, đòn đầu tiên không có thời gian vung",
+   "vfx": "Vạt gió ở chân, rồi vòng mây khi lướt trên không, rồi tàn ảnh"
+  },
+  {
+   "name": "Quy Nguyên Thổ Nạp Pháp",
+   "grade": "Hoàng Giai",
+   "element": "Không yêu cầu",
+   "soThanh": "Hồi Linh lực +10%",
+   "banThanh": "Đứng trong vùng linh khí dày thì hồi gấp đôi",
+   "daiThanh": "Mỗi 30 giây ngoài giao chiến hồi 1 đạo Nguyên khí",
+   "vfx": "Hơi thở thấy được, rồi dòng khí chảy vào đan điền, rồi vòng tuần hoàn quanh thân"
+  },
+  {
+   "name": "Bách Luyện Kim Thân",
+   "grade": "Huyền Giai",
+   "element": "Không yêu cầu",
+   "soThanh": "Máu +10%",
+   "banThanh": "Đòn nhẹ không làm khựng khi đang ra đòn nặng",
+   "daiThanh": "Dưới 30% máu thì giảm 25% sát thương nhận vào",
+   "vfx": "Da ánh đồng, rồi vân luyện trên tay, rồi toàn thân sáng ở mép"
+  },
+  {
+   "name": "Thái Hư Thần Thức Quyết",
+   "grade": "Thiên Giai",
+   "element": "Không yêu cầu",
+   "soThanh": "Tầm khoá mục tiêu +30%",
+   "banThanh": "Thấy trước vùng đòn của địch sớm hơn 0,2 giây",
+   "daiThanh": "Sau khi né chuẩn, chiêu kế tiếp tạo một bản sao gây 40% sát thương",
+   "vfx": "Vòng sóng mỏng, rồi đường viền địch, rồi bóng mờ của chính mình"
+  },
+  {
+   "name": "Nhiên Nguyên Nghịch Mệnh Kinh",
+   "grade": "Chí Tôn",
+   "element": "Không yêu cầu",
+   "soThanh": "Nhiên Nguyên kéo dài thêm 2 giây",
+   "banThanh": "Trong lúc Nhiên Nguyên, đánh trúng hồi 2% máu",
+   "daiThanh": "Máu về 0 thì tự đốt toàn bộ Nguyên khí để sống thêm 5 giây, mỗi trận một lần",
+   "vfx": "Ngà ấm ở ngực, rồi kinh mạch sáng khắp thân, rồi thân thể tan dần thành ánh sáng ở mép"
+  }
+ ],
+ "weapons": [
+  {
+   "name": "Thiết Kiếm Tập Luyện",
+   "tier": "Phàm Binh",
+   "type": "Kiếm",
+   "owner": "",
+   "effect": "Không có hiệu ứng",
+   "vfx": "Chỉ có phản quang kim loại"
+  },
+  {
+   "name": "Thanh Mộc Phù Thương",
+   "tier": "Pháp Khí",
+   "type": "Thương",
+   "owner": "",
+   "effect": "Đòn nặng phủ thêm 1 ấn cùng hệ người dùng",
+   "vfx": "Phù văn sáng khi vung"
+  },
+  {
+   "name": "Vô Phong",
+   "tier": "Linh Bảo",
+   "type": "Kiếm",
+   "owner": "Thẩm Vô Phong",
+   "effect": "Số Kiếm Ty tối đa +4",
+   "vfx": "Khí linh là một sợi tơ vàng tự quấn quanh chuôi"
+  },
+  {
+   "name": "Thiên Ty Liễu",
+   "tier": "Pháp Bảo",
+   "type": "Trường tiên",
+   "owner": "Liễu Thanh Ngâm",
+   "effect": "Mỗi hạt nảy mầm hồi 1% máu cho cả đội",
+   "vfx": "Lá trên roi mở ra khi vào trận"
+  },
+  {
+   "name": "Song Nguyệt Trầm Giang",
+   "tier": "Linh Bảo",
+   "type": "Song nhận",
+   "owner": "Giang Tịch Dao",
+   "effect": "Cửa sổ đỡ +3 khung hình",
+   "vfx": "Hai vầng trăng khuyết tự xoay khi không cầm"
+  },
+  {
+   "name": "Xích Ô Hàm Chúc",
+   "tier": "Tiên Bảo",
+   "type": "Thương",
+   "owner": "Hạ Chước Hoa",
+   "effect": "Hoả Hầu không tụt trong lúc chiến đấu",
+   "vfx": "Quạ ba chân đậu trên mũi thương, viền có ánh Tiên khí ngũ sắc"
+  },
+  {
+   "name": "Địa Mạch Quyền Giáp",
+   "tier": "Pháp Bảo",
+   "type": "Quyền giáp",
+   "owner": "Thạch Trấn Nhạc",
+   "effect": "Khiên Di Sơn +20%",
+   "vfx": "Vết nứt trên giáp sáng theo mạch đập"
+  },
+  {
+   "name": "Kinh Trập",
+   "tier": "Tiên Bảo",
+   "type": "Đao",
+   "owner": "Lục Kinh Trập",
+   "effect": "Tiếng tra đao nổ lần hai với 35% sát thương",
+   "vfx": "Vỏ đao giữ một tia sét bị nhốt, viền có ánh Tiên khí ngũ sắc"
+  },
+  {
+   "name": "Thất Huyền Đoạn Tuyết",
+   "tier": "Linh Bảo",
+   "type": "Cổ cầm",
+   "owner": "Cố Hàn Y",
+   "effect": "Hàn Ý tích nhanh hơn 20%",
+   "vfx": "Bảy dây tự rung khi có địch ở gần"
+  },
+  {
+   "name": "Phù Sinh Phiến",
+   "tier": "Pháp Bảo",
+   "type": "Quạt",
+   "owner": "Phó Du Vân",
+   "effect": "Tầm hút của Tụ Phong +1,5 m",
+   "vfx": "Tranh mây trên mặt quạt trôi chậm"
+  },
+  {
+   "name": "Hỗn Nguyên Vô Tự Kiếm",
+   "tier": "Chí Tôn Đạo Binh",
+   "type": "Kiếm",
+   "owner": "",
+   "effect": "Mỗi phản ứng khác loại trong 10 giây tăng 8% sát thương, tối đa 5 loại",
+   "vfx": "Kiếm không có màu riêng, rút ra thì bầu trời đổi màu theo phản ứng gần nhất"
+  }
+ ]
+}

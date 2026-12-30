@@ -1,0 +1,22 @@
+# Unity tự sinh lại, xoá lúc nào cũng được
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uilds/
+/Captures/
+/MemoryCaptures/
+*.csproj
+*.sln
+*.slnx
+*.user
+.vs/
+.idea/
+.vscode/
+!/Tools/**/*.csproj
+/Tools/**/bin/
+/Tools/**/obj/
+# Khu nháp
+/Assets/_Sandbox/*
+!/Assets/_Sandbox/README.md

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><LangVersion>9.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><EnableDefaultCompileItems>false</EnableDefaultCompileItems><NoWarn>CS0649;CS0660;CS0661;CS8632;CS0436</NoWarn>
+    <BaseIntermediateOutputPath>$(PreviewOut)/obj/</BaseIntermediateOutputPath><OutputPath>$(PreviewOut)/bin/</OutputPath><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../Assets/_Game/Scripts/Core/**/*.cs" />
+    <Compile Include="$(MathSrc)/Unity.Mathematics/**/*.cs" Exclude="$(MathSrc)/Unity.Mathematics/math_unity_conversion.cs" />
+  </ItemGroup>
+</Project>
