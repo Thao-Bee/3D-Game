@@ -31,8 +31,8 @@ float deck(float y,float center,float width){float q=(y-center)/width;return exp
 void main(){vec3 eye=cameraPosition-uOrigin,dr=normalize(worldOut-cameraPosition),inv=1./dr;
 vec3 aa=(-halfBox-eye)*inv,bb=(halfBox-eye)*inv,en=min(aa,bb),ex=max(aa,bb);
 float begin=max(0.,max(max(en.x,en.y),en.z)),stop=min(min(ex.x,ex.y),ex.z);if(stop<=begin)discard;
-float ds=(stop-begin)/24.,trans=1.;float jitter=.10+.80*hash(vec3(floor(gl_FragCoord.xy),3.57));vec3 sum=vec3(0.);
-for(int i=0;i<24;i++){if(trans<.036)break;vec3 loc=eye+dr*(begin+(float(i)+jitter)*ds),p=loc/halfBox*vec3(8.,1.48,7.45);
+float ds=(stop-begin)/17.,trans=1.;float jitter=.10+.80*hash(vec3(floor(gl_FragCoord.xy),3.57));vec3 sum=vec3(0.);
+for(int i=0;i<17;i++){if(trans<.06)break;vec3 loc=eye+dr*(begin+(float(i)+jitter)*ds),p=loc/halfBox*vec3(8.,1.48,7.45);
 float r=length(p.xz/vec2(7.87,7.30));if(r>1.18)continue;
 float q=atan(p.z,p.x),rot=.09*time+.19*r;
 vec2 warp=p.xz+vec2(.46*sin(p.z*.8+rot),.32*cos(p.x*.52-rot));
@@ -67,10 +67,10 @@ const apronM=mat({t:U(0),ctr:U(V()),boxHalf:U(V(7.15,2.57,6.62)),amp:U(0),blu:U(
 `varying vec3 w;uniform vec3 ctr,boxHalf;uniform float t,amp,blu,vio;`+N+`
 void main(){vec3 dr=normalize(w-cameraPosition),eye=cameraPosition-ctr,inv=1./dr,aa=(-boxHalf-eye)*inv,bb=(boxHalf-eye)*inv,en=min(aa,bb),ex=max(aa,bb);
 float lo=max(0.,max(en.x,max(en.y,en.z))),hi=min(ex.x,min(ex.y,ex.z));if(hi<=lo)discard;
-float dt=(hi-lo)/14.,tr=1.;vec3 rgb=vec3(0.);float jitter=.17+.66*hash(vec3(floor(gl_FragCoord.xy),1.6));
-for(int i=0;i<14;i++){if(tr<.13)break;vec3 p=eye+dr*(lo+(float(i)+jitter)*dt);
+float dt=(hi-lo)/10.,tr=1.;vec3 rgb=vec3(0.);float jitter=.17+.66*hash(vec3(floor(gl_FragCoord.xy),1.6));
+for(int i=0;i<10;i++){if(tr<.13)break;vec3 p=eye+dr*(lo+(float(i)+jitter)*dt);
 float h=clamp((p.y+boxHalf.y)/(2.*boxHalf.y),0.,1.);float r=length(p.xz/vec2(6.98,6.39));
-float edge=(1.-smoothstep(.70,1.,r))*(1.-smoothstep(.87,1.,max(abs(p.x)/boxHalf.x,abs(p.z)/boxHalf.z)));
+if(r>1.)continue;float edge=(1.-smoothstep(.70,1.,r))*(1.-smoothstep(.87,1.,max(abs(p.x)/boxHalf.x,abs(p.z)/boxHalf.z)));
 if(edge<.002)continue;
 vec2 shear=p.xz+vec2(.55*p.y,.28*p.y)+vec2(.12*t,-.16*t);
 float field=fbm(vec3(shear*vec2(.48,.66),p.y*.55+.14*t));

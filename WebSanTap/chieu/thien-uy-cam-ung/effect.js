@@ -55,12 +55,12 @@ const skyM=M({t:U(0),amount:U(0),radius:U(0),ctr:U(V(0,CEIL,0)),target:U(V()),st
 void main(){vec3 halfB=vec3(10.5,1.7,10.5),dr=normalize(w-cameraPosition),eye=cameraPosition-ctr,inv=1./dr;
 vec3 aa=(-halfB-eye)*inv,bb=(halfB-eye)*inv,en=min(aa,bb),ex=max(aa,bb);
 float lo=max(0.,max(en.x,max(en.y,en.z))),hi=min(ex.x,min(ex.y,ex.z));if(hi<=lo)discard;
-float dt=(hi-lo)/20.,tr=1.;vec3 sum=vec3(0.);float jitt=.22+.56*hs(vec3(floor(gl_FragCoord.xy),1.4));
-for(int i=0;i<20;i++){if(tr<.11)break;vec3 p=eye+dr*(lo+(float(i)+jitt)*dt);float r=length(p.xz);if(r>10.5)continue;float edge=1.-smoothstep(radius-.35,radius+.03,r);edge=mix(edge,1.,step(8.9,radius));edge*=1.-smoothstep(5.2,10.4,r+2.4*(n3(vec3(p.xz*.55,t*.12))-.5));
+float dt=(hi-lo)/14.,tr=1.;vec3 sum=vec3(0.);float jitt=.22+.56*hs(vec3(floor(gl_FragCoord.xy),1.4));
+for(int i=0;i<14;i++){if(tr<.13)break;vec3 p=eye+dr*(lo+(float(i)+jitt)*dt);float r=length(p.xz);if(r>10.5||abs(p.y)>1.64)continue;float edge=1.-smoothstep(radius-.35,radius+.03,r);edge=mix(edge,1.,step(8.9,radius));if(r>4.)edge*=1.-smoothstep(5.2,10.4,r+2.4*(n3(vec3(p.xz*.55,t*.12))-.5));
 if(edge<.002)continue;
 vec2 shear=p.xz+vec2(.12*t,-.08*t)+vec2(.7*p.y,.3*p.y);float bulk=fb(vec3(shear*.42,1.7+p.y*1.42));float fine=n3(vec3(shear*1.75,p.y*2.4+3.));float m=(p.y+.25-2.2*(bulk-.5)-.5*(fine-.5))/.62;
 float haze=exp(-m*m)*smoothstep(.22,.66,bulk)*(.38+.62*fine)*(1.-smoothstep(1.2,1.65,abs(p.y)));
-float veins=(1.-smoothstep(.013,.049,abs(fb(vec3(shear*.84,p.y*.61+4.7))-.505)))*smoothstep(.35,.67,bulk);
+if(haze*edge<.012)continue;float veins=(1.-smoothstep(.013,.049,abs(fb(vec3(shear*.84,p.y*.61+4.7))-.505)))*smoothstep(.35,.67,bulk);
 float lip=exp(-abs(p.y+.28)*8.);float density=amount*haze*edge*(.67+.32*smoothstep(4.5,8.7,r));
 vec3 col=mix(vec3(.025,.029,.055),vec3(.26,.31,.42),.29+.52*bulk+.12*fine);
 col*=.66+.48*smoothstep(-.58,.48,p.y);col+=vec3(.20,.09,.49)*veins*(.38+.62*lip);
