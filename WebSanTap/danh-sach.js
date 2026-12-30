@@ -149,7 +149,7 @@ export default [
   "tinhTrang": "chua",
   "thuTu": 14,
   "cao": 8,
-  "ghiChu": "Trăng còn thô, sóng che người đánh. MM đang sửa.",
+  "ghiChu": "Sóng còn giống khối hộp có khe. MM đang sửa.",
   "anh": true
  },
  {
@@ -199,10 +199,9 @@ export default [
   "loai": "Chiêu cuối Q",
   "giay": 6.5,
   "moTa": "Một đám mây mơ giữa sân, mượn lam của nước và tím của sét rồi trở về màu trắng.",
-  "tinhTrang": "chua",
+  "tinhTrang": "dat",
   "thuTu": 18,
-  "cao": 8,
-  "ghiChu": "Mây và lốc còn nhỏ, chưa ra khí thế chiêu cuối. MM đang sửa.",
+  "cao": 11,
   "anh": true
  },
  {
@@ -229,6 +228,19 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 22,
   "cao": 3,
+  "anh": true
+ },
+ {
+  "id": "van-kiem-quy-nguyen",
+  "ten": "Vạn Kiếm Quy Nguyên",
+  "nguoi": "Khí linh · Hỗn Nguyên Vô Tự",
+  "he": "Vô hệ",
+  "loai": "Chiêu vũ khí",
+  "giay": 5.5,
+  "moTa": "Thanh kiếm không có tên gọi tất cả những thanh kiếm bị lãng quên thành một dòng sông, rồi một đoá sen.",
+  "tinhTrang": "dat",
+  "thuTu": 23,
+  "cao": 5,
   "anh": true
  },
  {
@@ -271,6 +283,32 @@ export default [
   "anh": true
  },
  {
+  "id": "tram-uyen-vo-ngan",
+  "ten": "Trầm Uyên Vô Ngạn",
+  "nguoi": "Giang Tịch Dao",
+  "he": "Thuỷ",
+  "loai": "Lĩnh vực",
+  "giay": 7,
+  "moTa": "Vực nước đen giữ kẻ đứng yên, người tiếp tục bước thì nổi. Một bóng thuỷ quái chìm dưới ánh trăng.",
+  "tinhTrang": "dat",
+  "thuTu": 31,
+  "cao": 6,
+  "anh": true
+ },
+ {
+  "id": "bach-lo-chan-khong",
+  "ten": "Bạch Lô Chân Không",
+  "nguoi": "Hạ Chước Hoa",
+  "he": "Hoả",
+  "loai": "Lĩnh vực",
+  "giay": 7,
+  "moTa": "Vành sứ trắng khép lại. Người còn giữ khiên cảm nhiệt trước; kẻ không chịu ra đòn cháy từ mép áo.",
+  "tinhTrang": "dat",
+  "thuTu": 32,
+  "cao": 6,
+  "anh": true
+ },
+ {
   "id": "dai-nhat-phan-thien-kinh",
   "ten": "Đại Nhật Phần Thiên Kinh",
   "nguoi": "Người luyện Hỏa",
@@ -281,6 +319,17 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 41,
   "cao": -3,
+  "anh": true
+ },
+ {
+  "id": "ngu-loi-chinh-phap",
+  "ten": "Ngũ Lôi Chính Pháp",
+  "he": "Lôi",
+  "loai": "Công pháp",
+  "giay": 6,
+  "moTa": "Vận khí trong kinh mạch, tự vẽ năm bùa; năm trống thần ứng từng nhịp rồi thu trở về.",
+  "tinhTrang": "dat",
+  "thuTu": 42,
   "anh": true
  },
  {

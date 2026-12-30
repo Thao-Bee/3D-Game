@@ -19,8 +19,8 @@ export function createEffect({THREE:T,scene,caster,enemies,seed,rng}){
  float edge=1.-smoothstep(rad-.08,rad+.005,d);float stain=fb(kilnWp.xz*vec2(.65,.77))*.7+.3*fb(kilnWp.zx*2.7);
  float foot=1.-smoothstep(rad*.77,rad,d);float fire=clamp(heat*.91+.11*stain,0.,1.);float circles=.85+.15*cos(d*.95+.28*stain);
  vec3 dun=mix(vec3(.098,.057,.028),vec3(.25,.163,.070),stain);vec3 bisque=mix(vec3(.49,.352,.213),vec3(.73,.65,.51),smoothstep(.12,.86,stain+foot*.15));
- vec3 col=mix(dun,bisque,fire);col*=.86+.14*circles;float edgeHeat=exp(-abs(d-rad+.12)*4.)*.25;col+=vec3(.335,.175,.048)*edgeHeat;
- float refuge=(1.-smoothstep(.32,1.18,length(kilnWp.xz-safeXZ)))*mercy;col=mix(col,vec3(.34,.34,.28)+.12*stain,refuge*.79);diffuseColor=vec4(col,wall*edge*(.22+.71*heat));`);};enamel.customProgramCacheKey=()=> 'kiln-enamel-v1';
+ vec3 col=mix(dun,bisque,fire);col*=.86+.14*circles;float edgeHeat=exp(-abs(d-rad+.12)*4.)*.25;col*=mix(.66,.34,smoothstep(rad*.05,rad*.95,d))*vec3(1.05,.95,.82);col+=vec3(.335,.175,.048)*edgeHeat;
+ float refuge=(1.-smoothstep(.32,1.18,length(kilnWp.xz-safeXZ)))*mercy;col=mix(col,vec3(.34,.34,.28)+.12*stain,refuge*.79);diffuseColor=vec4(col,wall*edge*(.22+.71*heat));`);};enamel.customProgramCacheKey=()=> 'kiln-enamel-v2';
  const plate=M(kiln,new T.PlaneGeometry(18.7,18.7),enamel,'Bát sứ chịu bóng');plate.rotation.x=-PI/2;plate.position.y=.012;plate.receiveShadow=true;plate.renderOrder=1;
  // Real branching crazing in fired ceramic, not a repeated Voronoi wallpaper or a magic circle.
  const crackGeo=(()=>{let pos=[],data=[],idx=[];function line(path,w,age){let st=pos.length/3,len=0;for(let i=0;i<path.length;i++){let p=path[i],lo=path[Math.max(0,i-1)],hi=path[Math.min(path.length-1,i+1)],dx=hi[0]-lo[0],dz=hi[1]-lo[1],dl=Math.hypot(dx,dz)||1;if(i)len+=Math.hypot(p[0]-lo[0],p[1]-lo[1]);let f=i/(path.length-1),width=w*(.26+.74*Math.sin(PI*(.08+.90*f))**.59);for(let s of [-1,1]){pos.push(p[0]-dz/dl*width*s,.022,p[1]+dx/dl*width*s);data.push(s,age+f*.19,idx.length%13/13)}if(i){let k=st+i*2;idx.push(k-2,k-1,k,k-1,k+1,k)}}}
@@ -41,7 +41,7 @@ export function createEffect({THREE:T,scene,caster,enemies,seed,rng}){
  float h0=(yy-.028)/.213;float horizon=exp(-h0*h0);float s=.45+.55*fb(vec2(az*5.,yy*9.)+vec2(.08*tm,0)); vec3 top=vec3(.050,.045,.053),dusk=vec3(.245,.147,.095);
  vec3 cc=mix(top,dusk,horizon*(.70+.28*s));cc=mix(cc,vec3(.22,.14,.087),.15*exp(-yy*yy/.022));
  gl_FragColor=vec4(cc,(.30+.50*smoothstep(-.04,.14,yy))*wall*(.24+.76*heat));`,{},{transparent:true,side:T.BackSide,depthWrite:false});
- const sky=M(root,new T.SphereGeometry(63,48,24),domeMat,'Trời lò không mặt trời');sky.renderOrder=-15;
+ const sky=M(root,new T.SphereGeometry(63,48,24),domeMat,'Trời lò không mặt trời');sky.renderOrder=-15;sky.layers.disableAll(); /* trời dùng nền chung của sân */
  const heatMat=sh(vs,`varying vec3 wp,loc,nrm;varying vec2 uv0;uniform float tm,heat,wall; `+noise+`void main(){float a=atan(loc.z,loc.x),y=uv0.y;float stripe=fb(vec2(a*8.+.45*sin(y*4.+tm)+.21*sin(12.*y-1.65*tm),y*6.-tm*.9));
  float wind=sin(34.*y+5.0*stripe+.49*sin(a*3.+1.1*tm))*.5+.5;float mir=pow(wind,4.0)*smoothstep(.23,.76,stripe);float v=smoothstep(0.,.082,y)*(1.-smoothstep(.21,.74,y));
  vec3 c=mix(vec3(.145,.076,.032),vec3(.70,.51,.31),mir);gl_FragColor=vec4(c,wall*heat*v*(.011+.075*mir));`,{},trans);
