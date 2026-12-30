@@ -14,7 +14,7 @@
 "huyen-nhac-tran-the":{"tinhTrang": "dat", "thuTu": 15, "loai": "Chiêu cuối Q", "cao": 15.0},
 "nhat-niem-xuan-thu":{"tinhTrang": "dat", "thuTu": 17, "loai": "Chiêu cuối Q", "cao": 12.0},
 "phu-van-dai-mong":{"tinhTrang": "dat", "thuTu": 18, "loai": "Chiêu cuối Q", "cao": 11.0},
-"trieu-sinh-nguyet-lac":{"tinhTrang": "chua", "thuTu": 14, "loai": "Chiêu cuối Q", "cao": 8.0, "ghiChu": "Sóng còn giống khối hộp có khe. MM đang sửa."},
+"trieu-sinh-nguyet-lac":{"tinhTrang": "dat", "thuTu": 14, "loai": "Chiêu Q", "cao": 4.0},
 "van-lai-cau-tich":{"tinhTrang": "dat", "thuTu": 16, "loai": "Chiêu cuối Q", "cao": 3.0},
 "tam-tuc-ham-chuc":{"tinhTrang": "dat", "thuTu": 21, "loai": "Chiêu vũ khí", "cao": 5.0},
 "that-tuyet-doan-truong-khuc":{"tinhTrang": "dat", "thuTu": 24, "loai": "Chiêu vũ khí", "cao": 2.0},
@@ -36,5 +36,12 @@
 "dang-xa-tu-moc":{"tinhTrang": "dat", "thuTu": 57, "loai": "Pháp bảo", "cao": 4.0},
 "chuoc-dinh-tru-hoa":{"tinhTrang": "dat", "thuTu": 51, "loai": "Pháp bảo", "cao": 4.0},
 "co-sao-dan-set":{"tinhTrang": "dat", "thuTu": 52, "loai": "Pháp bảo", "cao": 3.0},
-"thoi-bac-det-khung":{"tinhTrang": "dat", "thuTu": 53, "loai": "Pháp bảo", "cao": 4.0}
+"thoi-bac-det-khung":{"tinhTrang": "dat", "thuTu": 53, "loai": "Pháp bảo", "cao": 4.0},
+"hoanh-son-ho-giap":{"tinhTrang": "dat", "thuTu": 55, "loai": "Pháp bảo", "cao": 2.0},
+"co-cam-tu-tau":{"tinhTrang": "dat", "thuTu": 56, "loai": "Pháp bảo", "cao": 2.0},
+"phan-luu-song-anh":{"tinhTrang": "dat", "thuTu": 54, "loai": "Pháp bảo", "cao": 2.0},
+"kho-vinh-truong-sinh-kinh":{"tinhTrang": "dat", "thuTu": 43, "loai": "Công pháp", "cao": 4.0},
+"thai-am-huyen-thuy-luc":{"tinhTrang": "dat", "thuTu": 44, "loai": "Công pháp", "cao": 4.0},
+"bat-dong-huyen-nhac-cong":{"tinhTrang": "dat", "thuTu": 45, "loai": "Công pháp", "cao": 4.0},
+"tuyet-am-dong-ket":{"tinhTrang": "dat", "thuTu": 35, "loai": "Lĩnh vực", "cao": 3.0}
 }

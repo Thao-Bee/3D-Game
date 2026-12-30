@@ -67,37 +67,29 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
   const u={tm:{value:0},power:{value:0},foamPower:{value:0},splash:{value:splash?1:0},grey:{value:GREYBOX?1:0},dark:{value:DARK},blue:{value:BLUE},pale:{value:PALE},moonCenter:{value:ml}};
   const mesh=new T.Mesh(g,SH(waterFS,u,{transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:false}));mesh.renderOrder=splash?7:4;mesh.frustumCulled=false;E.add(mesh);return {mesh,g,u,p,nx,ny,k};
  }
- const wave=makeBody(100,44),splash=makeBody(108,30,true),tmp=V();
- function wavePoint(u,v,side,t,out=V()){
-  const rise=sm(N.rise,N.still,t),fall=sm(N.fall,N.hit,t),sweep=fall*fall*.24+.76*fall;
-  const flowTime=t<1.50?t:t<1.9?1.50:t-.40,abs=Math.abs(u),edge=1-sm(.84,1.,abs);
-  const heightShape=(.954+.019*Math.sin(u*5.2+.4)+.012*Math.sin(u*13.9-.3)+.007*Math.sin(u*27.1+flowTime*.7))*Math.pow(1-sm(.84,1.,abs),.62);
-  const h=6.6*M*(.015+.985*rise)*(1-.90*fall)*heightShape;
-  let x=u*7*M*(1-.038*Math.sin(PI*v))+.076*Math.sin(v*6+u*9)*rise;
-  const back=4.30-.64*rise-.46*abs*abs-9.22*sweep;
-  const omega=rise*(1-.56*fall),arcZ=1.91*omega,neck=.62,curled=v>neck;
-  let f=cl(v/neck),z,y0;
-  if(!curled){y0=.69*Math.pow(f,.82);z=back-1.26*f*f*omega;}
-  else {let q=(v-neck)/(1-neck),theta=-PI/2+(PI/2+2.39)*q;
-    y0=.69+.30*Math.cos(theta);
-    z=back-1.26*omega-arcZ*(1+Math.sin(theta));
-  }
-  // The roll accelerates and presses into the target; no apex pair or triangular roof.
-  z-=1.08*fall*(1-fall)*Math.pow(v,.84)+2.28*rise*(1-.70*fall)*sm(.30,.69,v);
-  z+=edge*rise*(.17*Math.sin(u*18+v*6-flowTime*1.7)+.073*Math.sin(u*41-v*9))*Math.sin(PI*v);
-  const aperture=Math.exp(-Math.pow((x-caster.root.position.x)/.73,4))*sm(.90,1.18,t)*(1-sm(1.99,2.16,t));
-  const gate=Math.min(.81*h,Math.max(0.,caster.body.position.y+2.15))*aperture;
-  let y=.035+gate+(h-gate)*y0+edge*rise*.13*Math.sin(u*23+v*8-flowTime*1.8)*Math.sin(PI*v);
-  // True shell thickness. In the roll, displace both sides along the cross-section normal rather than all along Z.
-  const thick=(1.37*Math.pow(1-v,.91)+.36*Math.sin(PI*v)+.018)*(.42+.58*edge)*(.38+.62*rise);
-  const sign=side===0?1:-1;let norZ=1.,norY=0.;
-  if(curled){const q=(v-neck)/(1-neck),theta=-PI/2+(PI/2+2.39)*q;norZ=-Math.sin(theta);norY=Math.cos(theta);}
-  else{norZ=1.;norY=.10+.14*f;}
-  z+=sign*thick*.5*norZ;y+=sign*thick*.5*norY;
-  if(v<.06)y=mix(Math.max(.035+gate,y),.035+gate,1-sm(.0,.06,v));
-  const rr=Math.hypot(x,z);if(rr>8.95){x*=8.95/rr;z*=8.95/rr;}return out.set(x,Math.max(.03,y),z);
- }
-
+const splash=makeBody(108,30,true),tmp=V();
+ // Thân sóng: mặt cắt chữ C khép kín (lưng thoải, đỉnh, môi cuộn, bụng lõm, chân trước), kéo dài theo u, hai đầu thấp dần.
+ const DUNG=[[4.0,0],[2.7,.16],[1.55,.50],[.55,.85],[-.55,1.0],[-1.75,.95],[-2.75,.76],[-3.15,.56],[-2.62,.63],[-1.75,.66],[-1.05,.52],[-.85,.30],[-1.15,.12],[-1.9,0]],DO=[[3.4,0],[2.2,.12],[1.1,.24],[.1,.36],[-1.0,.44],[-2.2,.42],[-3.4,.30],[-4.3,.10],[-3.9,.08],[-3.4,.07],[-3.0,.05],[-2.9,.03],[-3.2,.01],[-3.6,0]],NP=DUNG.length;
+ const NU=140,NW=52,mc=Array.from({length:NW+1},()=>[0,0]);
+ const catMat=(a,b,c,d,x)=>.5*((2*b)+(-a+c)*x+(2*a-5*b+4*c-d)*x*x+(-a+3*b-3*c+d)*x*x*x);
+ function matCat(w,do_,out){const f=cl(w)*(NP-1),i=Math.min(NP-2,Math.floor(f)),x=f-i,P=k=>{const q=cl(k,0,NP-1);return [mix(DUNG[q][0],DO[q][0],do_),mix(DUNG[q][1],DO[q][1],do_)];},a=P(i-1),b=P(i),c=P(i+1),d=P(i+2);out[0]=catMat(a[0],b[0],c[0],d[0],x);out[1]=Math.max(0,catMat(a[1],b[1],c[1],d[1],x));return out;}
+ const o2=[0,0];
+ function songP(u,w,t,out){const rise=sm(N.rise,N.still,t),fall=sm(N.fall,N.hit+.12,t),au=Math.abs(u),dau=Math.pow(Math.max(0,1-Math.pow(au,2.6)),.62),tr=cl(fall*1.18-.18*au*au+.05*Math.sin(u*5));
+  matCat(w,tr,o2);const H=6.3*M*(.02+.98*rise)*dau*(.94+.05*Math.sin(u*4.3+.6)+.025*Math.sin(u*11-1)),k=(.35+.65*rise)*(.45+.55*dau),z0=1.55+1.5*au*au-7.1*fall*(.3+.7*fall);
+  const gon=.05*Math.sin(u*31+w*17-t*2.2)*Math.sin(w*PI);return out.set(u*8.6,.03+o2[1]*H+gon*rise,z0+o2[0]*1.12*k+gon);}
+ const songG=new T.PlaneGeometry(1,1,NU,NW),songU={tm:{value:0},power:{value:0},fall:{value:0},moonC:{value:ml},moonR:{value:moonRadius}};
+ const songM=new T.Mesh(songG,SH(`uniform float tm,power,fall,moonR;uniform vec3 moonC;varying vec3 wp,wn;varying vec2 uv0;${glsl}
+ void main(){vec3 E=normalize(cameraPosition-wp),n=normalize(wn);float w=1.-uv0.y,u=uv0.x;if(!gl_FrontFacing)n=-n;if(dot(n,E)<0.)n=-n;
+  float a=fbm(vec3(wp.x*.55,w*7.-tm*1.1,tm*.2)),b=fbm(vec3(wp.x*1.7+a*2.,w*17.-tm*2.6,3.)),soi=fbm(vec3(wp.x*3.2+b*2.5,w*9.-tm*1.8,7.));
+  n=normalize(n+vec3((a-.5)*.42+(b-.5)*.3,(b-.5)*.30,(a-.5)*.25));float F=pow(1.-max(dot(n,E),0.),3.);
+  float cao=clamp(wp.y/7.,0.,1.);vec3 c=mix(vec3(.010,.038,.095),vec3(.040,.17,.34),.25+.45*a+.35*cao);
+  float mong=smoothstep(.30,.50,w)*smoothstep(.66,.52,w);c=mix(c,vec3(.15,.40,.58),mong*.62+.22*cao*b);
+  vec3 L=normalize(moonC-wp);float g=pow(max(dot(reflect(-E,n),L),0.),30.),mo=pow(max(dot(-E,L),0.),7.);c+=vec3(.50,.66,.74)*g*.7+vec3(.15,.29,.42)*mo*(.35+.5*mong);c=mix(c,vec3(.34,.52,.62),F*.55);
+  float van=smoothstep(.54,.68,soi)*(1.-smoothstep(.68,.86,soi));float moi=exp(-pow((w-.54)/.045,2.));float bot=clamp(moi*(.35+1.5*smoothstep(.34,.62,b))+van*(.16+.45*smoothstep(.22,.52,w)*smoothstep(.75,.5,w))+fall*smoothstep(.30,.62,b+.35*a)*smoothstep(.12,.38,w),0.,1.);
+  c=mix(c,vec3(.66,.77,.80)*(.72+.4*b),bot*.92);float dau=1.-smoothstep(.86,1.,abs(u*2.-1.));
+  float al=(.80+.16*F)*mix(1.,.985,bot);al=max(al,bot*.95)*smoothstep(0.,.045,wp.y)*dau*power;gl_FragColor=vec4(c,al);${end}}`,songU,{transparent:true,depthWrite:true,side:T.DoubleSide,forceSinglePass:true}));songM.renderOrder=4;songM.frustumCulled=false;E.add(songM);
+ function veSong(t,power){songM.visible=power>.001;if(!songM.visible)return;songU.tm.value=t<1.5?t:t<1.9?1.5+(t-1.5)*.3:t-.28;songU.power.value=power;songU.fall.value=sm(1.95,2.3,t);const a=songG.attributes.position;for(let j=0;j<=NW;j++)for(let i=0;i<=NU;i++){songP(2*i/NU-1,j/NW,t,tmp);a.setXYZ(j*(NU+1)+i,tmp.x,tmp.y,tmp.z);}a.needsUpdate=true;songG.computeVertexNormals();}
+ const wavePoint=(u,v,side,t,out=V())=>songP(u*.9,.54,t,out);
  function splashPoint(u,v,side,t,out=V()){
   const age=t-N.hit,launch=sm(0,.19,age),collapse=sm(.20,.60,age),au=Math.abs(u),edge=1-sm(.81,1,au);
   const ang=u*PI*.88+.045*Math.sin(u*19+v*6),crown=.66+.22*Math.pow(Math.sin(u*8.4+1.1),2)+.11*Math.sin(u*23+1.1);
@@ -107,7 +99,7 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
   y+=.16*Math.sin(u*31+v*8)*Math.sin(v*PI)*h/6.25;
   const rr=Math.hypot(x,z);if(rr>8.95){x*=8.95/rr;z*=8.95/rr;}return out.set(x,Math.max(.026,y),z);
  }
- function setBody(b,shape,t,power,foam){b.mesh.visible=power>.001;if(!b.mesh.visible)return;b.u.tm.value=b===wave?(t<1.50?t:t<1.9?1.50:t-.40):t;b.u.power.value=power;b.u.foamPower.value=foam;
+ function setBody(b,shape,t,power,foam){b.mesh.visible=power>.001;if(!b.mesh.visible)return;b.u.tm.value=t;b.u.power.value=power;b.u.foamPower.value=foam;
   for(let s=0;s<2;s++)for(let j=0;j<=b.ny;j++)for(let i=0;i<=b.nx;i++){shape(2*i/b.nx-1,j/b.ny,s,t,tmp);let k=(s*b.k+j*(b.nx+1)+i)*3;b.p[k]=tmp.x;b.p[k+1]=tmp.y;b.p[k+2]=tmp.z;}b.g.attributes.position.needsUpdate=true;b.g.computeVertexNormals();}
 
  // Aerated lip: closed turbulent, irregular foam bank fused to the curling water edge.
@@ -125,14 +117,14 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
    gl_FragColor=vec4(col,alpha);${end}}`,us,{transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true}));
   mesh.renderOrder=8;mesh.frustumCulled=false;E.add(mesh);return {p,g,mesh,us,n,radial};
  }
- const waveLip=makeRidge(),splashLip=makeRidge(112,9),ridgeP=V();
+ const splashLip=makeRidge(112,9),ridgeP=V();
  function updateLip(lip,shape,t,power,scale){
   lip.mesh.visible=power>.001;if(!lip.mesh.visible)return;
   lip.us.strength.value=power;lip.us.tm.value=t;
   for(let i=0;i<=lip.n;i++){
    let u=2*i/lip.n-1,flow=t<1.5?t:t<1.9?1.5:t-.4;
-   let v=(lip===waveLip?.986:.966)+.010*Math.sin(u*22+flow*2)+.004*Math.sin(u*61.);shape(u,v,1,t,ridgeP);
-   const edge=1-sm(.81,.995,Math.abs(u)),amp=(.075+.18*Math.pow(.5+.5*Math.sin(u*37+flow*2.4),1.6)+.07*Math.sin(u*83+flow*3.))*Math.max(.5,scale)*(lip===waveLip?.53:1.)*Math.pow(edge,.6)+.004;
+   let v=.966+.010*Math.sin(u*22+flow*2)+.004*Math.sin(u*61.);shape(u,v,1,t,ridgeP);
+   const edge=1-sm(.81,.995,Math.abs(u)),amp=(.075+.18*Math.pow(.5+.5*Math.sin(u*37+flow*2.4),1.6)+.07*Math.sin(u*83+flow*3.))*Math.max(.5,scale)*Math.pow(edge,.6)+.004;
    for(let j=0;j<=lip.radial;j++){
     let a=2*PI*j/lip.radial,fac=1+.39*Math.sin(a*3+u*41)+.17*Math.cos(a*5-u*72);
     let k=(i*(lip.radial+1)+j)*3;lip.p[k]=ridgeP.x+.035*Math.sin(a*2+u*27)*amp;lip.p[k+1]=Math.max(.026,ridgeP.y+Math.sin(a)*amp*.62*fac);lip.p[k+2]=ridgeP.z+Math.cos(a)*amp*1.64*fac;
@@ -154,10 +146,10 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
  float grooves=pow(max(0.,sin(p.y*16.+4.*noise+.25*sin(p.x*3.))),11.),caustic=pow(max(0.,sin(p.x*6.7+p.y*4.+7.*fbm(vec3(p*1.7,tm*.22)))*sin(p.y*8.-p.x*3.+7.*noise)),8.);
  float r1=length(p-vec2(.1,-5.8))+.045*sin(atan(p.y+5.8,p.x-.1)*7.+tm)+.055*noise,r2=length(p-vec2(-2.1,-3.6)),lakeRipple=smoothstep(2.28,2.60,tm)*(1.-smoothstep(5.05,5.85,tm));
  float A=sin(r1*18.-(tm-2.30)*7.)*exp(-pow((r1-1.5-(tm-2.30)*2.5)/2.3,2.)),B=sin(r2*24.-(tm-2.42)*5.)*.32;
- vec3 nw=normalize(vec3(.003*sin(p.x*4.+p.y*4.+tm*2.)+.009*A*lakeRipple,.997,.003*cos(p.y*5.+tm*2.)+(.011*A+.004*B)*lakeRipple+.018*pre*sin(p.y*3.15+.56*p.x-tm*5.65+2.*noise)+.008*pre*sin(p.x*2.3-p.y*4.8+tm*3.7)));
+ vec3 nw=normalize(vec3(.012*sin(p.x*3.+p.y*7.+tm*1.6+noise*6.)+.009*A*lakeRipple,.997,.034*sin(p.y*10.-tm*1.7+noise*7.)+(.011*A+.004*B)*lakeRipple+.018*pre*sin(p.y*3.15+.56*p.x-tm*5.65+2.*noise)+.008*pre*sin(p.x*2.3-p.y*4.8+tm*3.7)));
  vec3 eye=normalize(cameraPosition-wp),ray=reflect(-eye,nw),to=moonCenter-wp;
  float proj=dot(to,ray),dis=proj*proj-dot(to,to)+moonR*moonR,fr=pow(1.-abs(dot(eye,nw)),3.);
- float alphaRef=smoothstep(-.13,.08,dis)*step(0.,proj)*moonAlpha;
+ float alphaRef=.78*smoothstep(-1.1,1.1,dis)*step(0.,proj)*moonAlpha;
  vec3 col=mix(vec3(.013,.025,.040),dark*.38,.27+.36*fr+.13*noise);float lunarRough=pow(max(0.,dot(ray,normalize(to))),9.);vec3 earlyWater=mix(vec3(.013,.037,.092),vec3(.037,.110,.208),.24+.58*swell+.18*crossSwell);earlyWater+=pale*(.16*lunarRough*(.28+.72*swell)*moonAlpha+.009*crossSwell);col=mix(col,earlyWater,pre*.89);
  if(alphaRef>.002){vec3 norm=normalize(wp+ray*(proj-sqrt(max(0.,dis)))-moonCenter);vec3 refl=moonColor(norm)*(.52+.25*fr);col=mix(col,refl,alphaRef*(.82+.18*fr)*max(smoothstep(2.42,2.66,tm),pre*.64*smoothstep(.12,.50,tm)));}
  col+=pale*(exp(-pow((r1-(tm-2.3)*2.6)/.064,2.))*.10*lakeRipple+pow(max(0.,A),18.)*.045*lakeRipple);
@@ -206,9 +198,9 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
  }
  function moonPos(t){const up=sm(.10,.76,t),rise=sm(N.rise,N.still,t),trip=sm(N.fall,2.46,t),fade=1-sm(5.15,5.91,t);ml.set(2.02+.14*rise-1.03*trip,4.76+1.05*rise-.89*trip-.18*(1-fade),-7.55+.22*rise+.08*trip);return {rad:moonRadius*(.04+.96*up)*(.85+.15*rise)*(1-.28*trip),alpha:up*fade*(.86+.14*rise)};}
  return {update(t){t=cl(t,0,N.end);acting(t);const m=moonPos(t);moon.visible=m.alpha>.001;moon.position.copy(ml);moon.scale.setScalar(m.rad);moonU.strength.value=m.alpha;halo.visible=m.alpha>.001;halo.position.copy(ml);halo.quaternion.copy(camera.quaternion);halo.scale.setScalar(m.rad*1.41);haloU.power.value=.041*m.alpha;floor.visible=t>.001&&t<N.end-.001;floorU.tm.value=t;floorU.moonR.value=m.rad;floorU.moonAlpha.value=m.alpha;caster.root.updateMatrixWorld(true);caster.body.getWorldPosition(reflActors[0]);if(!caster.root.visible)reflActors[0].set(200.,200.,200.);for(let i=0;i<Math.min(5,enemies.length);i++){enemies[i].root.updateMatrixWorld(true);enemies[i].body.getWorldPosition(reflActors[i+1]);}
-  const wp=sm(.87,.99,t)*(1-sm(2.29,2.58,t)),quiet=1-sm(1.47,1.57,t)+sm(1.90,2.07,t);setBody(wave,wavePoint,t,wp,.64+.16*quiet+.18*sm(1.90,2.22,t));const splashPower=sm(2.29,2.36,t)*(1-sm(2.68,2.97,t));setBody(splash,splashPoint,t,splashPower,.72+.24*(1-sm(2.47,2.73,t)));updateLip(waveLip,wavePoint,t,wp*sm(1.13,1.40,t)*(.60+.3*quiet),1);updateLip(splashLip,splashPoint,t,splashPower*.85,1.3);
+  const wp=sm(.87,.99,t)*(1-sm(2.29,2.58,t)),quiet=1-sm(1.47,1.57,t)+sm(1.90,2.07,t);veSong(t,wp);const splashPower=sm(2.29,2.36,t)*(1-sm(2.68,2.97,t));setBody(splash,splashPoint,t,splashPower,.72+.24*(1-sm(2.47,2.73,t)));updateLip(splashLip,splashPoint,t,splashPower*.85,1.3);
   lamp.position.copy(ml);lamp.intensity=m.alpha*(.75+.66*sm(.88,1.45,t))*(.72+.28*quiet);surgeLamp.position.set(0,.7,6.3-10*sm(1.9,2.3,t));surgeLamp.intensity=(.15+.7*sm(.86,1.47,t))*wp*quiet+2.5*Math.exp(-Math.pow((t-2.31)/.044,2));drops(t);
-  if(t>=N.end-.001){floor.visible=wave.mesh.visible=splash.mesh.visible=moon.visible=halo.visible=dust.visible=waveLip.mesh.visible=splashLip.mesh.visible=false;lamp.intensity=surgeLamp.intensity=0;}
+  if(t>=N.end-.001){floor.visible=songM.visible=splash.mesh.visible=moon.visible=halo.visible=dust.visible=splashLip.mesh.visible=false;lamp.intensity=surgeLamp.intensity=0;}
  },dispose(){for(const w of weapons){w.removeFromParent();w.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});}E.removeFromParent();E.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});enemies.forEach((e,i)=>{e.root.position.copy(rest[i].p);e.root.quaternion.copy(rest[i].q);e.pose?.();});caster.pose?.();}};
 }
 

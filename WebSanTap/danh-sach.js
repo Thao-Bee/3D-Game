@@ -143,13 +143,12 @@ export default [
   "ten": "Triều Sinh Nguyệt Lạc",
   "nguoi": "Giang Tịch Dao",
   "he": "Thuỷ",
-  "loai": "Chiêu cuối Q",
+  "loai": "Chiêu Q",
   "giay": 6,
   "moTa": "Biển rút trước khi biển tới; trăng ở trong ngọn triều và còn lại trên mặt hồ.",
-  "tinhTrang": "chua",
+  "tinhTrang": "dat",
   "thuTu": 14,
-  "cao": 8,
-  "ghiChu": "Sóng còn giống khối hộp có khe. MM đang sửa.",
+  "cao": 4,
   "anh": true
  },
  {
@@ -335,6 +334,19 @@ export default [
   "anh": true
  },
  {
+  "id": "tuyet-am-dong-ket",
+  "ten": "Tuyệt Âm Đông Kết",
+  "nguoi": "Cố Hàn Y",
+  "he": "Băng",
+  "loai": "Lĩnh vực",
+  "giay": 7.2,
+  "moTa": "Nàng úp tay lên dây đàn. Từ giờ mỗi tiếng động đều hoá thành băng trên người kẻ gây ra nó, ba lần thì thành tượng.",
+  "tinhTrang": "dat",
+  "thuTu": 35,
+  "cao": 3,
+  "anh": true
+ },
+ {
   "id": "trong-dia-tram-son",
   "ten": "Trọng Địa Trầm Sơn",
   "nguoi": "Thạch Trấn Nhạc",
@@ -398,6 +410,45 @@ export default [
   "anh": true
  },
  {
+  "id": "kho-vinh-truong-sinh-kinh",
+  "ten": "Khô Vinh Trường Sinh Kinh",
+  "nguoi": "Người luyện công",
+  "he": "Mộc",
+  "loai": "Công pháp",
+  "giay": 6,
+  "moTa": "Nửa người là mùa xuân, nửa người là mùa đông. Lá rụng bên này thành chồi bên kia, và người luyện đứng ở giữa.",
+  "tinhTrang": "dat",
+  "thuTu": 43,
+  "cao": 4,
+  "anh": true
+ },
+ {
+  "id": "thai-am-huyen-thuy-luc",
+  "ten": "Thái Âm Huyền Thuỷ Lục",
+  "nguoi": "Người luyện công",
+  "he": "Thuỷ",
+  "loai": "Công pháp",
+  "giay": 6.4,
+  "moTa": "Nước đi về chỗ thấp nên không ai tranh, vì thế nó tới được biển. Hơi thở, triều và trăng cùng một nhịp.",
+  "tinhTrang": "dat",
+  "thuTu": 44,
+  "cao": 4,
+  "anh": true
+ },
+ {
+  "id": "bat-dong-huyen-nhac-cong",
+  "ten": "Bất Động Huyền Nhạc Công",
+  "nguoi": "Người luyện công",
+  "he": "Thổ",
+  "loai": "Công pháp",
+  "giay": 6.2,
+  "moTa": "Núi không luyện công, nó chỉ không đi đâu cả. Đá bay tới vỡ tan mà người không nhúc nhích.",
+  "tinhTrang": "dat",
+  "thuTu": 45,
+  "cao": 4,
+  "anh": true
+ },
+ {
   "id": "nhien-nguyen-nghich-menh-kinh",
   "ten": "Nhiên Nguyên Nghịch Mệnh Kinh",
   "nguoi": "Người luyện công",
@@ -447,6 +498,45 @@ export default [
   "tinhTrang": "dat",
   "thuTu": 53,
   "cao": 4,
+  "anh": true
+ },
+ {
+  "id": "phan-luu-song-anh",
+  "ten": "Phân Lưu Song Ảnh",
+  "nguoi": "Giang Tịch Dao",
+  "he": "Thuỷ",
+  "loai": "Pháp bảo",
+  "giay": 5,
+  "moTa": "Nguyệt nhận tách khỏi tay, dòng nước nhớ lại từng nhát nàng chém và chém lại từ sau lưng địch.",
+  "tinhTrang": "dat",
+  "thuTu": 54,
+  "cao": 2,
+  "anh": true
+ },
+ {
+  "id": "hoanh-son-ho-giap",
+  "ten": "Hoành Sơn Hộ Giáp",
+  "nguoi": "Thạch Trấn Nhạc",
+  "he": "Thổ",
+  "loai": "Pháp bảo",
+  "giay": 5.2,
+  "moTa": "Hắn tháo giáp đá trên tay mình, gửi sang khoác cho đồng đội, rồi đứng tay không mà canh.",
+  "tinhTrang": "dat",
+  "thuTu": 55,
+  "cao": 2,
+  "anh": true
+ },
+ {
+  "id": "co-cam-tu-tau",
+  "ten": "Cô Cầm Tự Tấu",
+  "nguoi": "Cố Hàn Y",
+  "he": "Băng",
+  "loai": "Pháp bảo",
+  "giay": 5.4,
+  "moTa": "Đàn tự ngân, dây vẫn nối vào tay nàng. Ai bị dây quét qua thì tiếng đàn kết thành băng trên ngực.",
+  "tinhTrang": "dat",
+  "thuTu": 56,
+  "cao": 2,
   "anh": true
  },
  {
