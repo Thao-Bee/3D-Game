@@ -25,8 +25,8 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,origin,seed,rn
  `;
  const mat=(vs,fs,u={},opts={})=>new T.ShaderMaterial({uniforms:u,vertexShader:vs,fragmentShader:fs,...opts});
  const plane=new T.PlaneGeometry(2,2);
- const basicVS=`varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
- function disc(fs,u={},opts={}){const o=new T.Mesh(plane,mat(basicVS,fs,u,{transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,...opts})); E.add(o);return o;}
+ const basicVS=`varying vec2 v;varying float wy;varying float phang;void main(){v=uv*2.-1.;wy=(modelMatrix*vec4(position,1.)).y;phang=abs(normalize(mat3(modelMatrix)*vec3(0.,0.,1.)).y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+ function disc(fs,u={},opts={}){fs='varying float wy;varying float phang;\n'+fs.replace('#include <tonemapping_fragment>','gl_FragColor.a*=mix(smoothstep(0.,.55,wy),1.,step(.98,phang));\n #include <tonemapping_fragment>');const o=new T.Mesh(plane,mat(basicVS,fs,u,{transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,...opts})); E.add(o);return o;}
  const coreVS=`varying vec3 p; varying vec3 wnormal; varying vec3 world;void main(){p=position;vec4 w=modelMatrix*vec4(position,1.);world=w.xyz;wnormal=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`;
  const coreFS=`uniform float tm;uniform float pulse;uniform float gulp;uniform vec3 gulpDir;uniform vec3 ballCenter;varying vec3 p;varying vec3 wnormal;varying vec3 world;
  ${glslNoise}
@@ -273,7 +273,7 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,origin,seed,rn
   for(let j=0;j<2;j++){let rr=j?throwCurl2:throwCurl;updateRibbon(rr,u=>flight(t-.52*(1-u)).add(V(.1*Math.sin(t*9+u*15+j*3)*Math.sin(Math.PI*u),.12*Math.cos(t*8+u*14+j*3)*Math.sin(Math.PI*u),.10*Math.sin(u*13+j*3)*Math.sin(Math.PI*u))),u=>Math.sin(Math.PI*u)*(.045+.047*u),tf*(.37+j*.08),t);}
   for(let j=0;j<4;j++){
    const ring=rings[j],a0=t*(j%2?-2.4:2.8)+j*1.57,beta=.34*Math.sin(j*1.8+t*.34)+j*.32;
-   let op=land*(1.-smooth(5.18,5.78,t))*(.28+.045*absorbed+.15*pulse);
+   let op=j>1?0:land*(1.-smooth(4.3,4.9,t))*(.24+.03*absorbed+.1*pulse);
    updateRibbon(ring,u=>{const a=a0+u*(3.2+j*.35),rr=power*(1.48+j*.22)*(1+.06*Math.sin(a*5+j));return center.clone().add(V(Math.cos(a)*rr,Math.sin(a)*rr*Math.sin(beta)+.13*Math.sin(u*TAU+j),Math.sin(a)*rr*Math.cos(beta)));},u=>power*.090*Math.sin(Math.PI*u),op,t);
   }
   for(let i=0;i<6;i++){
