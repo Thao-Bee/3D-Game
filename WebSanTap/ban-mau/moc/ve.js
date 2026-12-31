@@ -28,7 +28,7 @@ export function song(seed) {
 export function chem(seed) {
   const W = 1024, H = 256, r = rng(seed), [c, g] = cv(W, H), [s, gs] = cv(W, H); g.globalCompositeOperation = gs.globalCompositeOperation = 'lighten';
   const mang = (y0, w, lech, a, b, v0, v1) => { const n = 26; for (let i = 0; i < n; i++) { const q = i / (n - 1), w1 = w * (1 - q), P = k => [W * (a + (b - a) * k), y0 + lech * (Math.sin(k * PI) - 1) * .6 + (w1 * .5) * Math.sin(k * PI) ** .8 * Math.sign(lech)], f = k => Math.max(.1, w1 * .5) * Math.sin(k * PI) ** .8; g.fillStyle = '#fff'; if (!i) net(g, P, f, 70); gs.fillStyle = `rgb(${255 * (v0 + (v1 - v0) * q ** .8) | 0},0,0)`; net(gs, P, k => f(k) + 1.5, 70); } };
-  mang(78, 128, 26, 0, 1, .06, .97); mang(214, 34, -22, .1, .95, .04, .8);
+  mang(78, 92, 26, 0, 1, .06, .97); mang(214, 34, -22, .1, .95, .04, .8);
   for (let i = 0; i < 4; i++) { const y = 18 + 220 * r(), a = .1 + r() * .25, b = 1 - r() * .3, w = 1.6 + 2.6 * r(), v = .2 + .5 * r(); for (const [q, f, e] of [[g, '#fff', 0], [gs, `rgb(${255 * v | 0},0,0)`, 1.5]]) { q.fillStyle = f; net(q, k => [W * (a + (b - a) * k), y + 12 * Math.sin(k * PI)], k => w * Math.sin(k * PI) ** .6 + e, 50); } }
   return tex(ghep(c, nhoe(c, 5), s));
 }
