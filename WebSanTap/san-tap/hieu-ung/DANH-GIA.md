@@ -23,5 +23,6 @@ Tệp chung nên làm: hình nhân gọn (không áo choàng) cho góc mẫu; m�
 
 - Đã quanh hoặc trên 90%: V02 (v9), V03, V04 (v4), V05 (v14), V07 (v7), V08, V09, V10, V11 (v6).
 - Chưa tới 90%: V12 (v7, khoảng 80 đến 85: phễu tối và đỏ hơn mẫu, quầng cam yếu, sợi vàng lúc tan dày), V01 (đá vụn dạng hộp, vệt nhoè lúc bùng, mặt tan ngả hồng), V06 (cụm nổ đầu dính nhau, quầng đỏ yếu).
+- Sau đợt 3: V06 (v7) quanh 90%. V12 (v8) khoảng 85 đến 88: phễu mẫu nhiều vàng hơn, lửa chân là cụm rời, khe tối giữa cột rõ hơn. V01 (v19) khoảng 85: giây 0,13 đến 0,3 mẫu loé và nhoè hơn, đá bay lệch trái, thứ tự tảng tan khác.
 - Cả 12 chạy trong trang thật ở 1280x720, Intel UHD: trung bình 53 đến 88 hình/giây, 0 lỗi shader, không khung đen.
 - V08 từng ra một ảnh chụp đen khi máy đang chạy nhiều việc, thử lại 8 lần không lặp lại, chưa rõ nguyên nhân.

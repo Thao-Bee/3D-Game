@@ -41,14 +41,15 @@ Lấy đà 0,1 giây, bay tới, đập lúc 0,55, trúng khoảng 0,65, đi l�
 - v6 gờ gạch bắt sáng, lòng đá có mảng tối sáng. v7 lõi trắng, sợi dung nham. v8 xoay cánh trước, đá sáng xanh hơn. v9 vùng sáng riêng cho hai góc.
 - v10 than nóng qua khói. v11 nhịp nở sớm hơn. v12 dung nham lan rộng. v13 hẹn lại giờ tan, giảm tải, bớt loá.
 - v14 vòng lửa thay dáng sao, vệt nhoè dọc (6 bản lệch cao cùng lưới), mảnh nung chen đầy miệng, tảng phụ phía trước, tro xám, viền tan nhánh sét. v15 lửa bên gọn lại, đá vàng cam. v16 người chơi đứng ngoài vành, đèn lửa lên người giảm ở bản chơi. v17 dung nham dồn hai bên, viền tan thưa hơn. v18 bớt loá dung nham bên phải và quầng hồng.
+- v19 (đợt 3): đá vụn và mảnh lòng miệng thành khối vỡ nhiều mặt nhọn không đều, bật nhanh rồi treo, có đuôi nhoè theo hướng bay; lòng miệng chìm sớm hơn, màu nung ngả cam; dung nham dời sang phải và trái đúng chỗ mẫu; lúc tan mặt đá sẫm, gân mảnh hơn, tảng trong tan sớm và lâu hơn; nền sáng lên cho bằng mẫu. Vẽ độ sâu trước để bù tải.
 
 ## Số đo
+v19: giống 0,215, hình 0,582, màu 0,791, sáng 0,795, nét 0,533. Thêm khi soi mẫu cao nhất 6,5 ms (0,15 giây), còn lại dưới 4,5 ms; bản chơi khoảng 4 ms.
 Mọi khung (181), v18 (trong ngoặc là v13): giống 0,223 (0,228), hình 0,593 (0,539), màu 0,739 (0,725), sáng 0,777 (0,642), nét 0,537 (0,527). v17 nhỉnh hơn một chút (hình 0,604, sáng 0,800) nhưng dung nham bên phải cháy trắng thành mảng.
 Thêm khoảng 2 đến 6 ms mỗi khung ở 1280×720, cao nhất lúc nổ (0,75 đến 1 giây). Khi máy bận, số đo từng vọt cao hơn nhiều.
 
 ## Còn khác mẫu
-1. Lúc đá trồi (0,13 giây): mẫu nhoè đặc thành một khối, bản mình là các bản lệch mờ, đá phía trước vẫn rõ nét. Vòng lửa lúc đập nhỏ hơn mẫu một chút.
-2. Lúc nổ: mảnh lòng miệng còn giống khối hộp, mẫu là vòm mảnh cong mỏng bắn lên; dung nham bên phải lệch ra phía trước. Đá mình vàng đều, mẫu có nhiều mảng cam và đen xen.
-3. Hai cánh trước còn là mảng lớn, ít tảng gãy chồng nhau hơn mẫu.
-4. Lúc tan: cánh trái còn ửng hồng cả mặt, nét gân nhiều và đều hơn; thứ tự mảng tan khác.
-5. Người là hình nhân mặc váy, không phải người trần có áo choàng.
+1. Lúc 0,13 đến 0,23 giây: mẫu loé sớm và nhoè đặc hơn; đá bay của mình mọc giữa miệng, mẫu lệch trái và đỏ hơn.
+2. Lòng miệng lúc 0,3 đến 0,45 giây còn dày mảnh cam, mẫu có tảng đen lớn và khe tối rõ hơn. Hai cánh trước còn là mảng lớn liền.
+3. Lúc tan: thứ tự và vị trí tảng tan khác mẫu, gân của mình đều hơn, ít chỗ loé trắng to.
+4. Người là hình nhân mặc váy, không phải người trần có áo choàng.

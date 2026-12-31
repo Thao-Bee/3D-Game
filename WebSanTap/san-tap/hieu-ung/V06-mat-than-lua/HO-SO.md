@@ -43,8 +43,10 @@ v1 khối thô đúng nhịp, đúng máy. v2 bù nén sáng, quầng đỏ, gai
 Số đo `deu` (145 khung), v4 sang v5: giống 0,308 lên 0,339; hình 0,714 lên 0,726; màu 0,798 và 0,797; sáng 0,791 lên 0,806; nét 0,661 xuống 0,650.
 Giờ vẽ 1280×720 trên Intel UHD: 19 ms lúc nổ, 15 ms lúc sân gần trống.
 
+v6 là bản đợt 2. v7 (đợt 3): cụm nổ đầu tách thành hai vòm cục riêng, trái nhỏ phải to, hạ sát đất; quầng đỏ quanh lửa, mắt và cột rộng, đậm hơn; khói tím xám ba bậc sáng tối, bỏ khối che trước lửa. Số đo v7: giống 0,357, hình 0,717, màu 0,783, sáng 0,809, nét 0,669. Thêm cao nhất khoảng 5 ms.
+
 ## Còn khác mẫu
-1. Lúc mới nổ (64,1–64,3) hai cụm dính thành một mảng vàng; mẫu có khe đỏ sẫm ở giữa. Quầng đỏ hồng quanh lửa vẫn yếu hơn mẫu.
-2. Cột lửa phẳng và gắt hơn, dải vàng giữa chưa liền suốt; mẫu có ánh hồng trong.
-3. Khói vài chỗ rách mảnh ở mép, mẫu tan mềm. Cụm lửa giữa mắt lúc tan còn lấm tấm.
+1. Từ 64,6 trở đi lửa mẫu có lõi vàng đặc và vụn cam mảnh toả ra; mình là các mảnh cỡ gần bằng nhau, gai dựng thẳng hơn.
+2. Khói mẫu mềm, trong hơn và ôm hai bên sát đất; khói mình đậm, viền cứng hơn, nằm phía sau.
+3. Cột lửa mẫu có dải vàng rộng liền suốt; phần gần mắt của mình vẫn thiên đỏ cam. Nhịp giật của vòng răng lệch một hai khung.
 4. Người: chỉ có dáng tay và gậy, áo giáp vàng của mẫu không có.
