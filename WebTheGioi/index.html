@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Thế giới Vân Khê</title>
+<meta name="claude:search" content="Bản dựng thử thế giới mở tu tiên 3D, vùng đầu tiên Vân Khê: làng ven sông, hồ và thác, tông môn trên đỉnh núi, cột đá nối cầu treo trên biển mây, rừng, đầm lầy. Đi bộ, chạy, nhảy, lượn, ngự kiếm bay, đổi giờ ngày đêm, mở bản đồ để dịch chuyển giữa các tế đàn. Xianxia open world, third-person exploration, three.js.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@600&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0f2a3a;color:#f3f7f6;font:15px/1.45 "Be Vietnam Pro",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;color-scheme:dark}
+canvas#c{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab;outline:0}canvas#c.keo{cursor:grabbing}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:1px solid #ffffff33;border-radius:10px;background:#0e2633c7;padding:0 14px}button:hover{background:#17384a}button[aria-pressed=true]{background:#e9f3ee;color:#12303f;border-color:#e9f3ee}
+:focus-visible{outline:2px solid #ffe2a0;outline-offset:2px}[hidden]{display:none!important}
+#vung{position:fixed;left:0;right:0;top:15vh;text-align:center;pointer-events:none;opacity:0;transition:opacity .9s;text-shadow:0 2px 18px #06202e,0 1px 3px #06202e}#vung.hien{opacity:1}#vung b{display:block;font:600 44px/1.1 "Playfair Display",serif}#vung span{font-size:16px}
+#tren{position:fixed;right:16px;top:14px;display:flex;gap:8px}#gio{position:fixed;left:16px;top:14px;display:flex;align-items:center;gap:10px;background:#0e2633c7;border:1px solid #ffffff33;border-radius:10px;padding:0 14px;height:44px}#gio input{width:150px;accent-color:#ffd98a}#gio output{min-width:44px;font-variant-numeric:tabular-nums}
+#phim{position:fixed;left:16px;bottom:14px;font-size:13.5px;text-shadow:0 1px 3px #000c;pointer-events:none;max-width:74vw}#phim b{font-weight:600;color:#ffe2a0}#so{position:fixed;right:16px;bottom:14px;font-size:13px;text-shadow:0 1px 3px #000c;font-variant-numeric:tabular-nums}
+#goi{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);background:#0e2633e0;border:1px solid #ffe2a077;border-radius:10px;padding:9px 16px}
+#bd{position:fixed;inset:0;background:#08202cd9;display:grid;place-items:center;padding:16px}#bd>div{position:relative;width:min(92vw,calc(100vh - 130px),820px);margin-bottom:44px;aspect-ratio:1}#bd canvas{width:100%;height:100%;border-radius:16px;display:block}#bd .td{position:absolute;transform:translate(-50%,-50%);min-height:34px;padding:0 10px;font-size:13px;white-space:nowrap;background:#0e2633e6}#bd .td::before{content:"";display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin-right:8px;background:#c9834a}#bd .td.mo::before{background:#6fe4ff;box-shadow:0 0 8px #6fe4ff}#bd #toi{position:absolute;width:0;height:0;pointer-events:none}#toi::after{content:"";position:absolute;left:-7px;top:-10px;border:7px solid transparent;border-top:0;border-bottom:18px solid #ffe2a0}#bd p{position:absolute;left:0;right:0;bottom:-6px;transform:translateY(100%);text-align:center;margin:0;font-size:14px}#dong{position:absolute;right:0;top:0}
+#cho{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:linear-gradient(#1f6fa3,#bfe0ea 62%,#e9f3ee);transition:opacity .8s;text-align:center}#cho h1{margin:0;font:600 52px/1.05 "Playfair Display",serif;text-shadow:0 2px 14px #0b3b5a66}#cho i{display:block;width:min(260px,60vw);height:4px;border-radius:4px;background:#ffffff66;overflow:hidden}#cho i::after{content:"";display:block;height:100%;width:var(--p,6%);background:#12303f;transition:width .3s}#cho p{margin:0;color:#12303f}#cho.xong{opacity:0;pointer-events:none}
+#can{display:none;position:fixed;left:22px;bottom:26px;width:118px;height:118px;border-radius:50%;background:#0e263366;border:1px solid #ffffff44;touch-action:none}#can i{position:absolute;left:36px;top:36px;width:46px;height:46px;border-radius:50%;background:#ffffffb0}#nutcham{display:none;position:fixed;right:18px;bottom:34px;gap:10px;flex-direction:column}#nutcham button{width:64px;height:64px;border-radius:50%;padding:0;font-size:13px;touch-action:none}
+@media(pointer:coarse){#can{display:block}#nutcham{display:flex}#phim,#so{display:none}}@media(max-width:640px){#gio output{min-width:0}#gio{padding:0 10px}#vung b{font-size:32px}#tren{left:16px;right:16px}#tren button{flex:1;padding:0 6px}#gio{top:66px;right:16px}#gio input{flex:1;width:auto}#vung{top:31vh}#goi{top:122px;bottom:auto;width:calc(100vw - 32px);text-align:center;font-size:14px}#tren button{padding:0 10px}#bd .td{font-size:13px;padding:0 6px;max-width:112px;white-space:normal;line-height:1.15}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body>
+<canvas id="c" tabindex="0" aria-label="Thế giới Vân Khê"></canvas>
+<div id="vung" aria-live="polite"><b></b><span></span></div>
+<div id="gio"><label for="keoGio">Giờ</label><input id="keoGio" type="range" min="0" max="24" step="0.05" value="9.2"><output id="chuGio">09:12</output></div>
+<div id="tren"><button id="bTroi" aria-pressed="false" title="Cho ngày đêm tự trôi (T)">Ngày trôi</button><button id="bNet" title="Đổi độ nét">Nét: vừa</button><button id="bBd">Bản đồ</button></div>
+<div id="phim"><b>WASD</b> đi · <b>Shift</b> chạy · <b>Space</b> nhảy, bấm thêm lần nữa để lượn · <b>F</b> ngự kiếm (<b>Space</b> lên, <b>C</b> xuống) · <b>M</b> bản đồ · kéo chuột xoay 360°, lăn chuột xa gần</div><div id="so"></div>
+<div id="goi" hidden></div>
+<div id="can"><i></i></div><div id="nutcham"><button data-n="F">Ngự kiếm</button><button data-n="C">Xuống</button><button data-n="Space">Nhảy</button></div>
+<div id="bd" hidden><div><canvas id="bdc" width="1025" height="1025"></canvas><div id="nutTd"></div><div id="toi"></div><button id="dong">Đóng</button><p>Bấm một tế đàn để dịch chuyển tới. Tế đàn màu lam là nơi bạn đã tới và đánh dấu.</p></div></div>
+<div id="cho"><h1>Vân Khê</h1><i></i><p>Đang mở trang</p></div>
+<script type="module" src="trang.js"></script></body></html>
