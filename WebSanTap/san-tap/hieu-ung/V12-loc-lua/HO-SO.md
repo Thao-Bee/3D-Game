@@ -20,9 +20,9 @@
 | Bụi quét sàn | gió kéo tro quanh chân | 0d0705 / 57,57,52% | .15, .25, 3.9 | tấm nằm, vân cực |
 | Bát gió ngoài | gió xám và sợi đỏ đen | 1a0504 / 373b37 | .11, .16, 4.1 | một mặt cong loe, chỉ vẽ mặt xa, nét cọ canvas |
 | Mảnh than | đá sàn bị cuốn | 070505 / e0803a | .16, –, 4.3 | khối 12 mặt, sáng phía lõi |
-| Dải lửa (62) | thân lốc: 9 hàng xoắn song song cộng phễu lưỡi lửa mềm | cc0900 / ff8000 / ffe000 | .18, .24, 3.4–3.7 ăn mòn từ mép | lưới dải uốn theo mặt lốc, màu chuyển mềm theo bề dày, ghi độ sâu |
+| Dải lửa (89) | thân lốc: 9 hàng xoắn song song cộng phễu lưỡi lửa mềm | cc0900 / ff8000 / ffe000 | .18, .24, 3.4–3.7 ăn mòn từ mép | lưới dải uốn theo mặt lốc, màu chuyển mềm theo bề dày, ghi độ sâu |
 | Lõi tối | cột khói đặc che dải phía sau | 160601 / cc3803 | .2, .32, 3.55 | mặt tròn xoay |
-| Quầng | hơi nóng cam đỏ quanh cột | – / ff1c00 | như dải | hai đốm lớn cộng quầng hậu kỳ (canh.quang .85) |
+| Quầng | hơi nóng cam đỏ quanh cột | – / ff1c00 | như dải | hai đốm lớn cộng quầng hậu kỳ (canh.quang 1.2) |
 | Ba vành sáng | lưỡi gió nóng, mặt trong trắng hồng, mặt ngoài than | 210503 / ffb98a / fffff0 | .25, .45, 4.1 | vòng trụ nghiêng 16° |
 | Gai than, gai sáng | đất cháy dựng quanh chân | 0b0503 / fff5e0 | .3 – 3.5 | dải nhọn có hướng |
 | Màn khói đỏ | dư âm | 120c09 / 4d080a | chỉ hiện trước .26 và sau 3.1, qua 4.7 | mặt tròn xoay, đậm theo góc nhìn |
@@ -45,3 +45,4 @@
 - v5: đo từng lớp bằng cách tắt rồi đo: quầng riêng của dải 3,4 ms, hai vỏ gió 3,2 ms, màn khói 1,7 đến 2,9 ms, đốm quầng khoảng 1 ms. Bỏ quầng dải (thay bằng quầng hậu kỳ), gió còn một vỏ, màn khói chỉ hiện đầu và cuối. Dải hết viền nét, thêm tường lửa chân, người mẫu riêng.
 - v6: phễu là lưỡi lửa mềm, bản chơi có khói đen, khoét lỗ nhìn (KHOET) từ ống kính tới người chơi và phần sát ống kính.
 - v7: lộ lõi tối vừa phải, đoạn tan kéo dài, bỏ điểm vẽ thừa. Thêm mỗi khung ở 1280x720, đo xen kẽ không / v4 / v7 trong cùng trang, lúc máy rảnh: góc mẫu 8–12 ms còn 3–3,5 ms; góc chơi 3,7 còn 2; máy sát sau cột 1,6 lên 4,2 (lốc to hơn).
+- v8 (đợt 3): vòm tắt sau khung 0,133 đúng mẫu, nở thêm lúc cuối, quầng ngả cam. Quầng cam đỏ chỉ lấy từ hậu kỳ: màu lõi vàng để đỏ rất cao, xanh dương âm, nên lõi vẫn vàng mà quầng toả ra cam; không thêm lớp phủ. Dải: dày mỏng lệch hẳn, thêm 20 sợi mảnh, 7 mảng lớn ở cổ lốc, có đoạn đứt theo nhiễu; khe tối giữa cột từ 1,2 giây. Phễu: mép xẻ theo vân sợi thành lưỡi nhọn, mặt trong tối hơn, không còn mòn hai bên hông. Cụm lửa cổ lốc 20 lên 32. Lúc tan: khoảng một phần ba số dải bỏ đi, còn lại thu mảnh.
