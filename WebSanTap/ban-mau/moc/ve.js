@@ -10,20 +10,29 @@ const nhoe = (c, px) => { const [d, g] = cv(c.width, c.height); g.filter = `blur
 // Nét cọ thuôn hai đầu đi theo hàm P(k) -> [x,y]
 function net(g, P, rong, n = 40, k0 = 0, k1 = 1) { const L = [], R = []; for (let i = 0; i <= n; i++) { const k = i / n, q = k0 + (k1 - k0) * k, a = P(q), b = P(q + .004), dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, w = rong(k); L.push([a[0] - dy / l * w, a[1] + dx / l * w]); R.push([a[0] + dy / l * w, a[1] - dx / l * w]); } g.beginPath(); g.moveTo(...L[0]); for (const p of L) g.lineTo(...p); for (const p of R.reverse()) g.lineTo(...p); g.closePath(); g.fill(); }
 
-/** Tường nhựa cây bắn toé: tua dày ngả về sau, dính nhau ở gốc bằng mép tròn như chất lỏng, đỉnh nhọn hoắt. */
+/** Tường nhựa cây bắn toé: một dải thân liền, bị các bọng khí bầu dục nghiêng cắn vào nên còn lại móc cong chĩa về sau. */
 export function song(seed) {
-  const W = 2048, H = 512, r = rng(seed), [c, g] = cv(W, H), tua = [];
-  let x = 40; while (x < W + 40) { const k = x / W, to = r() < .5 || x < 620, h = (x < 620 ? 430 + 60 * r() : to ? 320 + 160 * r() : 130 + 120 * r()) * (1.05 - .42 * k), ng = h * (.55 + .5 * r()), w = (to ? 34 : 18) + 14 * r(); tua.push({ x, h, ng, w, c: .25 + .3 * r() }); if (to) tua.push({ x: x - ng * .3, h: h * .62, ng: ng * 1.0, w: w * .6, c: .1, y: h * .22 }); x += (to ? 165 : 100) + 60 * r(); }
-  const P = q => k => [q.x + 60 - q.ng * 1.15 * k, H - 74 - (q.y || 0) - q.h * .93 * k ** (1.5 + q.c * 1.6)];
-  g.fillStyle = '#fff'; net(g, k => [W * (1.02 - 1.04 * k), H - 74 - 12 * Math.sin(k * 40)], k => 17 + 9 * Math.sin(k * 23), 160);
-  for (const q of tua) net(g, P(q), k => q.w * (1 - k) ** .85 + 3, 30);
-  for (let i = 0; i + 1 < tua.length; i++) if (r() < .45) { const a = P(tua[i])(.35 + .2 * r()), b = P(tua[i + 1])(.12 + .2 * r()); net(g, k => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + 34 * Math.sin(k * PI)], k => 15 - 6 * Math.sin(k * PI), 16); }
-  // làm dính như chất lỏng: nhoè rồi cắt ngưỡng
-  const m = nhoe(c, 13), d = m.getContext('2d').getImageData(0, 0, W, H); for (let i = 0; i < d.data.length; i += 4) { const v = Math.max(0, Math.min(255, (d.data[i] - 118) * 9)); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; } g.putImageData(d, 0, 0);
-  for (const q of tua) net(g, P(q), k => q.w * .62 * (1 - k) ** .8, 30, .3, 1.12);
-  for (let i = 0; i < 26; i++) { const a = r() * W, y = H - 150 - 300 * r() * (1 - .45 * a / W), l = 22 + 60 * r(), w = 3 + 4 * r(); net(g, k => [a - l * k, y - l * .7 * k], k => w * Math.sin(k * PI), 14); }
-  return tex(ghep(c, nhoe(c, 15)));
+  const W = 2048, H = 512, r = rng(seed), [c, g] = cv(W, H), dinh = x => 318 - 60 * Math.min(1, x / 1500) + 16 * Math.sin(x * .011 + seed);
+  const bong = (x, y, a, b, q, m = '#000') => { g.save(); g.translate(x, H - y); g.rotate(q); g.fillStyle = m; g.beginPath(); g.moveTo(-a, 0); g.bezierCurveTo(-a * .9, -b * 1.15, a * .55, -b * 1.35, a, -b * .1); g.bezierCurveTo(a * 1.05, b * 1.15, -a * .35, b * 1.1, -a, 0); g.fill(); g.restore(); };
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, H - 60); for (let x = 0; x <= W; x += 16) g.lineTo(x, H - (x < 430 ? tron(66, dinh(430), (x / 430) ** 1.7) : dinh(x))); g.lineTo(W, H - 62); g.fill();
+  const moc = [], gai = []; let x = 520;
+  // hàng trên: bọng cắn thủng mép, để lại móc ở giữa hai bọng
+  while (x < W + 60) { const k = Math.min(1, x / W), a = (100 + 46 * r()) * (1.1 - .15 * k), b = a * (.58 + .16 * r()); bong(x, dinh(x) + b * .3, a, b, .36 + .16 * r()); x += a * (1.62 + .25 * r()); moc.push([x - a * .74, dinh(x) - 6, a]); }
+  // bọng kín giữa thân
+  x = 420; while (x < W - 60) { const k = x / W, a = (76 + 52 * r()) * (1.1 - .2 * k), b = a * (.38 + .14 * r()), y = tron(70, dinh(x), .36); if (r() < .86) bong(x, y, a, b, .2 + .12 * r()); x += a * (2.1 + .8 * r()); }
+  // mép dưới: khuyết để lộ gai chĩa xuôi về trước
+  x = 30; while (x < W) { const a = 70 + 70 * r(); bong(x, 38 + 8 * r(), a, 26 + 12 * r(), .12); x += a * 1.7; gai.push([x - a * .5, 74]); }
+  // bo mép như chất lỏng
+  const m = nhoe(c, 7), d = m.getContext('2d').getImageData(0, 0, W, H); for (let i = 0; i < d.data.length; i += 4) { const q = Math.max(0, Math.min(255, (d.data[i] - 112) * 10)); d.data[i] = d.data[i + 1] = d.data[i + 2] = q; } g.putImageData(d, 0, 0);
+  // móc nhọn kéo dài từ thân, cong lõm
+  g.fillStyle = '#fff'; const mocNhon = (x, y, l, h, w) => net(g, k => [x + w * .6 - l * Math.sin(k * 1.9) / .95 * .92, H - y - h * k ** 2.1], k => w * (1 - k) ** 1.15 * Math.min(1, .25 + k * 5), 34);
+  for (const [x, y, a] of moc) mocNhon(x + a * .12, y - a * .5, a * (.8 + .5 * r()), a * (1.0 + .65 * r()), a * .22);
+  mocNhon(470, 200, 380, 300, 104); mocNhon(370, 120, 340, 200, 72); mocNhon(270, 72, 250, 104, 40); mocNhon(760, 236, 270, 250, 66); mocNhon(1010, 240, 190, 190, 26);
+  for (const [x, y] of gai) net(g, k => [x - 26 + 118 * k, H - y - 16 + 40 * k ** .8], k => 17 * (1 - k) ** 1.1, 24);
+  for (let i = 0; i < 14; i++) { const a = r() * W, y = H - dinh(a) - 30 - 110 * r(), l = 16 + 34 * r(); net(g, k => [a - l * k, y - l * .6 * k ** 1.6], k => (2.5 + l * .07) * Math.sin(k * PI) ** .8, 14); }
+  return tex(ghep(c, nhoe(c, 13)));
 }
+const tron = (a, b, k) => a + (b - a) * k;
 /** Dải chém: một hai mảng cọ rộng hình lưỡi liềm, một mép sắc một mép tan, kèm vài sợi mảnh. */
 export function chem(seed) {
   const W = 1024, H = 256, r = rng(seed), [c, g] = cv(W, H), [s, gs] = cv(W, H); g.globalCompositeOperation = gs.globalCompositeOperation = 'lighten';
@@ -37,6 +46,14 @@ export function xoay(seed) {
   const S = 1024, r = rng(seed), [c, g] = cv(S, S); g.translate(S / 2, S / 2); g.fillStyle = '#fff';
   for (let i = 0; i < 34; i++) { const R = i < 9 ? 440 + 48 * r() : 90 + 370 * Math.sqrt(r()), a = r() * TAU, l = (i < 9 ? 1.3 : .7) + 2 * r(), w = i < 9 ? 11 + 20 * r() : 5 + 21 * r(), dr = -(16 + 46 * r()); net(g, k => { const h = a + l * k, q = R + dr * k; return [q * Math.cos(h), q * Math.sin(h)]; }, k => w * Math.sin(k * PI) ** .6 * (1 - .55 * k), 46); }
   return tex(ghep(c, nhoe(c, 9)));
+}
+/** Mảng cọ hất: một đầu mảnh, càng về cuối càng rộng rồi rách thành nhiều ngọn. */
+export function hat(seed) {
+  const W = 1024, H = 256, r = rng(seed), [c, g] = cv(W, H); g.fillStyle = '#fff';
+  for (let i = 0; i < 9; i++) { const q = i / 8, w = 20 + 9 * r(), y1 = 22 + 212 * q, e = .8 + .2 * r() - .1 * Math.abs(q - .4); net(g, k => [W * (.01 + e * k), tron(206, y1, k ** 1.25)], k => (5 + w * Math.min(1, k * 1.5)) * Math.min(1, (1 - k) * 5.5) ** .8, 60); }
+  g.fillStyle = '#000'; for (let i = 0; i < 9; i++) { const a = .1 + .55 * r(), q = r(), l = .16 + .3 * r(); net(g, k => { const u = a + l * k; return [W * u, tron(206, 24 + 208 * q, u ** 1.25)]; }, k => (2.5 + 6 * r() * 0 + 5 * q) * Math.sin(k * PI) ** .8, 30); }
+  g.fillStyle = '#fff'; for (let i = 0; i < 5; i++) { const y = 30 + 190 * r(), a = r() * .3; net(g, k => [W * (a + .62 * k), tron(210, y, (a + .62 * k) ** 1.2) - 8], k => 2.4 * Math.sin(k * PI), 40); }
+  return tex(ghep(c, nhoe(c, 7)));
 }
 /** Pháp trận hoa sen: tự thiết kế, nét đơn. */
 export function tran() {
@@ -60,7 +77,8 @@ export function tham(seed) {
   const la = (x, y, l, a, w, v) => { for (const [q, f] of [[g, '#fff'], [gs, `rgb(${v},0,0)`]]) { q.save(); q.translate(x, y); q.rotate(a); q.fillStyle = f; q.beginPath(); q.moveTo(-l, 0); q.quadraticCurveTo(-l * .1, -w * 1.5, l, 0); q.quadraticCurveTo(-l * .1, w * 1.5, -l, 0); q.fill(); q.restore(); } };
   const bien = k => (H * .5 - 46) * (.80 + .09 * Math.sin(k * 13) + .07 * Math.sin(k * 37 + 1) + .05 * Math.sin(k * 71)) * Math.min(1, .55 + k * 5) * Math.min(1, .28 + (1 - k) * 4.2);
   g.fillStyle = '#fff'; g.beginPath(); g.moveTo(34, H / 2); for (let i = 0; i <= 120; i++) { const k = i / 120; g.lineTo(34 + k * (W - 90), H / 2 - bien(k) * .86); } for (let i = 120; i >= 0; i--) { const k = i / 120; g.lineTo(34 + k * (W - 90), H / 2 + bien(k) * .86); } g.fill();
-  for (let i = 0; i < 1500; i++) { const k = r(), side = r() < .55 ? (r() < .5 ? 1 : -1) * (.78 + .24 * r()) : 2 * r() - 1; la(34 + k * (W - 90), H / 2 + bien(k) * side, (Math.abs(side) > .75 ? 26 : 14) + 34 * r(), r() * TAU, (Math.abs(side) > .75 ? 13 : 6) + 10 * r(), 112 + 34 * r() | 0); }
+  for (let i = 0; i < 1500; i++) { const k = r(), side = r() < .55 ? (r() < .5 ? 1 : -1) * (.78 + .24 * r()) : 2 * r() - 1; la(34 + k * (W - 90), H / 2 + bien(k) * side, (Math.abs(side) > .75 ? 26 : 14) + 34 * r(), r() * TAU, (Math.abs(side) > .75 ? 13 : 6) + 10 * r(), 122 + 14 * r() | 0); }
+  { const m = nhoe(c, 5), d = m.getContext('2d').getImageData(0, 0, W, H); for (let i = 0; i < d.data.length; i += 4) { const q = Math.max(0, Math.min(255, (d.data[i] - 104) * 12)); d.data[i] = d.data[i + 1] = d.data[i + 2] = q; } g.putImageData(d, 0, 0); }
   return tex(ghep(c, nhoe(c, 20), s));
 }
 /** Sàn đá: gạch chữ nhật không đều, rãnh nổi sáng hơn lòng gạch, lặp được. */
