@@ -25,3 +25,9 @@ export function choi(W, C) {
     W.G.updateMatrixWorld(true); W.G.localToWorld(P); W.G.localToWorld(L); c.position.copy(P); c.up.set(0, 1, 0); c.lookAt(L); const f = M.fov + M.giat * v; if (Math.abs(c.fov - f) > .01) { c.fov = f; c.updateProjectionMatrix(); } }
   return { capNhat, yaw, giay: C.giay, nut: C.nut, D };
 }
+/** Nhịp sống của "Khí" (pháp khí, vũ khí, hình tượng). m: giờ chơi {hien, don, danh, tan}, nang 0..1 là sức nặng.
+ * Trả về: hien 0..1 (đắp dần hình), co (nhân cỡ), nhac (nhấc lên), lui (kéo ngược hướng đánh; âm là lao tới), run (rung lệch), sang (nhân độ sáng), khi (lực hút khí quanh nó: âm hút vào, dương thổi ra), tan 0..1. */
+export function hon(t, m, nang = .6) {
+  const h = k01(m.hien, m.hien + .18 + .2 * nang, t), d = k01(m.don, m.danh, t), a = t - m.danh, sau = a > 0 ? Math.exp(-a * (7 - 3 * nang)) : 0, song = h * (1 - d) * (a < 0 ? 1 : .6), tho = Math.sin(t * (4.2 - 1.6 * nang)), tim = Math.max(0, Math.sin(t * (7 - 2 * nang))) ** 6, tan = S(m.tan, m.tan + .5, t);
+  return { hien: h, co: ra(h) * (1 + .22 * Math.sin(PI * h) * (1 - .4 * nang)) * (1 + .025 * tho * song - .10 * d * (a < 0 ? 1 : 0) + .16 * sau) , nhac: .06 * tho * song + .22 * d * (a < 0 ? 1 : 0), lui: a < 0 ? .7 * d ** 1.7 : -.9 * sau, run: (Math.sin(t * 71) + Math.sin(t * 113)) * .5 * (.05 * d ** 3 * (a < 0 ? 1 : 0) + .09 * sau), sang: (.75 + .15 * tho * song + .5 * tim * song + 1.1 * d ** 2 * (a < 0 ? 1 : 0) + 1.8 * sau) * (1 - tan), khi: a < 0 ? -(.35 * h + d) : 1.6 * sau, tan };
+}

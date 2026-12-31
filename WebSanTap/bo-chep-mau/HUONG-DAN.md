@@ -75,6 +75,25 @@ Mẫu quay ở một góc cố định. Trong game người chơi xoay máy tu�
 - Có đường nối từ người tới địch (vệt lao, tia, sóng) nhìn được từ mọi góc.
 - Mỗi địch một phản ứng: ngã, lùi, bị giữ. Lúc trúng khựng hình 0,04–0,08 giây.
 
+**"Khí" phải mãnh liệt và có hồn** (yêu cầu của người dùng)
+
+"Khí" là vật chiêu gọi ra: pháp khí, vũ khí, thú, hình tượng. Nó là nhân vật thứ hai của chiêu, không phải đồ vật hiện lên rồi đứng đó. Trước khi dựng, ghi vào `LOP.md` một câu: *nó có tính gì, muốn làm gì với địch* (chuông: già, nặng, một tiếng là đủ; kiếm: đói, nôn nóng, rung lên đòi ra khỏi vỏ; phượng: kiêu, bay một vòng rồi mới bổ xuống). Mọi chuyển động theo câu đó.
+
+| Lúc | Phải thấy | Không được |
+|---|---|---|
+| Xuất hiện | thế giới biết trước nó: đất rung, bụi và cỏ rạp, khí bị hút về một điểm, rồi hình đắp dần từ xương ra vỏ, quá cỡ một chút rồi co lại | hiện dần độ trong, phóng to từ 0 |
+| Đứng chờ | thở (lên xuống, sáng tối không đều), nhịp đập trong lõi, khí chảy dọc thân và rỉ ra ở mép, phần mềm trễ sau phần cứng, hướng mặt về địch | đứng im, quay đều một tốc độ |
+| Dồn lực | thu mình, lùi ngược hướng đánh, rung nhanh dần, hút sáng quanh nó làm nền tối đi, rồi **lặng 2–4 khung** | sáng dần đều rồi bắn |
+| Ra đòn | tăng tốc gắt, thân bị kéo dài, để lại bóng khí đúng hình nó; người chơi bị giật theo | trôi tới đích bằng tốc độ đều |
+| Va chạm | nó cũng chịu lực: dội, nứt, loé vân, tiếng ngân thành vòng sóng; địch và mặt đất mang dấu đúng hình nó | chỉ địch bị trúng, vật xuyên qua như không |
+| Tan | tan theo tính của nó: chuông vỡ thành tiếng ngân, kiếm quay về vỏ, phượng rụng từng lông; phần cuối cùng còn lại là phần quan trọng nhất (mắt, lõi, chữ) | mờ đều rồi mất |
+
+`hon(t, { hien, don, danh, tan }, nang)` trong `choi.js` cho sẵn nhịp nền: nhân `co`, `sang` vào vật, dời theo `lui`, `nhac`, `run`, dùng `khi` để đẩy hạt vào hoặc ra. Đó mới là phần thở; hình, khí chảy trên thân và cách tan vẫn phải tự làm riêng cho từng vật.
+
+Ba lớp tối thiểu quanh mỗi vật: khí chảy **trên thân** theo đường nét của nó, khí **rỉ khỏi mép** và bị gió kéo, và **môi trường phản ứng** (sàn hắt sáng, bụi, cỏ).
+
+**Thử hồn:** tắt hết quầng sáng và hạt, chỉ còn vật với chuyển động. Vẫn đoán được tính nó và biết nó sắp đánh thì đạt.
+
 **Sửa lớp chỉ đẹp ở góc mẫu** (rẽ nhánh bằng `ba3d` trong `dung`)
 | Lớp | Làm |
 |---|---|
@@ -87,7 +106,7 @@ Mẫu quay ở một góc cố định. Trong game người chơi xoay máy tu�
 
 **Độ chói:** hạ lõi nổ khoảng 40% cỡ. Người chơi phải luôn thấy mình và địch, trừ tối đa 0,1 giây lúc nổ.
 
-**Cửa 6:** chạy `goc` ở 6 thời điểm. Trong `moi-goc.jpg`, từng ô phải trả lời được: người chơi ở đâu, địch ở đâu, chiêu đang làm gì. Không ô nào có tấm phẳng, vạch cắt thẳng, hoặc vật che kín màn.
+**Cửa 6:** chạy `goc` ở 6 thời điểm. Trong `moi-goc.jpg`, từng ô phải trả lời được: người chơi ở đâu, địch ở đâu, chiêu đang làm gì. Không ô nào có tấm phẳng, vạch cắt thẳng, hoặc vật che kín màn. Chiêu có vật triệu ra thì qua thêm phép thử hồn: gửi 5 khung chờ, dồn, lặng, đánh, tan, đã tắt quầng sáng và hạt.
 
 ## Nộp
 `viec/<mã>/`: `chieu.js`, `LOP.md`, `bao-cao/` gồm `bao-cao.json`, `bao-cao.jpg`, `soi.md`, `moi-goc.jpg`; và `choi.js`. Viết 5 dòng: số vòng đã sửa, mốc nào còn yếu nhất, vì sao.
@@ -102,6 +121,7 @@ Mẫu quay ở một góc cố định. Trong game người chơi xoay máy tu�
 | Cỏ, lông như bàn chải | mọc đều một hàng | gom thành bụi, giữa cao, hai bên cong ra, chừa khoảng trống |
 | Khói như đất sét | khối một tông, viền trơn | `khoi`: 6–12 tấm lớn nhỏ chồng nhau, tông tối lấy từ kênh B, tan bằng `e` thành lưỡi liềm |
 | Tia như ống | dải trơn đều | `chum` cuộn UV nhanh, chồng 2 lớp khác tốc độ, thêm `set` đổi seed mỗi 2–3 khung |
+| Vật triệu ra như đồ trưng bày | hiện dần, đứng im, quay đều | bảng "Khí phải có hồn" ở bước 6 |
 | Lớp phẳng dưới chân | chỉ có đĩa trên sàn | thêm dải dựng cao dần về đuôi |
 | Vệt gấp khúc | mặt nạ co về 0 ở một đầu | giữ bề rộng tối thiểu, tắt bằng `mo` |
 | Sáng quá mà vẫn đục | quầng rộng mạnh hơn lõi | hạ `quang`, tăng tương phản lõi |
