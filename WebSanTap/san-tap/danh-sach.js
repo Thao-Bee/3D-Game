@@ -9,7 +9,7 @@ export const BO = [
     { ma: 'V06-mat-than-lua', ten: 'V06 Mắt Thần Lửa', tep: './hieu-ung/V06-mat-than-lua/chieu.js' },
     { ma: 'V07-huyet-cau-no-hoa', ten: 'V07 Huyết Cầu Nở Hoa', tep: './hieu-ung/V07-huyet-cau-no-hoa/chieu.js' },
     { ma: 'V08-bang-loi-ba-phat', ten: 'V08 Băng Lôi Ba Phát', chua: 1, tep: './hieu-ung/V08-bang-loi-ba-phat/chieu.js' },
-    { ma: 'V09-tu-hoa-tran', ten: 'V09 Tử Hoa Trận', chua: 1, tep: './hieu-ung/V09-tu-hoa-tran/chieu.js' },
+    { ma: 'V09-tu-hoa-tran', ten: 'V09 Tử Hoa Trận', tep: './hieu-ung/V09-tu-hoa-tran/chieu.js' },
     { ma: 'V10-tu-loi-dan', ten: 'V10 Tử Lôi Đàn', chua: 1, tep: './hieu-ung/V10-tu-loi-dan/chieu.js' },
     { ma: 'V11-tran-phap-hoa-long', ten: 'V11 Trận Pháp Hoả Long', tep: './hieu-ung/V11-tran-phap-hoa-long/chieu.js' },
     { ma: 'V12-loc-lua', ten: 'V12 Lốc Lửa', chua: 1, tep: './hieu-ung/V12-loc-lua/chieu.js' },
