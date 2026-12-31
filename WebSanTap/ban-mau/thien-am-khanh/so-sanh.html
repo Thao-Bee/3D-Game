@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thiên Âm Khánh cạnh phim</title>
+<!-- Mở máy chủ ở gốc kho: python -m http.server 8206 --bind 127.0.0.1 rồi vào /WebSanTap/ban-mau/thien-am-khanh/so-sanh.html
+     Khung phim chỉ nằm trên máy, trong _DotWork (git bỏ qua). ?mau=<tiền tố ảnh> để trỏ chỗ khác. -->
+<style>*{box-sizing:border-box}body{margin:0;background:#111;color:#eee;font:14px system-ui}#v{display:grid;grid-template-columns:1fr 1fr;gap:2px}#v>*{width:100%;aspect-ratio:16/9;border:0;display:block}#d{display:flex;gap:10px;align-items:center;padding:10px}button,select{height:40px;padding:0 14px;background:#222;color:#eee;border:1px solid #555;border-radius:8px;font:inherit}input{flex:1}@media(max-width:700px){#v{grid-template-columns:1fr}}</style>
+<div id="v"><img id="i" alt="Khung phim"><iframe id="f" src="index.html?chup" title="Bản dựng"></iframe></div>
+<div id="d"><button id="p">Dừng</button><select id="s" aria-label="Tốc độ"><option value="1">1×</option><option value=".5">0,5×</option><option value=".2">0,2×</option></select><input id="t" type="range" min="0" value="0" aria-label="Khung"><span id="g"></span></div>
+<script type="module">
+import { CANH } from './chieu.js';
+const $ = i => document.getElementById(i), m = new URLSearchParams(location.search).get('mau') || '../../../_DotWork/mau-xem/tap206/khanh/f_';
+const L = CANH.flatMap(c => Array.from({ length: c.b - c.a }, (_, i) => c.a + i)), A = L.map(f => Object.assign(new Image, { src: m + String(f).padStart(4, '0') + '.jpg' }));
+let k = 0, chay = true, san = false, cu = 0; $('t').max = L.length - 1; addEventListener('message', e => { if (e.data === 'san') san = true; });
+$('p').onclick = () => { chay = !chay; $('p').textContent = chay ? 'Dừng' : 'Chạy'; }; $('t').oninput = () => { k = +$('t').value; if (chay) $('p').click(); };
+requestAnimationFrame(function v(n) { const d = Math.min(.1, (n - cu) / 1000 || 0); cu = n; if (chay && san) k = (k + d * 25 * +$('s').value) % L.length; const j = k | 0; $('i').src = A[j].src; $('f').contentWindow.postMessage({ t: j / 25 + .0004 }, '*'); $('t').value = j; $('g').textContent = 'khung ' + L[j]; requestAnimationFrame(v); });
+</script></html>
