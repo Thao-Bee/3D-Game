@@ -57,7 +57,7 @@ export function dung({ renderer }) {
   const tamMay = (m, thuTu, dung = false) => { const o = luoi(TAM, m, scene, thuTu); huongMay.push([o, dung]); return o; };
 
   // ================= Trời và đất =================
-  const xanh = U(0);                                                                 // không khí ngả ngọc khi nổ
+  const xanh = U(0), nen = U(1);                                                                 // không khí ngả ngọc khi nổ
   const troi = luoi(new T.SphereGeometry(700, 32, 20), vl(`
     vec3 d=normalize(vL);float h=max(d.y,0.);vec2 u=d.xz/(h+.16);
     vec2 w=texture2D(N,u*.05+3.1).ra-.5;float m=texture2D(N,u*vec2(.075,.12)+w*.16).r,m2=texture2D(N,u*.21+w*.2+.4).a;float c=smoothstep(.36,.68,m*.72+m2*.34);
@@ -65,13 +65,13 @@ export function dung({ renderer }) {
     vec3 toi=mix(vec3(.13,.12,.125),vec3(.20,.155,.14),trai),sang=mix(vec3(.33,.27,.25),vec3(.82,.47,.29),trai);
     vec3 k=mix(sang*(.55+.6*chan),toi,c);k=mix(k,mix(vec3(.36,.27,.23),vec3(.62,.39,.27),trai),chan*.66);
     float g=atan(d.x,d.z)/6.2832;float nui=.018+.075*texture2D(N,vec2(g*3.,.13)).r+.02*texture2D(N,vec2(g*13.,.57)).a;k=mix(k,mix(vec3(.21,.165,.15),k,.45),smoothstep(nui+.003,nui-.003,d.y));
-    k=mix(k,vec3(.03,.17,.21)+k*vec3(.35,.75,.85),xanh*(.35+.65*smoothstep(-.8,.4,d.x)));o=vec4(k,1.);`, { xanh }, { ...DAC, side: T.BackSide, depthWrite: false }), scene, -10);
+    k=mix(k,vec3(.03,.17,.21)+k*vec3(.35,.75,.85),xanh*(.35+.65*smoothstep(-.8,.4,d.x)));o=vec4(k*nen,1.);`, { xanh, nen }, { ...DAC, side: T.BackSide, depthWrite: false }), scene, -10);
   const SD = 8, den = Array.from({ length: SD }, () => ({ p: V(), m: V(), b: 1 })), dP = U(den.map(d => d.p)), dM = U(den.map(d => d.m)), dB = U(den.map(d => d.b));
-  const dat = luoi(new T.PlaneGeometry(1400, 1400, 1, 1).rotateX(-PI / 2), new T.ShaderMaterial({ uniforms: { N: U(N), dP, dM, dB, xanh, gan: U(0) }, vertexShader: DINH, fragmentShader: `varying vec2 vUv;varying vec3 vW,vN,vL;uniform sampler2D N;uniform vec3 dP[${SD}],dM[${SD}];uniform float dB[${SD}],xanh,gan;
+  const dat = luoi(new T.PlaneGeometry(1400, 1400, 1, 1).rotateX(-PI / 2), new T.ShaderMaterial({ uniforms: { N: U(N), dP, dM, dB, xanh, nen, gan: U(0) }, vertexShader: DINH, fragmentShader: `varying vec2 vUv;varying vec3 vW,vN,vL;uniform sampler2D N;uniform vec3 dP[${SD}],dM[${SD}];uniform float dB[${SD}],xanh,gan,nen;
     float cao(vec2 p){return texture2D(N,p*.031).r*1.5+texture2D(N,p*.11+.3).a*.62+texture2D(N,p*.37).r*.24+texture2D(N,p*.55).b*.035*gan;}
     void main(){vec2 p=vW.xz;float x=length(vW-cameraPosition),e=max(.05,x*.0035),h=cao(p);vec3 n=normalize(vec3(h-cao(p+vec2(e,0.)),e*mix(1.5,.62,gan),h-cao(p+vec2(0.,e))));
       float mau=texture2D(N,p*.019+.7).r,soi=texture2D(N,p*.6).b;vec3 c=mix(vec3(.150,.112,.105),vec3(.235,.178,.160),mau)*(.72+.5*soi);c*=.55+.75*smoothstep(.6,1.6,h);
-      vec3 L=vec3(.34,.29,.33)+vec3(.95,.66,.52)*max(0.,dot(n,normalize(vec3(-.62,.40,-.5))))*mix(.85,.62,gan);
+      vec3 L=vec3(.34,.29,.33)+vec3(.95,.66,.52)*max(0.,dot(n,normalize(vec3(-.62,.40,-.5))))*mix(.85,.62,gan);L*=nen;
       for(int i=0;i<${SD};i++){vec3 d=dP[i]-vW;float q=dot(d,d)/(dB[i]*dB[i]);L+=dM[i]*(.35+.65*max(0.,dot(n,normalize(d))))/(1.+q*2.4+q*q*3.);}
       c*=L*1.25;float s=smoothstep(26.,330.,x);c=mix(c,mix(vec3(.36,.255,.205),vec3(.07,.20,.24),xanh*.85),s*.9);gl_FragColor=vec4(c,1.);}` }));
   // đá vụn quanh trận
@@ -181,7 +181,7 @@ export function dung({ renderer }) {
     float tan=smoothstep(tan_-.12,tan_+.16,s*.7+e*.35);
     vec3 c=mix(vec3(.01,.16,.26),vec3(.05,.50,.68),smoothstep(.02,.42,d*.6+(s-.5)*1.1+(e-.4)*.25));c+=vec3(.22,.70,.76)*(pow(e,3.4)*.8+pow(e2,3.6)*.55)*(.5+1.5*nguoi);
     c=mix(c,vec3(1.05,1.35,1.42),nong*(1.-.6*S_(.35,1.,nguoi)));
-    c=mix(c,vec3(c.b*1.35,c.b*c.b*.62,c.b*c.b*.30),lua);float k=khoi*tan*mo;float mepTrai=smoothstep(1.,.86,abs(p.x));k*=mepTrai*smoothstep(1.05,.9,vUv.y);o=vec4(c*k,k*mix(.95,.55,nguoi));`.replace('S_', 'smoothstep'), { t: U(0), no_: U(0), nguoi: U(0), tan_: U(-1), mo: U(0), dat: U(1), lua: U(0), g0: U(0) });
+    c=mix(c,vec3(c.b*1.35,c.b*c.b*.62,c.b*c.b*.30),lua);c=mix(c,nhuom*c.b*(.30+.85*c.b)+vec3(.75,.75,.6)*pow(min(c.b,1.2),5.)*.2+vec3(c.r*.45),doi);float k=khoi*tan*mo;float mepTrai=smoothstep(1.,.86,abs(p.x));k*=mepTrai*smoothstep(1.05,.9,vUv.y);o=vec4(c*k,k*mix(.95,.55,nguoi));`.replace('S_', 'smoothstep'), { t: U(0), no_: U(0), nguoi: U(0), tan_: U(-1), mo: U(0), dat: U(1), lua: U(0), doi: U(0), nhuom: U(V(1, 1, 1)), g0: U(0) });
   const chayXa = Array.from({ length: 7 }, (_, i) => { const o = tamMay(vlNo(), 7, true); o.geometry = new T.PlaneGeometry(2, 1.12).translate(0, .5, 0); o.material.uniforms.lua.value = 1; o.material.uniforms.g0.value = i * .29 + .1; return o; });
   const no = NO.map((q, i) => { const o = tamMay(vlNo(), 12 + i, true); o.material.uniforms.dat.value = q[4] ? 0 : 1; o.material.uniforms.g0.value = i * .371; if (q[4]) o.material.depthTest = false; o.geometry = q[4] ? TAM : new T.PlaneGeometry(2, 1.12).translate(0, .5, 0);
     const n = q[5] > 50 ? 190 : q[3] > .3 ? 74 : 42; return { q, o, p: V(), w: 1, manh: Array.from({ length: n }, () => { const a = R(0, TAU), c = q[4] ? R(-1, 1) : R(.08, 1); return { d: V(Math.cos(a) * Math.sqrt(1 - c * c * .9), c, Math.sin(a) * .8), v: R(.5, 1.9), l: R(.05, .16), t: R(.4, 1), w: R(.6, 1.6), s: r() }; }) }; });
@@ -337,8 +337,8 @@ export function dung({ renderer }) {
   }
   /** Tâm và khoảng cách hợp lý khi người xem tự xoay máy ở từng cảnh. */
   const xoayQuanh = () => K.canh === 0 ? { tam: V(0, .8, 0), r: 12 } : K.canh < 4 ? { tam: V(0, CAO, 0), r: 24 } : { tam: V(0, 6, mayZ(K.f) - 34), r: 46 };
-  // Đồ nghề cho bản góc người chơi (nguoi-choi.js): dùng lại vật liệu và hậu kỳ, không chạy nhịp phim.
-  const kho = { V, S, E, kep, tron, ra, MAU, luoi, tamMay, NAM, TAM, vl, vlNang, vlNo, vlSong, vet, hat, nguoiAo, taoKhanh, vlChuy, G1, tran, chan, lua, uK, denGo, denTran, hau, xanh, datDen, troi, dat,
+  // Đồ nghề cho bản góc người chơi (../san-choi): dùng lại vật liệu và hậu kỳ, không chạy nhịp phim.
+  const kho = { V, S, E, kep, tron, ra, MAU, luoi, tamMay, NAM, TAM, vl, vlNang, vlNo, vlSong, vet, hat, nguoiAo, taoKhanh, vlChuy, G1, tran, chan, lua, uK, denGo, denTran, hau, xanh, nen, datDen, troi, dat,
     dau: () => { nv = nh = 0; for (const L of lopBong) L.n = 0; for (const d of den) d.m.set(0, 0, 0); },
     cuoi: () => { for (const a of [vA, hA]) for (const k in a) a[k].needsUpdate = true; vetG.instanceCount = nv; hatG.instanceCount = nh; } };
   return { kho, scene, camera, capNhat, xuat, co, rung, mayMau: () => mayMau(), xoayQuanh, theoMau: v => { trongMau = v; } };

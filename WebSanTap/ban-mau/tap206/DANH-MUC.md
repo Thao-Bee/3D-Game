@@ -35,7 +35,7 @@ Khung chơi thử dùng chung và cách chụp nhiều góc: Bước 6 trong `..
 
 ### C1. **Thiên Âm Khánh**, Thiên Cực Môn (phụ đề) · 8:14–8:26 · độ khó 3 · đã dựng thử
 Bốn người đứng quanh trận gọi khánh lên trời, hai người vung chuỳ gõ, sóng âm quét dọc chiến trường, thú và quỷ trúng sóng thì nổ. Lớp và mốc: `../thien-am-khanh/LOP.md`.
-- **Vào game** (đã dựng, `../thien-am-khanh/nguoi-choi.html`): bấm nút, trận mở dưới chân, khánh trồi lên, nhảy gõ → ba đợt sóng quét hình quạt 22 m: choáng ôm đầu, hất tung, nổ; tên lớn khuỵu gối.
+- **Vào game** (đã dựng, `../san-choi/index.html`): bấm nút, trận mở dưới chân, khánh trồi lên, nhảy gõ → ba đợt sóng quét hình quạt 22 m: choáng ôm đầu, hất tung, nổ; tên lớn khuỵu gối.
 
 ### C2. **Sương Chung Dẫn**, cầm trận, Hạo Nhiên Các (phụ đề) · 8:29–8:42 · độ khó 2–3
 - **Ra chiêu**: đàn rơi từ trời kéo đuôi khói ngọc (8:29), năm người ngồi đàn hiện ra giữa khói (8:31), tay gảy, dây sáng xanh (8:32). Cánh hoa sáng tụ thành cây đàn ảo khổng lồ (8:33,5). Ông lão kéo hai chùm dây sáng ra hai bên (8:35–8:36).
@@ -95,7 +95,7 @@ Bốn người đứng quanh trận gọi khánh lên trời, hai người vung 
 | D4 | 10:52–10:57 | người cầm quạt | gọi chuông tế tự của Mộ Lan (lời thoại), chụp vòm sáng trong | chuông, vòm khúc xạ, gợn | 3 | thả chuông lên đầu một nhóm → nhốt trong vòm, chuông ngân thì nổ |
 | D5 | 10:58–11:02 | người cầm quạt | bút giáo hoá, rồi ấn vi chính (lời thoại): nước trắng nổ, ấn vàng, chùm cầu vồng | nước mực trắng, ấn vàng, tia cầu vồng | 3 | vẩy bút làm nước mực quét ngang, rồi ấn vàng đè xuống → chậm, sau đó bị ép dính đất |
 | D6 | 11:09–12:49 | nam áo vàng, Thái Chân Môn (phụ đề 12:15) | thế giới tiền vàng, rắn ghép bằng tiền | tiền rơi, rắn tiền, bụi vàng | 3 | rải tiền ra đất, bấm lần nữa tiền gom thành rắn → rắn quấn và siết địch đầu tiên |
-| D7 | 11:09–12:49 | như trên | khiên vòng vàng; kiếm vàng khổng lồ bắt chéo | vòng chữ, kiếm sáng, tia va | 2 | vòng vàng quay quanh đỡ đòn; đánh trả gọi hai kiếm bắt chéo → chém tại chỗ địch |
+| D7 | 11:09–12:49 | như trên | khiên vòng vàng; kiếm vàng khổng lồ bắt chéo | vòng chữ, kiếm sáng, tia va | 2 | vòng vàng quay quanh đỡ đòn; đánh trả gọi hai kiếm bắt chéo → chém tại chỗ địch **Đã dựng:** `../san-choi/kiem.js` |
 | D8 | 11:09–12:49 | người như nhà sư, Mộ Lan | bóng ma bạc lao tới | bóng khói bạc, đuôi | 3 | thả ba bóng ma tự tìm địch → xuyên qua người, địch hoảng chạy lui |
 | D9 | 12:52–14:04 | chưa rõ | thế giới đỏ, mắt tím khổng lồ bắn luồng tím | mắt, luồng tím, nổ hồng tím, sương đỏ | 3 | mắt mở trên đầu, luồng tím quét theo hướng nhân vật → địch trúng lâu thì nổ |
 | D10 | 14:20–14:36 | chưa rõ | chống tay xuống đất mở vòng chữ, tay đá trồi lên | vòng chữ vàng, đất nứt, tay đá | 3 | chống tay, vòng chữ mở → tay đá trồi lên nắm giữ địch 2 s |
@@ -106,7 +106,7 @@ Bốn người đứng quanh trận gọi khánh lên trời, hai người vung 
 | E1 | 14:47–14:51 | chưa rõ | mưa tên vàng, lưỡi pha lê đỏ | vệt tên, lưỡi đỏ trong | 1 | chỉ vùng, mưa tên rơi 1,5 s → cắm vào người, địch khựng |
 | E2 | 15:11–15:24 | thủ lĩnh già, Mộ Lan | tay cháy đập trống, đất nứt dung nham phun dọc đường | sóng đỏ, ấn trên trống, khe nứt, cột phun | 3 | đập đất, khe nứt chạy thẳng tới trước → hất tung theo hàng, để lại dung nham |
 | E3 | 15:36–15:52 | đài các, liên minh | đĩa bùa bốn màu dồn lực cho cầu rồng vàng | đĩa bùa, dòng gom, cầu vàng | 3 | dựng bốn đĩa quanh mình, mỗi đĩa sạc một nhịp → đủ bốn thì bắn cầu rồng |
-| E4 | 15:52–16:06 | chưa rõ | rồng nước đen nhiều đầu, nổ băng xanh | nước, băng, sương | 4 | gọi rồng nước lượn một vòng quanh mình → cuốn địch theo rồi đóng băng |
+| E4 | 15:52–16:06 | chưa rõ | rồng nước đen nhiều đầu, nổ băng xanh | nước, băng, sương | 4 | gọi rồng nước lượn một vòng quanh mình → cuốn địch theo rồi đóng băng **Đã dựng:** `../san-choi/rong.js` |
 | E5 | 16:32–16:38 | chưa rõ | đĩa chữ vàng xếp lớp | đĩa chữ, vòng quay lệch nhau | 1 | đĩa chữ dưới chân cho cả đội → tăng sức đánh, địch bước vào bị chậm |
 | E6 | 16:41–16:59 | thuyền | hào quang tím xanh chống mây đỏ hồng, khiên trúng đòn, nổ ngọc | hào quang, mây, gợn va, nổ | 3 | bật hào quang, đòn trúng được tích lại → tắt thì nổ trả lực ra xung quanh |
 | E7 | 17:03–17:10 | người cầm búa | chém cung lửa, lửa chạy trên đất | dải chém lửa, vệt cháy | 2 | chém vòng cung trước mặt → lửa chạy tiếp trên đất, đốt và đẩy lùi |

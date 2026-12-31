@@ -30,8 +30,8 @@ Bốn người đứng quanh trận gọi khánh lên trời, hai người vung 
 ## Mốc để đo
 44, 65, 88, 163, 174, 184, 205, 226, 272, 285, 305.
 
-## Bản vào game (`nguoi-choi.html`)
-Một người chơi, một cú liền mạch, máy xoay 360°. Số liệu đánh nằm ở `CHIEU` đầu tệp `nguoi-choi.js`.
+## Bản vào game (`../san-choi/`, phím 1)
+Một người chơi, một cú liền mạch, máy xoay 360°. Số liệu đánh nằm ở `C` đầu tệp `../san-choi/khanh.js`.
 
 | Giây | Người chơi | Phép | Địch |
 |---|---|---|---|
