@@ -10,7 +10,7 @@
 > 5. Không tự chấm điểm. Không xin thêm tệp gốc của mẫu: video là đủ.
 
 ## Người duyệt soi gì
-Chỉ mở `bao-cao.jpg` ở ba lúc đó. Trả về tối đa ba lỗi mỗi lần, mỗi lỗi một câu: khung nào, lớp nào, mẫu có gì mà bản dựng chưa có. Ghi vào nhật ký dưới đây.
+Máy đo chỉ dùng để tìm lỗi, không quyết định đậu hay rớt. Chỉ mở `bao-cao.jpg` ở ba lúc đó. Trả về tối đa ba lỗi mỗi lần, mỗi lỗi một câu: khung nào, lớp nào, mẫu có gì mà bản dựng chưa có. Ghi vào nhật ký dưới đây.
 
 ## Nhật ký các lần giao
 | Mã | Ai làm | Số vòng | Kết quả | Lỗi lặp lại, đã thêm vào HUONG-DAN |
