@@ -14,7 +14,7 @@ function co() { const d = chup ? 1 : Math.min(devicePixelRatio || 1, 1.5, 1920 /
 async function chon(ma) {
   const h = TAT.find(h => h.ma === ma) || (chup ? null : TAT[0]); if (!h) throw Error('chưa có mã này trong danh-sach.js: ' + ma); const l = ++lan; $('b').value = h.bo.ma; veDs(h.bo); $('e').value = h.ma; $('tn').textContent = h.ten; $('tm').textContent = h.so == null ? 'Đang tải…' : h.C.moTa || ''; $('r').disabled = true;
   if (h.so == null) try { h.C = (await import(h.tep)).default; h.so ??= W.them(h.C); } catch (e) { if (chup) throw e; console.error(e); $('tm').textContent = 'Hiệu ứng này đang dựng, chưa chạy được.'; return; }
-  if (l !== lan) return; W.dauLai(); dang = h; W.phong(h.bo.phong || 0, 1); W.datCanh(h.C.canh || null); W.datMau(gocMau && h.C.mau ? h.C : null); $('g').disabled = !h.C.mau; W.bien(); $('tm').textContent = h.C.moTa || ''; $('r').disabled = false; cho = .5; if (!chup) history.replaceState(null, '', '#' + h.ma); return h;
+  if (l !== lan) return; W.dauLai(); dang = h; W.phong(h.bo.phong || 0, 1); W.datMau(null); W.datCanh(h.C.canh || null); W.datMau(gocMau && h.C.mau ? h.C : null); $('g').disabled = !h.C.mau; W.bien(); $('tm').textContent = h.C.moTa || ''; $('r').disabled = false; cho = .5; if (!chup) history.replaceState(null, '', '#' + h.ma); return h;
 }
 const veDs = b => { if ($('e').dataset.b === b.ma) return; $('e').dataset.b = b.ma; $('e').replaceChildren(...b.ds.map(h => new Option(h.ten, h.ma))); };
 $('b').replaceChildren(...BO.filter(b => b.ds.length).map(b => new Option(b.ten, b.ma)));
