@@ -1,0 +1,79 @@
+# Chép một hiệu ứng từ video mẫu
+
+Dành cho agent dựng VFX (6.2 Astra). Làm đúng thứ tự, mỗi bước có cửa dừng. Kết quả phải **đứng cạnh mẫu mà vẫn ổn**, không phải "đẹp theo ý mình".
+
+## Luật
+1. Chép mẫu, không sáng tác. Không thấy lớp đó trong mẫu thì không thêm.
+2. Chỉ viết trong `viec/<mã>/`. Không sửa `bo-chep-mau/`, `ban-mau/`, `vendor/`. Thiếu gì trong khung thì ghi vào `bao-cao/thieu.md`.
+3. Không tự chấm điểm. Trạng thái chỉ là số của máy đo và ảnh ghép.
+4. Khung hình và video mẫu của người khác không được đưa vào kho git, không gửi đi đâu.
+5. Mặt nạ tự vẽ bằng `co.js` hoặc canvas. Không tải ảnh ngoài.
+
+## Tệp
+| Tệp | Việc |
+|---|---|
+| `khung.js` | `tao()` cho sẵn máy quay, sàn, hạt `hat`, tia `tia`, dải `dai`, vòng `vanh`, `veMay`, đèn sàn `den`, `rungMay`, quầng sáng nhiều tầng |
+| `co.js` | nét cọ `net`, nhoè `nhoe`, ghép kênh `ghep`; cọ mẫu `song`, `chem`, `xoay`, `hat`, `tham` |
+| `mau-trong/chieu.js` | bài trống chạy được, chép ra để bắt đầu |
+| `../ban-mau/moc/` | ví dụ hoàn chỉnh, người dùng chấm khoảng 80. Đọc khi cần xem một lớp cụ thể, không cần đọc hết |
+| `may-chu.mjs` | `mau` phân tích mẫu, `do` đo so mẫu, `xem` mở xem. Chạy không đối số để xem cú pháp |
+
+## Bước 1. Đọc mẫu, chưa viết code
+Chạy `node may-chu.mjs mau --mau <khung mẫu> --ra viec/<mã>/bao-cao`. Mở `phan-tich-mau.jpg`, rồi tự xem thêm khung ở quanh mỗi chỗ hình đổi mạnh.
+
+Viết `viec/<mã>/LOP.md`:
+- Một câu: ai làm gì, năng lượng đi từ đâu tới đâu.
+- Bảng lớp, từ sau ra trước: tên, hình (tả như chỉ cho người vẽ), khung hiện, khung mạnh nhất, khung tan, cách tan, màu thân/sáng/tối, dựng bằng gì.
+- 6 đến 8 **mốc**: khung mạnh nhất của từng nhịp, và ít nhất hai mốc lúc tan.
+
+**Cửa 1:** mọi khoảng trong mẫu đều có lớp giải thích được. Thường một hiệu ứng có 8 đến 15 lớp. Ít hơn 6 là đang nhìn sót.
+
+## Bước 2. Dò máy quay
+Chép `mau-trong/` ra `viec/<mã>/`. Sửa `MAY`.
+- Chân trời hoặc điểm tụ của vạch gạch cho góc chúc: `chuc = -atan((0.5 - y_chântrời) * 2 * tan(fov/2))`, y tính từ trên, 0..1.
+- Người cao khoảng 1,75 đơn vị cho khoảng cách. Điểm chân và điểm cuối đường ra chiêu cho `goc` và `huong`.
+- Dựng tạm hộp xám ở chỗ người đứng, chỗ trúng và bán kính lớn nhất.
+
+**Cửa 2:** hộp trùng mẫu trong khoảng 3% bề ngang ở hai mốc đầu và cuối. Máy quay sai thì mọi lớp sau đều sai theo.
+
+## Bước 3. Khối thô đúng nhịp
+Mỗi lớp là một hình đơn giản, đúng chỗ, đúng cỡ, đúng khung hiện và tan, màu phẳng. Chạy `do` ở mọi mốc.
+
+**Cửa 3:** không còn dòng "lệch nhịp". `vùng sáng` và `vị trí` đạt ở ít nhất nửa số mốc.
+
+## Bước 4. Làm từng lớp cho giống
+Làm lớp **chiếm nhiều diện tích nhất ở mốc mạnh nhất** trước. Mỗi lớp cần đủ:
+1. Mặt nạ có hình riêng: R hình sắc, G bản nhoè, B độ sống từng nét. Đầu nét nhọn, bề rộng thay đổi.
+2. Tan bằng ăn mòn, không mờ đều: `k = a.r * smoothstep(e-.05, e+.03, a.g*.7 + fb(uv*tỉ_lệ)*.4)`, tăng `e` theo thời gian.
+3. Ba bậc màu tối, thân, sáng. Bậc sáng chỉ ở phần nhỏ.
+4. Chuyển động riêng: quay, trôi, giãn; không chỉ phóng to.
+
+Sau mỗi lần sửa chạy `do` cho mốc liên quan, **mở `bao-cao.jpg` ra xem**, sửa dòng lỗi đứng đầu. Mỗi lần chỉ sửa một nguyên nhân. Bản sau kém hơn thì quay lại.
+
+**Cửa 4:** mọi mốc đạt ngưỡng, 0 lỗi shader.
+
+## Bước 5. Soi bằng mắt, vì máy đo không thấy hình
+Máy đo mù với hình vẽ: nó không phân biệt được móc cong với gai thẳng. Trả lời từng câu bằng cách nhìn ảnh ghép, ghi vào `bao-cao/soi.md`, kèm khung hình làm chứng:
+- Che tên đi, viền ngoài của từng lớp có cùng kiểu với mẫu không (móc, răng, lưỡi, giọt)?
+- Có đường thẳng, vòng tròn hoàn hảo, bản sao giống hệt nhau nào mà mẫu không có?
+- Bên trong vùng chói còn thấy lớp chồng lớp không, hay một mảng trắng?
+- Lúc tan có rách thành mảnh, hay chỉ mờ đi?
+- Quay máy sang bên (kéo chuột trong `xem.html`), có lớp nào lộ là tấm phẳng?
+
+Mỗi câu "không ổn" thì quay lại bước 4. Hết thì nộp.
+
+## Nộp
+`viec/<mã>/`: `chieu.js`, `LOP.md`, `bao-cao/` gồm `bao-cao.json`, `bao-cao.jpg`, `soi.md`. Viết 5 dòng: số vòng đã sửa, mốc nào còn yếu nhất, vì sao.
+
+## Lỗi hay gặp
+| Thấy | Nguyên nhân | Sửa |
+|---|---|---|
+| Trông như nhựa | khối trơn, một màu, viền nhẵn | mặt nạ cọ, ba bậc màu, mép ăn mòn |
+| Tâm nổ là quả cầu trắng | nhiều lớp cộng chồng nhau | tăng `a` tới .6–.9, hạ màu dưới 1.3, chừa khe tối giữa các tia |
+| Vòng gió như dây thép | dải quá mảnh, hai mép cùng sắc | dải rộng hình lưỡi liềm, một mép sắc, một mép tan |
+| Tường, cánh như hàng rào | gai thẳng, đều nhau | móc cong, cỡ ngẫu nhiên, khoét lỗ bầu dục, bo mép bằng nhoè rồi cắt ngưỡng |
+| Cỏ, lông như bàn chải | mọc đều một hàng | gom thành bụi, giữa cao, hai bên cong ra, chừa khoảng trống |
+| Lớp phẳng dưới chân | chỉ có đĩa trên sàn | thêm dải dựng cao dần về đuôi |
+| Vệt gấp khúc | mặt nạ co về 0 ở một đầu | giữ bề rộng tối thiểu, tắt bằng `mo` |
+| Sáng quá mà vẫn đục | quầng rộng mạnh hơn lõi | hạ `quang`, tăng tương phản lõi |
+| Đúng lúc nổ, sai lúc sau | mốc chỉ đặt ở đỉnh | thêm hai mốc lúc tan |
