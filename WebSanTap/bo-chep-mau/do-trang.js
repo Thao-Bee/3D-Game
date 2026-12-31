@@ -16,6 +16,13 @@ async function chiMau() {
   const y0 = c.height - 10, mx = Math.max(...E); g.strokeStyle = '#ffd36b'; g.beginPath(); E.forEach((e, i) => g.lineTo(i / E.length * c.width, y0 - e / mx * 140)); g.stroke();
   return { loai: 'mau', soKhung: E.length * 2, mocDoiManh: moc, khungNenXem: xem, bangMau: mau, chu: `Mẫu: ${E.length * 2} khung\nChỗ hình đổi mạnh (thường là lúc một lớp hiện hoặc nổ):\n${moc.map(m => `  khung ${m.khung} (${f2(m.giay)} s), đổi ${m.doi}, lượng sáng ${m.sang}`).join('\n')}\nBảng màu vùng sáng, nhiều trước ít sau:\n${mau.map(m => `  khung ${m.khung}: ${m.mau.map(x => x.ma + ' ' + Math.round(x.phan * 100) + '%').join('  ')}`).join('\n')}` };
 }
+const GOC = [['sau lưng', 0, 0], ['chéo sau', .8, 0], ['bên phải', PI2(1), 0], ['trước mặt', PI2(2), 0], ['bên trái', PI2(3), 0], ['trên xuống', 0, 1.25]]; function PI2(n) { return n * Math.PI / 2; }
+async function mo(them) { const F = $('f'); F.src = `xem.html?bai=${bai}&chup${them}`; await new Promise((ok, ko) => { const h = setInterval(() => { if (F.contentWindow.san) { clearInterval(h); ok(); } }, 200); setTimeout(() => ko(Error('Bản dựng không mở được trong 60 giây: xem lỗi trong console')), 60000); }); return F.contentWindow; }
+async function moiGoc() {
+  const w = await mo('&goc=choi'), cv = w.document.getElementById('c'), L = q.get('luc').split(',').map(Number), c = $('c'), g = c.getContext('2d'), CW = 480, CV = 270, O = []; c.width = CW * GOC.length; c.height = CV * L.length;
+  L.forEach((t, j) => { const S = GOC.map(([ten, a, b], i) => { Object.assign(w.CH.yaw, { a, b, r: 1 }); w.khung(t); const d = D.doc(cv); g.drawImage(cv, i * CW, j * CV, CW, CV); g.fillStyle = '#fff'; g.font = '16px sans-serif'; g.fillText(`${f2(t)} s · ${ten}`, i * CW + 8, j * CV + 20); return d.tong; }), m = Math.max(...S), y = S.map((v, i) => [v / m, GOC[i][0]]).filter(([v]) => m > 600 && v < .2); O.push({ luc: t, sang: S.map(Math.round), yeu: y.map(x => x[1]) }); });
+  return { loai: 'goc', bai, loiShader: w.loi, luc: O, chu: `${bai}, bản vào game, ${GOC.length} góc\nLỗi shader: ${w.loi.length ? w.loi.join('\n') : 'không'}\n${O.map(o => `${f2(o.luc)} s  sáng ${o.sang.join(' / ')}${o.yeu.length ? '  ← gần như mất ở góc: ' + o.yeu.join(', ') + ' (thường là tấm phẳng nhìn nghiêng)' : ''}`).join('\n')}\nMở moi-goc.jpg soi từng góc: máy không thấy được hình vỡ.` };
+}
 async function so() {
   const F = $('f'); F.src = `xem.html?bai=${bai}&chup`; await new Promise((ok, ko) => { const h = setInterval(() => { if (F.contentWindow.san) { clearInterval(h); ok(); } }, 200); setTimeout(() => ko(Error('Bản dựng không mở được trong 60 giây: xem lỗi trong console')), 60000); });
   const w = F.contentWindow, cv = w.document.getElementById('c'), dung = i => { w.khung(i / fps); return cv; }, moc = q.get('moc').split(',').map(Number), O = [], CH = 640, CV = 360, c = $('c'), g = c.getContext('2d'); c.width = CH * 3; c.height = CV * moc.length;
@@ -34,6 +41,6 @@ async function so() {
   const dat = O.filter(o => o.dat).length, dong = O.map(o => `khung ${o.khung} (${f2(o.khung / fps)} s) ${o.dat ? 'ĐẠT NGƯỠNG' : 'CÒN LỆCH'}  ${o.diem ? Object.entries(o.diem).map(([n, v]) => `${TEN[n]} ${f2(v)}${v < NG[n] ? '*' : ''}`).join('  ') : ''}\n${o.loi.map(x => '   - ' + x).join('\n')}`);
   return { loai: 'so', bai, soMocDat: dat, soMoc: O.length, loiShader: w.loi, moc: O, chu: `${bai}: ${dat}/${O.length} mốc đạt ngưỡng (dấu * là dưới ngưỡng)\nLỗi shader: ${w.loi.length ? w.loi.join('\n') : 'không'}\n${dong.join('\n')}` };
 }
-let KQ; try { KQ = q.get('chi') === 'mau' ? await chiMau() : await so(); } catch (e) { KQ = { loai: 'loi', chu: 'HỎNG: ' + e.message }; }
+let KQ; try { KQ = q.get('chi') === 'mau' ? await chiMau() : q.get('chi') === 'goc' ? await moiGoc() : await so(); } catch (e) { KQ = { loai: 'loi', chu: 'HỎNG: ' + e.message }; }
 $('k').textContent = KQ.chu; window.KQ = KQ;
 if (q.has('gui')) await fetch('/ghi', { method: 'POST', body: JSON.stringify({ ...KQ, anh: KQ.loai === 'loi' ? null : $('c').toDataURL('image/jpeg', .9) }) });

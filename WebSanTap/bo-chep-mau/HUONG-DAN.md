@@ -1,6 +1,6 @@
 # Chép một hiệu ứng từ video mẫu
 
-Dành cho agent dựng VFX (6.2 Astra). Làm đúng thứ tự, mỗi bước có cửa dừng. Kết quả phải **đứng cạnh mẫu mà vẫn ổn**, không phải "đẹp theo ý mình".
+Dành cho agent dựng VFX (6.2 Astra). Làm đúng thứ tự, mỗi bước có cửa dừng. Bước 1–5 là học từ mẫu; **chỉ bản qua bước 6 mới vào game được**. Kết quả phải **đứng cạnh mẫu mà vẫn ổn**, không phải "đẹp theo ý mình".
 
 ## Luật
 1. Chép mẫu, không sáng tác. Không thấy lớp đó trong mẫu thì không thêm.
@@ -18,7 +18,8 @@ Dành cho agent dựng VFX (6.2 Astra). Làm đúng thứ tự, mỗi bước c�
 | `co.js` | nét cọ `net`, nhoè `nhoe`, ghép kênh `ghep`; cọ sẵn: `khoi` khói cuộn hai tông, `saoGai` sao nổ nhiều gai, `chum` chùm tia răng cưa, `set` tia sét, `chem` dải chém, `song` tường chất lỏng, `hat` vệt cọ hất, `xoay` xoáy sàn, `tham` thảm lá. Cọ nào chưa đúng kiểu của mẫu thì chép ra `chieu.js` rồi sửa |
 | `mau-trong/chieu.js` | bài trống chạy được, chép ra để bắt đầu |
 | `../ban-mau/moc/` | ví dụ hoàn chỉnh, người dùng chấm khoảng 80. Đọc khi cần xem một lớp cụ thể, không cần đọc hết |
-| `may-chu.mjs` | `mau` phân tích mẫu, `do` đo so mẫu, `xem` mở xem. Chạy không đối số để xem cú pháp |
+| `choi.js` | bước 6: máy xoay 360° quanh người chơi, địch phản ứng, đổi giờ chép sang giờ chơi. Ví dụ: `../ban-mau/moc/choi.js` |
+| `may-chu.mjs` | `mau` phân tích mẫu, `do` đo so mẫu, `goc` chụp 6 góc của bản vào game, `xem` mở xem. Chạy không đối số để xem cú pháp |
 
 ## Bước 1. Đọc mẫu, chưa viết code
 Chạy `node may-chu.mjs mau --mau <khung mẫu> --ra viec/<mã>/bao-cao`. Mở `phan-tich-mau.jpg`, rồi tự xem thêm khung ở quanh mỗi chỗ hình đổi mạnh.
@@ -65,8 +66,31 @@ Máy đo mù với hình vẽ: nó không phân biệt được móc cong với 
 
 Mỗi câu "không ổn" thì quay lại bước 4. Hết thì nộp.
 
+## Bước 6. Đưa vào game: đẹp từ mọi góc 360°
+Mẫu quay ở một góc cố định. Trong game người chơi xoay máy tuỳ ý và bấm là phải ra chiêu. Viết `viec/<mã>/choi.js`, giữ nguyên bản chép để so. Mở bằng `xem.html?bai=viec/<mã>&goc=choi`.
+
+**Diễn liền một cú, không cắt cảnh**
+- Bảng `nhip` đổi giờ chép sang giờ chơi. Từ lúc bấm tới lúc trúng khoảng 0,3–0,9 giây; người chơi điều khiển lại sau lúc trúng khoảng 0,5 giây; phần tan chạy tiếp dưới nền.
+- Bốn việc phải đọc được theo thứ tự: người chơi làm động tác gì, cái gì hiện ra ở đâu so với người, nó đi tới địch thế nào, địch bị gì. Mẫu thiếu việc nào thì tự thêm, ghi rõ trong `LOP.md`.
+- Có đường nối từ người tới địch (vệt lao, tia, sóng) nhìn được từ mọi góc.
+- Mỗi địch một phản ứng: ngã, lùi, bị giữ. Lúc trúng khựng hình 0,04–0,08 giây.
+
+**Sửa lớp chỉ đẹp ở góc mẫu** (rẽ nhánh bằng `ba3d` trong `dung`)
+| Lớp | Làm |
+|---|---|
+| gai, tia nằm trong một mặt phẳng | toả theo mặt cầu |
+| cỏ, lông, mảnh xếp theo một hướng | hướng ngẫu nhiên quanh trục, rải cả bề rộng |
+| khói, lõi nổ, sao | tấm quay mặt về máy, nhiều tấm ở các độ sâu khác nhau |
+| tường, cánh, dải | lưới cong thật, dày hai lớp |
+| pháp trận đứng | nhìn ngang thành đường mảnh là đúng, nhưng lúc đó phải có lớp khác giữ hình |
+| vật chắn giữa máy và người | dời ra trước người, hoặc tắt khi máy tới gần |
+
+**Độ chói:** hạ lõi nổ khoảng 40% cỡ. Người chơi phải luôn thấy mình và địch, trừ tối đa 0,1 giây lúc nổ.
+
+**Cửa 6:** chạy `goc` ở 6 thời điểm. Trong `moi-goc.jpg`, từng ô phải trả lời được: người chơi ở đâu, địch ở đâu, chiêu đang làm gì. Không ô nào có tấm phẳng, vạch cắt thẳng, hoặc vật che kín màn.
+
 ## Nộp
-`viec/<mã>/`: `chieu.js`, `LOP.md`, `bao-cao/` gồm `bao-cao.json`, `bao-cao.jpg`, `soi.md`. Viết 5 dòng: số vòng đã sửa, mốc nào còn yếu nhất, vì sao.
+`viec/<mã>/`: `chieu.js`, `LOP.md`, `bao-cao/` gồm `bao-cao.json`, `bao-cao.jpg`, `soi.md`, `moi-goc.jpg`; và `choi.js`. Viết 5 dòng: số vòng đã sửa, mốc nào còn yếu nhất, vì sao.
 
 ## Lỗi hay gặp
 | Thấy | Nguyên nhân | Sửa |

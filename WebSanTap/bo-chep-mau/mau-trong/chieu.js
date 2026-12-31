@@ -7,7 +7,8 @@ export const MAY = { fov: 60, viTri: [0, 6, 0], chuc: -17.455, goc: [-3.95, 0, -
 // Mỗi màu ghi 3 bậc lấy từ bảng màu của mẫu (do.html?chi=mau): thân, sáng, tối. Thân nên giữ một kênh dưới .5 để không cháy trắng.
 const MAU = { than: V(1.1, .62, .12), sang: V(1.3, 1.05, .6), toi: V(.55, .12, .03) };
 
-export function dung({ renderer }) {
+// ba3d = true là bản vào game: lớp nào chỉ đẹp ở góc mẫu thì rẽ nhánh ở đây (xem bước 6 trong HUONG-DAN).
+export function dung({ renderer, ba3d = false }) {
   const K = tao({ renderer, may: MAY }), { luoi, hat, tia, vanh, den, rungMay } = K, r = CO.rng(7), R = (a, b) => a + (b - a) * r();
   // Dải chém quanh thân: R hình sắc, G nhoè để ăn mòn, B độ sống từng nét. e tăng thì tan dần theo từng nét.
   const vong = luoi(vanh(TAU * .8, .8), vl('vec4 a=texture2D(m,vUv);float n=fb(vUv*vec2(9.,3.));float k=a.r*smoothstep(e-.05,e+.03,a.b*.7+n*.4);vec3 c=mix(toi,mau,smoothstep(.1,.5,a.g));c=mix(c,sang,smoothstep(.6,1.,a.g));o=vec4(c*k*mo,k*mo*.8);', { m: U(CO.chem(21)), e: U(0), mo: U(0), mau: U(MAU.than), sang: U(MAU.sang), toi: U(MAU.toi) }));
