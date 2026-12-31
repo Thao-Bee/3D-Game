@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>So với mẫu</title>
+<!-- Đặt khung hình mẫu (chỉ nằm trên máy, không có trong kho) cạnh bản dựng, cùng một thời điểm. ?mau=<tiền tố ảnh>&n=<số khung> -->
+<style>*{box-sizing:border-box}body{margin:0;background:#111;color:#eee;font:14px system-ui;overflow:hidden}#v{position:relative;height:calc(100vh - 64px)}.k{position:absolute;aspect-ratio:16/9;overflow:hidden}.k>*{width:100%;height:100%;border:0;display:block}.k b{position:absolute;left:8px;top:6px;width:auto;height:auto;font-weight:500;background:#000a;padding:2px 8px;border-radius:4px}#d{height:64px;display:flex;gap:10px;align-items:center;padding:0 14px}button,select{height:40px;padding:0 14px;background:#222;color:#eee;border:1px solid #555;border-radius:8px;font:inherit}input{flex:1}</style>
+<div id="v"><div class="k" id="a"><img id="i" alt="mẫu"><b>Mẫu</b></div><div class="k" id="b"><iframe id="f" src="moc/index.html?chup"></iframe><b>Bản dựng</b></div></div>
+<div id="d"><button id="p">Dừng</button><select id="c"><option value="canh">Cạnh nhau</option><option value="chong">Chồng 50%</option><option value="gat">Gạt đôi</option></select><select id="s"><option value="1">1×</option><option value=".5">0,5×</option><option value=".2">0,2×</option></select><input id="t" type="range" min="0" step="1" value="0"><span id="g"></span></div>
+<script type="module">
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search),m=q.get('mau')||'http://127.0.0.1:8124/b1/f_',N=+q.get('n')||430,A=[];$('t').max=N-1;let k=0,chay=true,san=false,c=0;
+for(let i=0;i<N;i++){const o=new Image;o.src=m+String(i).padStart(4,'0')+'.jpg';A.push(o)}
+addEventListener('message',e=>{if(e.data==='san')san=true});
+function xep(){const w=innerWidth,h=innerHeight-64,x=$('c').value,z=x==='canh'?Math.min(w/2,h*16/9):Math.min(w,h*16/9),y=(h-z*9/16)/2;for(const[e,l]of[[$('a'),x==='canh'?w/2-z:(w-z)/2],[$('b'),x==='canh'?w/2:(w-z)/2]])Object.assign(e.style,{width:z+'px',left:l+'px',top:y+'px',opacity:1,clipPath:'none'});if(x==='chong')$('b').style.opacity=.5;if(x==='gat')$('b').style.clipPath='inset(0 0 0 50%)'}xep();onresize=$('c').onchange=xep;
+$('p').onclick=()=>{chay=!chay;$('p').textContent=chay?'Dừng':'Chạy'};$('t').oninput=()=>{k=+$('t').value;if(chay)$('p').click()};
+requestAnimationFrame(function f(n){const d=Math.min(.1,(n-c)/1000||0);c=n;if(chay&&san)k=(k+d*60*+$('s').value)%N;const j=k|0;if(A[j].complete)$('i').src=A[j].src;$('f').contentWindow.postMessage({t:j/60},'*');$('t').value=j;$('g').textContent=(j/60).toFixed(2)+' s';requestAnimationFrame(f)});
+</script></html>
