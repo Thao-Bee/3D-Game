@@ -16,11 +16,11 @@ async function chon(ma) {
   if (h.so == null) try { h.C = (await import(h.tep)).default; h.so ??= W.them(h.C); } catch (e) { if (chup) throw e; console.error(e); $('tm').textContent = 'Hiệu ứng này đang dựng, chưa chạy được.'; return; }
   if (l !== lan) return; W.dauLai(); dang = h; W.phong(h.bo.phong || 0, 1); W.datMau(null); W.datCanh(h.C.canh || null); W.datMau(gocMau && h.C.mau ? h.C : null); $('g').disabled = !h.C.mau; W.bien(); $('tm').textContent = h.C.moTa || ''; $('r').disabled = false; cho = .5; if (!chup) history.replaceState(null, '', '#' + h.ma); return h;
 }
-const veDs = b => { if ($('e').dataset.b === b.ma) return; $('e').dataset.b = b.ma; $('e').replaceChildren(...b.ds.map(h => new Option(h.ten, h.ma))); };
+const veDs = b => { if ($('e').dataset.b === b.ma) return; $('e').dataset.b = b.ma; $('e').replaceChildren(...b.ds.map(h => Object.assign(new Option(h.ten + (h.chua ? ' (đang dựng)' : ''), h.ma), { disabled: !!h.chua }))); };
 $('b').replaceChildren(...BO.filter(b => b.ds.length).map(b => new Option(b.ten, b.ma)));
-const raChieu = () => dang && W.raChieu(dang.so), nhan = (n, v) => $(n).setAttribute('aria-pressed', v), doi = k => { const i = TAT.indexOf(dang); chon(TAT[(i + k + TAT.length) % TAT.length].ma); };
+const raChieu = () => dang && W.raChieu(dang.so), nhan = (n, v) => $(n).setAttribute('aria-pressed', v), doi = k => { const X = TAT.filter(h => !h.chua), i = X.indexOf(dang); chon(X[(i + k + X.length) % X.length].ma); };
 const datGoc = v => { gocMau = v; nhan('g', v); if (dang) { W.dauLai(); W.datMau(v && dang.C.mau ? dang.C : null); } };
-$('b').onchange = e => chon(BO.find(b => b.ma === e.target.value).ds[0].ma); $('e').onchange = e => chon(e.target.value); $('r').onclick = raChieu; $('l').onclick = () => { lap = !lap; nhan('l', lap); }; $('g').onclick = () => datGoc(!gocMau); $('p').onclick = () => { dung = !dung; nhan('p', dung); };
+$('b').onchange = e => chon(BO.find(b => b.ma === e.target.value).ds.find(h => !h.chua).ma); $('e').onchange = e => chon(e.target.value); $('r').onclick = raChieu; $('l').onclick = () => { lap = !lap; nhan('l', lap); }; $('g').onclick = () => datGoc(!gocMau); $('p').onclick = () => { dung = !dung; nhan('p', dung); };
 document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { toc = +b.dataset.v; document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
 addEventListener('keydown', e => { if (e.target.tagName === 'SELECT') return; const c = e.code; if (c === 'Space') { e.preventDefault(); if (!e.repeat) raChieu(); } else if (c === 'KeyQ' || c === 'KeyE') { if (!e.repeat) doi(c === 'KeyE' ? 1 : -1); } else if (c === 'KeyP') $('p').click(); else if (c === 'BracketRight' || c === 'BracketLeft') { if (!dung) $('p').click(); buoc(c === 'BracketRight' ? 1 : -1); } else phim.add(c); if (c.startsWith('Arrow')) e.preventDefault(); });
 /** Tiến hoặc lùi một khung 1/30 giây. Lùi bằng cách diễn lại từ đầu. */
