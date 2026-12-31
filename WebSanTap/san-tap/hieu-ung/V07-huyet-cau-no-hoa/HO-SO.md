@@ -14,23 +14,26 @@ Dò lưới ca-rô từng khung rồi khớp máy: điểm tương quan phần l
 |---|---|---|---|
 | Bóng gai | vệt "nứt đen" trên sàn thật ra là bóng của gai | gần đen | chiếu lưới gai xuống sàn |
 | Vũng gốc | gai chọc thủng sàn, máu loang | đen, tia đỏ, viền đỏ | shader trên tấm nằm |
-| Khói mực | hơi máu sau lưng thần | đỏ thẫm tới đen | 5 tấm quay về máy, nhiễu theo góc |
-| Chùm sáng, khung vuông | ấn chú xoay, nét đứt | cam đỏ, lõi kem | đoạn thẳng quay về máy |
+| Khói mực | hơi máu sau lưng thần | đỏ thẫm tới đen | một tấm lớn sau lưng thần: chùm đỏ thẫm xen khe đen, khói đen kéo dài |
+| Chùm sáng, khung vuông | ấn chú xoay, nét đứt | đỏ, lõi cam mảnh | đoạn thẳng quay về máy |
 | Chớp nổ | vỏ vỡ | trắng kem, rìa đỏ | sao nhiều tia |
-| Thần và cánh | người cao 1,75 m, sải cánh khoảng 10 m, 19 lông mỗi bên | đen, gân đỏ | lưới lông có sống, cong ra sau |
+| Thần và cánh | người cao 1,75 m, sải cánh khoảng 10 m, 23 mảnh mỗi bên: lông đen, mảng cam hình mắt, xương cánh | đen, gân đỏ | lưới lông có sống, cong ra sau |
 | Gai | ba dải thép xoắn chừa lỗ, nhập thành lưỡi dao | đỏ thẫm, mặt trong hồng cam, ngọn đen | lưới tiết diện thoi, sáng theo mặt |
 | Dải lửa | dung nham chạy từ gốc lên ngọn | kem, cam, đỏ | 5 dải xoắn mỗi gai |
 | Cầu | vỏ máu, sọc chạy, mép dợn | đen đỏ tới vàng kem | cầu 7 bậc, nhiễu 3 chiều |
 | Mảng rách | mảnh vỏ cầu bay lên, ăn mòn, hiện lại | kem, rìa đỏ | miếng cong, mép theo nhiễu |
-| Vòng chém | 7 cung quay 13 rad/giây | kem, đỏ | dải cong trên mặt nón |
+| Vòng chém | 10 lưỡi, góc và bán kính đo từng khung (bảng CHEM) | kem, đỏ | dải cong luôn quay bề rộng về máy, có nhánh phụ |
 | Quầng đỏ | quầng của mẫu đỏ thuần dù lõi vàng | đỏ | vẽ lại chiêu cỡ nhỏ, nhoè ba bậc, cộng màu đỏ |
 
 ## Nhật ký
-v1 khối thô đúng nhịp, máy quay khớp · v2 màu, quầng đỏ riêng · v3 cánh hiện đúng thứ tự, tia thẳng · v4 chớp nằm sau cánh, dải lửa thưa xoắn · v5 sân sáng ở bản chơi, tan đen nứt đỏ · v6 vỏ cầu cuốn từng dải, tia chơi ngắn và tắt dần.
+v1 khối thô đúng nhịp, máy quay khớp · v2 màu, quầng đỏ riêng · v3 cánh hiện đúng thứ tự, tia thẳng · v4 chớp nằm sau cánh, dải lửa thưa xoắn · v5 sân sáng ở bản chơi, tan đen nứt đỏ · v6 vỏ cầu cuốn từng dải, tia chơi ngắn và tắt dần. · v7 (đợt 2) xem dưới.
+
+## Đợt 2 (v7)
+Vòng chém: trải khung mẫu xuống mặt ngang cao 1,0 m và 3,3 m bằng máy quay đã khớp, đọc góc và bán kính từng lưỡi mỗi khung rồi ghi thành bảng CHEM. Người lúc đầu cúi, cầm thương lưỡi đỏ, đứng thẳng rồi bay lên. Lõi sao có bốn lớp cánh khói mép đen, gân nóng. Vỏ cầu lúc cuốn tối hơn, hở ở giữa, méo lâu hơn; cầu nguội tối bớt cho khớp mẫu. Cánh vẽ lại theo khung lớn. Khung vuông đỏ lõi cam. Gai dày hơn, thêm một dải, mạch dung nham chạy dọc, mép khuyết; 16 mảng nhỏ rải quanh gai. Mảng rách có khe ngang. Ba tia vàng nhạt, tia phải hạ đúng hướng. Sàn, sương góc mẫu tối bớt. Bản chơi: chớp nổ thu theo khoảng cách tới máy.
 
 ## Số đo
-`deu` 199 khung (đo trước chỉnh cuối; chỉnh cuối chỉ đụng tia ở bản chơi): giống 0.130, hình 0.522, màu 0.821, sáng 0.757, nét 0.536. SSIM thấp vì sọc, mảng, dải lửa là ngẫu nhiên và nền tối bị loại. Tệ nhất ở đoạn vòng chém (t = 0 đến 0.4).
-Giờ vẽ 1280×720: khoảng 17 đến 18 ms lúc có hoa, 13 ms khi chiêu đã hết, tức thêm chừng 4 đến 5 ms (máy đang có việc khác).
+`deu` 199 khung, v6 rồi v7: giống 0.130 / 0.160, hình 0.522 / 0.576, màu 0.821 / 0.829, sáng 0.757 / 0.816, nét 0.536 / 0.576. Đoạn vòng chém (0 đến 0.44): giống 0.102 / 0.356, hình 0.299 / 0.697. Đoạn cầu (1.5 đến 3.9) và đoá hoa (4.6 trở đi) gần như không đổi vì sọc, mảng, dải lửa là ngẫu nhiên.
+Giờ thêm mỗi khung 1280×720, góc mẫu, so xen kẽ với lúc hết chiêu: 1 đến 2 ms trước khi nổ, 4,4 đến 5,9 ms khi có hoa ở lượt máy rảnh nhất; lúc máy bận việc khác, cùng đoạn này đo 12 đến 15 ms, góc chơi 5 đến 9 ms. Chưa chắc dưới 6 ms, cần đo lại lúc máy rảnh.
 
 ## Còn khác mẫu
-Vòng chém thưa và mảnh hơn, sai chỗ vài khung · lõi sao thiếu cánh khói đen có viền nóng · đoá giữa: cánh ít tầng lông và hoa văn, khói đen toả ngắn hơn, khung vuông vàng hơn · mảng rách tròn hơn.
+Chớp nổ (4.2 đến 4.5): tia của mẫu mềm và đều hơn, cánh đen của mẫu nổi rõ hơn trên nền sáng · dải lửa quanh gai của mẫu gãy như tia chớp, bản dựng là vệt trơn hơn · mảng bay lên của mẫu to và dựng đứng hơn, bản dựng dẹt · ba tia vẫn hơi xám ở mép khung do tối viền chung.
