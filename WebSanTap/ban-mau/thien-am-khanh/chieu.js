@@ -239,7 +239,7 @@ export function dung({ renderer }) {
   function datDen(i, x, y, z, m, k, b) { den[i].p.set(x, y, z); den[i].m.copy(m).multiplyScalar(k); dB.value[i] = b; }
 
   // ================= Cập nhật theo thời gian =================
-  const rung = V(), hau = { mo: 0, tam: new T.Vector2(.5, .5), sac: 0 }; let trongMau = true;
+  const rung = V(), hq = { quang: U(.42), nguong: U(.62), vien: U(.5), sangMax: U(1) }, hau = { mo: 0, tam: new T.Vector2(.5, .5), sac: 0 }; let trongMau = true;
   function capNhat(t) {
     K = khungMau(t); const { canh, f } = K; nv = nh = 0; for (const L of lopBong) L.n = 0; for (const d of den) d.m.set(0, 0, 0); rung.set(0, 0, 0);
     const c1 = canh === 0, c5 = canh === 4, tren = canh > 0 && canh < 4;
@@ -319,9 +319,9 @@ export function dung({ renderer }) {
   const pm = (fs, u) => new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: u, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'varying vec2 v;' + fs });
   const RT = (w, h, o = {}) => new T.WebGLRenderTarget(w, h, { type: T.HalfFloatType, depthBuffer: false, ...o }), TANG = 6; let goc, toa, X = [], Y = [];
   const mToa = pm('uniform sampler2D m;uniform float k,s;uniform vec2 c;void main(){vec2 d=(v-c)*k;float j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))/16.;vec3 a=vec3(0.);for(int i=0;i<16;i++){float q=float(i)/16.+j;vec2 u=v-d*q;a+=min(vec3(texture2D(m,u-(v-c)*s).r,texture2D(m,u).g,texture2D(m,u+(v-c)*s).b),6.);}gl_FragColor=vec4(a/16.,1.);}', { m: U(null), k: U(0), s: U(0), c: U(hau.tam) });
-  const mLoc = pm('uniform sampler2D m;uniform vec2 p;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)c+=min(texture2D(m,v+p*(vec2(i&1,i>>1)-.5)).rgb,4.);c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.62,1.4,l),1.);}', { m: U(null), p: U(new T.Vector2()) });
+  const mLoc = pm('uniform sampler2D m;uniform vec2 p;uniform float ng;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++)c+=min(texture2D(m,v+p*(vec2(i&1,i>>1)-.5)).rgb,4.);c*=.25;float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(ng,ng+.78,l),1.);}', { ng: hq.nguong, m: U(null), p: U(new T.Vector2()) });
   const mMo = pm('uniform sampler2D m;uniform vec2 p;void main(){vec3 c=texture2D(m,v).rgb*.2;float w[4];w[0]=.176;w[1]=.121;w[2]=.065;w[3]=.038;for(int i=0;i<4;i++){float d=float(i)*1.6+1.2;c+=(texture2D(m,v+p*d).rgb+texture2D(m,v-p*d).rgb)*w[i];}gl_FragColor=vec4(c,1.);}', { m: U(null), p: U(new T.Vector2()) });
-  const mKet = pm(`uniform sampler2D m,${Array.from({ length: TANG }, (_, i) => 'b' + i)};void main(){vec3 c=texture2D(m,v).rgb;vec3 b=texture2D(b0,v).rgb*.24+texture2D(b1,v).rgb*.26+texture2D(b2,v).rgb*.24+texture2D(b3,v).rgb*.20+texture2D(b4,v).rgb*.13+texture2D(b5,v).rgb*.06;c+=b*.42;float l=max(c.r,max(c.g,c.b));vec3 e=.55+.45*(1.-exp(-(c-.55)/.62));c=mix(c,e,step(.55,c));c=mix(c,vec3(1.),smoothstep(1.6,4.5,l)*.55);vec2 q=(v-.5)*vec2(1.05,1.);c*=1.-smoothstep(.12,.62,dot(q,q))*.5;c=pow(max(c,0.),vec3(1.0));gl_FragColor=vec4(min(c,1.),1.);}`, { m: U(null), ...Object.fromEntries(Array.from({ length: TANG }, (_, i) => ['b' + i, U(null)])) });
+  const mKet = pm(`uniform sampler2D m,${Array.from({ length: TANG }, (_, i) => 'b' + i)};uniform float quang,vien;void main(){vec3 c=texture2D(m,v).rgb;vec3 b=texture2D(b0,v).rgb*.24+texture2D(b1,v).rgb*.26+texture2D(b2,v).rgb*.24+texture2D(b3,v).rgb*.20+texture2D(b4,v).rgb*.13+texture2D(b5,v).rgb*.06;c+=b*quang;float l=max(c.r,max(c.g,c.b));vec3 e=.55+.45*(1.-exp(-(c-.55)/.62));c=mix(c,e,step(.55,c));c=mix(c,vec3(1.),smoothstep(1.6,4.5,l)*.55);vec2 q=(v-.5)*vec2(1.05,1.);c*=1.-smoothstep(.12,.62,dot(q,q))*vien;c=pow(max(c,0.),vec3(1.0));gl_FragColor=vec4(min(c,1.),1.);}`, { quang: hq.quang, vien: hq.vien, m: U(null), ...Object.fromEntries(Array.from({ length: TANG }, (_, i) => ['b' + i, U(null)])) });
   const ve = (m, rt) => { phu.material = m; renderer.setRenderTarget(rt); renderer.render(canhPhu, mayPhu); };
   function co(w, h) {
     goc?.dispose(); toa?.dispose(); [...X, ...Y].forEach(q => q.dispose()); goc = RT(w, h, { depthBuffer: true, samples: 4 }); toa = RT(w, h); X = []; Y = [];
@@ -340,7 +340,7 @@ export function dung({ renderer }) {
   /** Tâm và khoảng cách hợp lý khi người xem tự xoay máy ở từng cảnh. */
   const xoayQuanh = () => K.canh === 0 ? { tam: V(0, .8, 0), r: 12 } : K.canh < 4 ? { tam: V(0, CAO, 0), r: 24 } : { tam: V(0, 6, mayZ(K.f) - 34), r: 46 };
   // Đồ nghề cho bản góc người chơi (../san-choi): dùng lại vật liệu và hậu kỳ, không chạy nhịp phim.
-  const kho = { V, S, E, kep, tron, ra, MAU, luoi, tamMay, NAM, TAM, vl, vlNang, vlNo, vlSong, vet, hat, nguoiAo, taoKhanh, vlChuy, G1, tran, chan, lua, uK, denGo, denTran, hau, xanh, nen, phong, N, datDen, troi, dat,
+  const kho = { V, S, E, kep, tron, ra, MAU, luoi, tamMay, NAM, TAM, vl, vlNang, vlNo, vlSong, vet, hat, nguoiAo, taoKhanh, vlChuy, G1, tran, chan, lua, uK, denGo, denTran, hau, hq, dP, dM, dB, xanh, nen, phong, N, datDen, troi, dat,
     dau: () => { nv = nh = 0; for (const L of lopBong) L.n = 0; for (const d of den) d.m.set(0, 0, 0); },
     cuoi: () => { for (const a of [vA, hA]) for (const k in a) a[k].needsUpdate = true; vetG.instanceCount = nv; hatG.instanceCount = nh; } };
   return { kho, scene, camera, capNhat, xuat, co, rung, mayMau: () => mayMau(), xoayQuanh, theoMau: v => { trongMau = v; } };

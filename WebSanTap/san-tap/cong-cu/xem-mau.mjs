@@ -1,0 +1,7 @@
+// Trích khung mẫu thành tờ ảnh.  node xem-mau.mjs <V01> <giây đầu> <giây cuối> [hình/giây=6] [cột=4] [rộng ô=480]
+// Muốn soi kỹ: đầu = cuối thì ra một khung cỡ lớn nhất lấy từ video gốc. Ảnh ra: _DotWork/mau12/xem/<video>_<đầu>_<cuối>.jpg
+import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { MAU } from './may.mjs';
+const [, , v, a, b, f = 6, c = 4, w = 480] = process.argv; if (!b) { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(0, 2).join('\n')); process.exit(1); }
+const ra = path.join(MAU, 'xem'); fs.mkdirSync(ra, { recursive: true }); const o = path.join(ra, `${v}_${a}_${b}.jpg`); 
+if (a === b) { const D = 'D:/CODING/AI-Coding/Antigravity/Download-video/downloads', t = fs.readFileSync(path.join(MAU, 'ten.txt'), 'utf8').split('\n').find(l => l.startsWith(v + '|')).slice(4).trim(); execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', a, '-i', path.join(D, t), '-frames:v', '1', '-vf', 'scale=1920:-2', '-q:v', '2', o]); }
+else { const n = Math.ceil((b - a) * f); execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', a, '-t', String(b - a), '-i', path.join(MAU, v, 'p.mp4'), '-vf', `fps=${f},scale=${w}:-2,drawtext=fontfile='C\\:/Windows/Fonts/arial.ttf':text='%{pts\\:flt\\:${a}}':x=4:y=4:fontsize=18:fontcolor=yellow:box=1:boxcolor=black,tile=${c}x${Math.ceil(n / c)}`, '-frames:v', '1', '-q:v', '3', o]); } console.log(o);
