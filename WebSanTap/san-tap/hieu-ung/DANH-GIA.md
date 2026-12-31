@@ -15,5 +15,6 @@ Mốc đạt (người dùng chốt 2026-12-31): giống trên 90%. Các chỉ s
 | V02 | xong đợt 1 (v8), rất gần mẫu | 1. lửa vụn quanh vành trông như cánh hoa mập: phải là lưỡi lửa nhọn, sợi mảnh, rìa hồng tím; 2. mâm bên trong đỏ đậm hơn, các vòng to nhỏ không đều, phần phải dày; 3. lửa lớn có vân sợi và chóp nhọn, không tròn |
 | V08 | xong đợt 1 (v12), ước lượng bằng mắt đã trên 90% | nhỏ: cụm băng đặc và loá hơn ở gốc; sét dày, nhiều nhánh lam hơn |
 | V05 | xong đợt 1 (v13), đoạn xoay rất gần mẫu | 1. lúc nung người tối có vân cam ở rìa; quầng tụ đỏ lớn hơn; 2. chỗ chớp tụ vành tia toả đều, hai quả cầu đen (tay) lộ trước chớp; 3. vành đỏ tối bên ngoài lệch tâm rõ hơn; 4. bản chơi: vòng to và dày hơn |
+| V10 | xong đợt 1 (v4), ước lượng bằng mắt đã trên 90% | nhỏ: vành và ba cánh mỏng hơn, mép có nan quạt tím; lúc bùng vành trắng rách lòng rỗng; địch sáng mép sắc khi trúng sét |
 
 Tệp chung nên làm: hình nhân gọn (không áo choàng) cho góc mẫu; màu nhuộm hình nhân đổi theo giây.

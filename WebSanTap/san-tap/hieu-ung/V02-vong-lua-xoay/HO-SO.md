@@ -34,14 +34,16 @@ Xoay quanh người. Mẫu: bán kính lửa 5,2 m, đích cách 6,4 m. Bản ch
 ## Nhật ký
 v1 khối thô đúng nhịp, máy và sàn khớp · v2 màu lửa, lưỡi nhọn, chớp đúng chiều · v3 vành trắng trên lửa vụn, lưỡi lửa văng theo tiếp tuyến · v4 vành có nét cọ, mâm trong cam ở phía sau · v5 lửa lớn bớt xoắn, không bị sàn cắt chân · v6 bản chơi: lửa vụn nở theo cỡ vòng · v7 đoạn tan có mảnh bay lên, sàn sâu tới chân trời · v8 cung đỏ hai sợi, quầng đỏ khi nguội, bớt mảng tròn
 
-## Số đo bản v8
-`deu` 178 khung: giống 0,233 · hình 0,736 · màu 0,833 · sáng 0,882 · nét 0,603. Tệ nhất: 5,3 đến 5,8 (mảnh vụn cuối), 1,6 và 2,77.
+v9 (đợt 2) lửa vụn thành lưỡi có đầu tròn đuôi nhọn kéo ngược chiều quay, rìa đỏ hoặc hồng tím, có quầng mềm; mâm trong bốn vòng to nhỏ, dài ngắn khác nhau, nền đỏ sẫm; lửa lớn = lõi nhỏ và 24 lưỡi lửa thay phiên toả ra; mảnh cuối nhỏ, rách
+
+## Số đo bản v9
+`deu` 178 khung: giống 0,232 (v8 0,233) · hình 0,735 (0,736) · màu 0,877 (0,833) · sáng 0,863 (0,882) · nét 0,593 (0,603). Tệ nhất: 5,53 (mảnh vụn cuối), 0,57, 2,77.
 
 ## Còn khác mẫu
-1. Lửa vụn của mẫu mềm, nhoè, ruột kem viền hồng tím; bản dựng viền cứng hơn, gần như chưa có hồng.
-2. Mâm lửa của mẫu ít lưỡi, dày mỏng khác nhau, nền đỏ đậm; bản dựng các lưỡi còn đều. Sợi trắng cuối vòng dày hơn mẫu.
-3. Lửa lớn của mẫu có vân sợi sắc, chóp nhọn, trải ngang; bản dựng tròn và mịn hơn. Mảnh vụn 5,3 đến 5,8 khác chỗ.
+1. Ngọn lửa lớn: mẫu có một hai cánh lớn vểnh góc; bản dựng vẫn hơi tròn khối.
+2. Vành trắng phía trước dày và rõ nét cọ hơn mẫu; mẫu nhoè hơn.
+3. Mảnh vụn cuối khác chỗ so với mẫu.
 4. Hình nhân là khối ma-nơ-canh, dáng múa chỉ gần đúng.
 
 ## Tốc độ
-1280×720, GPU Intel UHD, đo xen kẽ có và không có chiêu: góc mẫu thêm 0,4 đến 4,1 ms; góc chơi thêm 1,4 đến 4,9 ms (nặng nhất ở 0,8 giây). Lúc máy bận việc khác từng đo tới 13 ms.
+1280×720, Intel UHD, trung vị 5 lượt xen kẽ có và không có chiêu: góc mẫu thêm 1,0 đến 3,6 ms; góc chơi thêm 1,8 đến 4,7 ms.

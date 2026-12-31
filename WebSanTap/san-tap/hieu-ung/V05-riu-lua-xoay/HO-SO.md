@@ -42,12 +42,14 @@ Nhịp giữ nguyên lúc xoay; đoạn hút lửa chạy nhanh gấp đôi (0,3
 - v6 lửa rách nhiều tầng thay khối phẳng, quầng đỏ riêng thay quầng chung. v7 dải bám đúng đường rìu, khoảng đầu nối. v8 bản chơi sáng sàn, dải rộng hơn. v9 lửa ngả ngược hướng vung. v10 lửa nguội dần trên vai.
 - v11 đĩa cam đục hơn, người nung đậm. v12 tàn lửa ôm vành, dày hơn. v13 lửa thu nhỏ khi vác vai, tàn tắt theo rìu.
 
-## Số đo (v13)
-Mọi khung (103): giống 0,224, hình 0,634, màu 0,809, sáng 0,700, nét 0,607. Lúc xoay hình thường 0,6 đến 0,8; đoạn trước và sau xoay thấp hơn.
-Thêm 2 đến 4 ms mỗi khung lúc xoay ở 1280×720 (trung vị 13 lượt xen kẽ, máy đang bận nên nhiễu).
+- v14 (đợt 2) tia hút toả đều, chớp có quầng đỏ và gai văng, vai thu nhỏ và ửng lửa nên hết hai quả cầu đen; nung tối, vân cam ở rìa; vệt đầu cong từ tay tới rìu, ánh đỏ sau lưng; đĩa lệch tâm dần theo tuổi, mảng đen, viền đỏ thẫm; bản chơi vành rộng và dày hơn, rìu vác lệch sang bên, lửa nhỏ lại.
+
+## Số đo (v14)
+Mọi khung (103): giống 0,243 (v13 0,224), hình 0,668 (0,634), màu 0,816 (0,809), sáng 0,772 (0,700), nét 0,647 (0,607).
+Thêm 2,2 đến 3,0 ms ở góc mẫu, 0,4 đến 3,6 ms ở góc chơi (1280×720, Intel UHD, trung vị 5 lượt xen kẽ).
 
 ## Còn khác mẫu
-1. Người: hình nhân ghép khối, mẫu là thân cơ bắp có áo choàng. Lúc nung thân sáng đều, mẫu tối có vân cam ở rìa. Lúc xoay mẫu nhoè, bản mình rõ nét.
-2. Khung 0,70 đến 0,83: rìu hạ xuống và vệt đầu tiên chưa đúng dáng; sàn sau lưng người thiếu ánh đỏ. Dải khung 0,83 ngắn và tách khỏi đầu rìu.
-3. Đĩa quét đỏ đậm hơn và ít mảng đen hơn mẫu; độ nghiêng từng đĩa chỉ gần đúng.
-4. Lúc rã (2,33) dải ngắn và rộng hơn, tàn lửa nhiều hơn mẫu. Lửa trên rìu khi thu chiêu to và vàng đều hơn.
+1. Người: hình nhân ghép khối, mẫu là thân cơ bắp có áo choàng, lúc xoay mẫu nhoè.
+2. Khung 0,73: lửa trên rìu còn đứng, mẫu tạt ngang sau vai. Khung 0,83: dải ngắn hơn mẫu.
+3. Đĩa đỏ ngoài dày và đều hơn mẫu, mảng đen còn nhạt.
+4. Lúc rã (2,33) dải và tàn lửa còn lệch, chưa sửa ở đợt này.
