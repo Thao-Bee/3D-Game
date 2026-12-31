@@ -7,13 +7,15 @@ Dành cho agent dựng VFX (6.2 Astra). Làm đúng thứ tự, mỗi bước c�
 2. Chỉ viết trong `viec/<mã>/`. Không sửa `bo-chep-mau/`, `ban-mau/`, `vendor/`. Thiếu gì trong khung thì ghi vào `bao-cao/thieu.md`.
 3. Không tự chấm điểm. Trạng thái chỉ là số của máy đo và ảnh ghép.
 4. Khung hình và video mẫu của người khác không được đưa vào kho git, không gửi đi đâu.
-5. Mặt nạ tự vẽ bằng `co.js` hoặc canvas. Không tải ảnh ngoài.
+5. **Cấm khớp số.** Không đắp đốm sáng, không chép bảng số, màu điểm ảnh hay đường viền lấy từ khung mẫu, không chạy tối ưu tự động theo máy đo. Mỗi vật sáng trong bản dựng phải là một lớp có tên trong `LOP.md`. Bản V027 của hiệu ứng tím từng làm vậy: vùng sáng 0,86 và màu 0,85 mà khói vẫn như đất sét, tia như ống nước, lại mọc thêm vệt xanh lá mẫu không có.
+6. Dừng sau 12 vòng sửa ở bước 4. Chưa đạt thì nộp bản tốt nhất và ghi rõ đang vướng gì.
+7. Mặt nạ tự vẽ bằng `co.js` hoặc canvas. Không tải ảnh ngoài.
 
 ## Tệp
 | Tệp | Việc |
 |---|---|
 | `khung.js` | `tao()` cho sẵn máy quay, sàn, hạt `hat`, tia `tia`, dải `dai`, vòng `vanh`, `veMay`, đèn sàn `den`, `rungMay`, quầng sáng nhiều tầng |
-| `co.js` | nét cọ `net`, nhoè `nhoe`, ghép kênh `ghep`; cọ mẫu `song`, `chem`, `xoay`, `hat`, `tham` |
+| `co.js` | nét cọ `net`, nhoè `nhoe`, ghép kênh `ghep`; cọ sẵn: `khoi` khói cuộn hai tông, `saoGai` sao nổ nhiều gai, `chum` chùm tia răng cưa, `set` tia sét, `chem` dải chém, `song` tường chất lỏng, `hat` vệt cọ hất, `xoay` xoáy sàn, `tham` thảm lá. Cọ nào chưa đúng kiểu của mẫu thì chép ra `chieu.js` rồi sửa |
 | `mau-trong/chieu.js` | bài trống chạy được, chép ra để bắt đầu |
 | `../ban-mau/moc/` | ví dụ hoàn chỉnh, người dùng chấm khoảng 80. Đọc khi cần xem một lớp cụ thể, không cần đọc hết |
 | `may-chu.mjs` | `mau` phân tích mẫu, `do` đo so mẫu, `xem` mở xem. Chạy không đối số để xem cú pháp |
@@ -32,6 +34,7 @@ Viết `viec/<mã>/LOP.md`:
 Chép `mau-trong/` ra `viec/<mã>/`. Sửa `MAY`.
 - Chân trời hoặc điểm tụ của vạch gạch cho góc chúc: `chuc = -atan((0.5 - y_chântrời) * 2 * tan(fov/2))`, y tính từ trên, 0..1.
 - Người cao khoảng 1,75 đơn vị cho khoảng cách. Điểm chân và điểm cuối đường ra chiêu cho `goc` và `huong`.
+- Mẫu cắt cảnh hoặc máy di chuyển: cho `MAY` là hàm `khung => ({...})`. Sàn lưới: `tao({ san: 'luoi' })`. Trời: `troi: [[r,g,b] chân, [r,g,b] đỉnh]`.
 - Dựng tạm hộp xám ở chỗ người đứng, chỗ trúng và bán kính lớn nhất.
 
 **Cửa 2:** hộp trùng mẫu trong khoảng 3% bề ngang ở hai mốc đầu và cuối. Máy quay sai thì mọi lớp sau đều sai theo.
@@ -73,6 +76,8 @@ Mỗi câu "không ổn" thì quay lại bước 4. Hết thì nộp.
 | Vòng gió như dây thép | dải quá mảnh, hai mép cùng sắc | dải rộng hình lưỡi liềm, một mép sắc, một mép tan |
 | Tường, cánh như hàng rào | gai thẳng, đều nhau | móc cong, cỡ ngẫu nhiên, khoét lỗ bầu dục, bo mép bằng nhoè rồi cắt ngưỡng |
 | Cỏ, lông như bàn chải | mọc đều một hàng | gom thành bụi, giữa cao, hai bên cong ra, chừa khoảng trống |
+| Khói như đất sét | khối một tông, viền trơn | `khoi`: 6–12 tấm lớn nhỏ chồng nhau, tông tối lấy từ kênh B, tan bằng `e` thành lưỡi liềm |
+| Tia như ống | dải trơn đều | `chum` cuộn UV nhanh, chồng 2 lớp khác tốc độ, thêm `set` đổi seed mỗi 2–3 khung |
 | Lớp phẳng dưới chân | chỉ có đĩa trên sàn | thêm dải dựng cao dần về đuôi |
 | Vệt gấp khúc | mặt nạ co về 0 ở một đầu | giữ bề rộng tối thiểu, tắt bằng `mo` |
 | Sáng quá mà vẫn đục | quầng rộng mạnh hơn lõi | hạ `quang`, tăng tương phản lõi |

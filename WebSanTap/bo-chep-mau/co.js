@@ -73,3 +73,39 @@ export function san(seed) {
   for (let j = 0; j < N; j++) { const cot = cat(); for (let i = 0; i < N; i++) { const m = 19 + 9 * r(), x = cot[i] + m, y = hang[j] + m, w = cot[i + 1] - cot[i] - 2 * m, h = hang[j + 1] - hang[j] - 2 * m, k = (r() - .5) * .014; g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(k); g.lineWidth = 7; g.strokeStyle = 'rgba(74,69,61,.7)'; g.strokeRect(-w / 2, -h / 2, w, h); g.lineWidth = 4; g.strokeStyle = 'rgba(10,9,8,.8)'; g.strokeRect(-w / 2 + 7, -h / 2 + 7, w - 14, h - 14); const v = 25 + 8 * r() | 0; g.fillStyle = `rgb(${v + 5},${v + 2},${v})`; g.fillRect(-w / 2 + 8, -h / 2 + 8, w - 16, h - 16); for (let q = 0; q < 190; q++) { const u = r(); g.fillStyle = u < .93 ? `rgba(${u < .45 ? '0,0,0' : '92,86,76'},${.25 * r()})` : 'rgba(170,164,150,.4)'; const z = 1 + (u < .93 ? 7 : 3) * r(); g.fillRect((r() - .5) * (w - 22), (r() - .5) * (h - 22), z, z * (.5 + r())); } g.restore(); } }
   const t = tex(c, true); t.wrapT = T.RepeatWrapping; t.anisotropy = 16; return t;
 }
+/** Khói cuộn hoạt hình: thân nhiều múi, đầu cuộn móc, đuôi vuốt nhọn, hai tông. R hình; B tông (1 sáng, 0 tối); G thứ tự tan: mép phía sáng sống lâu nhất, nên tăng e thì khói mòn thành lưỡi liềm. */
+export function khoi(seed) {
+  const S = 512, r = rng(seed), [c, g] = cv(S, S), [b, gb] = cv(S, S);
+  // mỗi múi: đĩa bóng, rồi đĩa sáng lệch về phía sáng (trái trên) nên chừa lại lưỡi liềm tối ở dưới phải; vẽ từ sau ra trước
+  const mui = (x, y, R, a = .3) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, R, 0, TAU); g.fill(); gb.fillStyle = '#000'; gb.beginPath(); gb.arc(x, y, R + 1, 0, TAU); gb.fill(); gb.fillStyle = '#fff'; gb.beginPath(); gb.ellipse(x - R * a * .62, y - R * a * .7, R * (1 - a * .42), R * (1 - a * .5), -.6, 0, TAU); gb.fill(); };
+  // vuốt: móc nhọn cong, gốc dày, có bóng ở mép dưới
+  const vuot = (x, y, l, h, w, cong) => { const P = (k, d) => [x + l * k, y - h * k ** cong + d], f = k => w * (1 - k) ** .9; g.fillStyle = '#fff'; net(g, k => P(k, 0), f, 40); gb.fillStyle = '#000'; net(gb, k => P(k, 0), k => f(k) + 1, 40); gb.fillStyle = '#fff'; net(gb, k => P(k, -f(k) * .3), k => f(k) * .68, 40); };
+  const dx = 18 * (r() - .5), dy = 18 * (r() - .5);
+  vuot(330 + dx, 330, 150, 150 + 40 * r(), 50, 1.9); vuot(190, 372, -178, -52 - 14 * r(), 46, .8); vuot(380, 392, 116, -26 + 20 * r(), 36, 1.4);
+  for (const [x, y, R] of [[300 + dx, 196 + dy, 84], [214, 262 + dy, 74], [372 + dx, 268, 70], [142, 336, 54], [420, 344, 48], [292, 318, 82], [212, 372, 56], [356, 378, 58], [92, 384, 32], [282, 408, 40]]) mui(x + 12 * (r() - .5), y + 12 * (r() - .5), R * (.86 + .26 * r()), .3 + .16 * r());
+  // cuộn: khe đen hình dấu phẩy cắn từ mép phải vào, kèm móc sáng cuộn theo
+  g.fillStyle = '#000'; const x0 = 372 + dx, y0 = 214 + dy; net(g, k => { const a = -.5 + k * 3.5, R = 62 * (1 - .62 * k); return [x0 + R * Math.cos(a), y0 + 8 + R * Math.sin(a)]; }, k => 21 * (1 - k) ** .8 + .5, 40);
+  for (let i = 0; i < 5; i++) { g.beginPath(); g.ellipse(76 + i * 92 + 24 * r(), 470 + 8 * r(), 46 + 20 * r(), 34 + 14 * r(), -.15, 0, TAU); g.fill(); }
+  const nguong = (q, d, s) => { const m = nhoe(q, d), x = m.getContext('2d').getImageData(0, 0, S, S); for (let i = 0; i < x.data.length; i += 4) { const v = Math.max(0, Math.min(255, (x.data[i] - s) * 12)); x.data[i] = x.data[i + 1] = x.data[i + 2] = v; } q.getContext('2d').putImageData(x, 0, 0); }; nguong(c, 3, 118); nguong(b, 2, 118);
+  const [d, gd] = cv(S, S); gd.filter = 'blur(30px)'; gd.drawImage(c, 44, 52); gd.filter = 'none'; const x = gd.getImageData(0, 0, S, S); for (let i = 0; i < x.data.length; i += 4) x.data[i] = 255 - x.data[i]; gd.putImageData(x, 0, 0);
+  return tex(ghep(c, d, b));
+}
+/** Sao gai nổ: nhiều gai mảnh dài ngắn chen nhau, có khe tối ở giữa các gai. R hình, G nhoè, B lõi. n gai lớn. */
+export function saoGai(seed, n = 9) {
+  const S = 1024, r = rng(seed), [c, g] = cv(S, S), [b, gb] = cv(S, S), m = S / 2; g.fillStyle = gb.fillStyle = '#fff';
+  const gai = (q, a, l, w, R0 = 0) => net(q, k => { const R = R0 + (l - R0) * k, h = a + (R0 > 60 ? 0 : .05 * Math.sin(k * 3)); return [m + R * Math.cos(h), m + R * Math.sin(h)]; }, k => w * (1 - k) ** 1.5 * Math.min(1, .35 + k * 5), 30);
+  for (let i = 0; i < n; i++) { const a = (i + .75 * r()) / n * TAU, dai = i % 3 === 0 ? 1 : .45 + .4 * r(); gai(g, a, m * .97 * dai, 15 + 15 * r(), 14); gai(gb, a, m * .55 * dai, 9, 8); gai(g, a + .09 + .1 * r(), m * (.3 + .3 * r()), 9 + 6 * r(), 20); }
+  for (let i = 0; i < n * 3; i++) gai(g, r() * TAU, m * (.18 + .3 * r()), 3 + 6 * r(), 30); for (let i = 0; i < n * 2; i++) { const a = r() * TAU, R = m * (.4 + .5 * r()); gai(g, a, R + 20 + 60 * r(), 2.5 + 3 * r(), R); }
+  gb.beginPath(); gb.arc(m, m, 40, 0, TAU); gb.fill(); return tex(ghep(c, nhoe(c, 8), nhoe(b, 6)));
+}
+/** Chùm tia năng lượng: nhiều sợi xoắn, mép răng cưa, thủng khe dọc. R hình, G nhoè, B lõi. Lặp theo chiều dọc (U). */
+export function chum(seed) {
+  const W = 1024, H = 256, r = rng(seed), [c, g] = cv(W, H), [b, gb] = cv(W, H), w1 = k => Math.sin(k * TAU), ve = (q, m, y, A, f, p, w, a = 0, l = 1) => { q.fillStyle = m; for (const dx of [-W, 0, W]) net(q, k => [dx + W * (a + l * k), y + A * Math.sin((a + l * k) * f * TAU + p)], w, 80); };
+  for (let i = 0; i < 3; i++) ve(g, '#fff', 104 + 24 * i, 15 + 9 * r(), 1 + i % 2, r() * TAU, k => 17 + 9 * w1(k * (2 + i)));
+  for (let i = 0; i < 26; i++) { const y = r() < .5 ? 74 + 18 * r() : 166 + 16 * r(), l = .06 + .12 * r(), h = y < 128 ? -1 : 1, a = r(); for (const dx of [-W, 0, W]) { g.fillStyle = '#fff'; net(g, k => [dx + W * (a + l * k), y + h * (4 + 44 * r() * 0 + 34 * (i % 3) / 2) * k ** 1.7], k => 9 * (1 - k) ** 1.2, 20); } }
+  for (let i = 0; i < 12; i++) ve(g, '#000', 84 + 88 * r(), 6, 1, r() * TAU, k => (2 + 4 * r() * 0 + i % 4) * Math.sin(k * PI) ** .7, r(), .14 + .24 * r());
+  for (let i = 0; i < 5; i++) ve(g, '#fff', 30 + 196 * r(), 8, 1, r() * TAU, k => 2.2 * Math.sin(k * PI), r(), .3 + .3 * r());
+  ve(gb, '#fff', 128, 15, 1, r() * TAU, k => 15 + 7 * w1(k * 3)); const t = tex(ghep(c, nhoe(c, 7), nhoe(b, 5)), 1); return t;
+}
+/** Điểm của một tia sét gãy khúc từ a tới b (mảng [x,y,z]); gọi lại với seed khác sau mỗi 2-3 khung cho nó giật. Nối bằng K.tia. */
+export function set(a, b, seed, n = 9, lech = .35) { const r = rng(seed), P = []; for (let i = 0; i <= n; i++) { const k = i / n, q = Math.sin(k * PI) * lech; P.push(a.map((x, j) => x + (b[j] - x) * (k + (i && i < n ? (r() - .5) * .6 / n : 0)) + (r() - .5) * 2 * q)); } return P; }

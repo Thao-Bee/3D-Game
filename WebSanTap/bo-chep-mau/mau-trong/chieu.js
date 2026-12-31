@@ -14,7 +14,7 @@ export function dung({ renderer }) {
   vong.position.y = 1.2;
   const dom = Array.from({ length: 40 }, () => ({ a: R(0, TAU), b: R(-.2, 1.2), v: R(1.5, 5), l: R(.4, 1.1), c: R(.05, .14) })), P = V(), Q = V();
   function capNhat(t) {
-    const f = t * 60; K.dauKhung();
+    const f = t * 60; K.dauKhung(f);
     hat(P.set(0, 1.2, 0), 1.5, 1.5, 0, MAU.than, .7 * E(5, 28, 30, 34, f));
     hat(P, 6 * ra((f - 30) / 3), .35, 2, MAU.sang, 1.4 * E(30, 31, 34, 42, f), .7);
     vong.visible = f > 31 && f < 75; const u = vong.material.uniforms, s = tron(1.2, 2.6, ra((f - 31) / 6)); vong.scale.set(1, s, s); vong.rotation.x = f * .05; u.mo.value = tron(1.2, .9, S(32, 45, f)); u.e.value = S(38, 75, f) * 1.1;

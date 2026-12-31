@@ -3,7 +3,7 @@
 import * as D from './do.js';
 const q = new URLSearchParams(location.search), $ = i => document.getElementById(i), fps = +q.get('fps') || 60, goc = q.get('mau') || '/mau/', bai = q.get('bai'), che = (q.get('che') || '').split(';').filter(Boolean).map(s => s.split(',').map(Number)); D.datChe(che);
 // Ngưỡng đặt sát dưới số đo của bản Mộc 2 (người dùng chấm khoảng 80). Đạt hết nghĩa là "không kém bản 80 điểm về mặt đo được", KHÔNG phải là đẹp.
-export const NG = { hinh: .52, mau: .62, sang: .72, chiTiet: .62, chay: .62, viTri: .72 }, TEN = { hinh: 'vùng sáng', mau: 'màu', sang: 'lượng sáng', chiTiet: 'nét', chay: 'độ cháy', viTri: 'vị trí' };
+export const NG = { hinh: .52, mau: .62, sang: .72, chiTiet: .62, netVung: .48, chay: .62, viTri: .72 }, TEN = { hinh: 'vùng sáng', mau: 'màu', sang: 'lượng sáng', chiTiet: 'nét chung', netVung: 'nét vùng', chay: 'độ cháy', viTri: 'vị trí' };
 const anh = async i => { const o = new Image; o.src = goc + 'f_' + String(i).padStart(4, '0') + '.jpg'; try { await o.decode(); return o; } catch { return null; } };
 const f2 = x => x.toFixed(2);
 async function chiMau() {
