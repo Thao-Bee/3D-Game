@@ -29,3 +29,18 @@ Bốn người đứng quanh trận gọi khánh lên trời, hai người vung 
 
 ## Mốc để đo
 44, 65, 88, 163, 174, 184, 205, 226, 272, 285, 305.
+
+## Bản vào game (`nguoi-choi.html`)
+Một người chơi, một cú liền mạch, máy xoay 360°. Số liệu đánh nằm ở `CHIEU` đầu tệp `nguoi-choi.js`.
+
+| Giây | Người chơi | Phép | Địch |
+|---|---|---|---|
+| 0 | bấm nút, tự quay về phía địch, giơ hai tay | trận mở dưới chân, quạt báo tầm trên đất | |
+| 0,16–0,62 | nhún | khánh hai mặt trồi lên trước mặt | |
+| 0,56–1,02 | nhảy, vung chuỳ | | |
+| 1,02 | gõ, khựng một nhịp | khói và điện bung, đợt sóng 1 | choáng, ôm đầu |
+| 1,26 | rơi xuống | đợt sóng 2 | bị hất tung, ngã |
+| 1,50 | chạm đất | đợt sóng 3 | nổ; tên lớn khuỵu gối |
+| 1,75 | đi lại được | khánh tan lên trời | nằm, sao quay trên đầu, rồi đứng dậy |
+
+Giờ ở cột đầu chưa tính khoảng khựng 0,07 giây. Sóng chạy 21 m/s nên địch ở xa trúng muộn hơn. Khác phim: hai người gõ thành một, nhịp 9,6 giây còn khoảng 2.

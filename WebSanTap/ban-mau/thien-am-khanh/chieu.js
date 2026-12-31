@@ -133,11 +133,11 @@ export function dung({ renderer }) {
 
   // ================= Khánh =================
   const DEN_KHANH = `vec3 E=normalize(cameraPosition-vW),n=normalize(vN);if(dot(n,E)<0.)n=-n;float F=pow(1.-max(0.,dot(n,E)),2.6);`;
-  const uK = { m: U(VE.matKhanh()), sang: U(1), go: U(0), hien: U(1) };
+  const uK = { m: U(VE.matKhanh()), sang: U(1), go: U(0), hien: U(1), nang: U(1) };
   const matK = vl(`vec2 p=vL.xy/${RK.toFixed(1)};float r=length(p);vec2 lech=(texture2D(N,p*1.1).ra-.5)*.034+(texture2D(N,p*4.).ra-.5)*.010;vec3 a=texture2D(m,(p+lech*smoothstep(.29,.36,r))*.5+.5).rgb;a.g=texture2D(m,p*.5+.5).g;${DEN_KHANH}
     float n1=texture2D(N,p*1.7).r,n2=texture2D(N,p*5.5).b,n3=texture2D(N,p*9.).b;
     vec3 c=mix(vec3(.080,.060,.105),vec3(.225,.155,.195),n1)*(.62+.6*n2);                                       // đồng tối ngả tím
-    c*=.45+.75*smoothstep(.35,1.,r);c+=vec3(1.15,.60,.32)*pow(max(0.,dot(n,normalize(vec3(.95,.18,.12)))),3.)*(.35+.9*n2);c+=vec3(.20,.20,.62)*pow(max(0.,dot(n,normalize(vec3(-.85,-.35,.1)))),2.);c+=vec3(.08,.07,.18)*F;
+    c*=.45+.75*smoothstep(.35,1.,r);c+=nang*vec3(1.15,.60,.32)*pow(max(0.,dot(n,normalize(vec3(.95,.18,.12)))),3.)*(.35+.9*n2);c+=vec3(.20,.20,.62)*pow(max(0.,dot(n,normalize(vec3(-.85,-.35,.1)))),2.);c+=vec3(.08,.07,.18)*F;
     c+=vec3(.20,.26,1.2)*smoothstep(.72,.95,n3)*smoothstep(-.1,-.95,p.y+ (n1-.5)*.6)*1.3;                       // bụi sáng xanh dưới mép
     float hep=.18+1.05*smoothstep(.28,.70,texture2D(N,p*2.3).a)*(.45+.9*texture2D(N,p*7.).b);c+=(vec3(.66,.82,1.08)*a.r*1.0+vec3(.14,.22,.62)*a.b*.55)*hep*sang*(1.+go*.7);
     float v=smoothstep(.292,.284,r);if(v>0.){float h0=a.g,hx=texture2D(m,p*.5+.5+vec2(.0016,0.)).g,hy=texture2D(m,p*.5+.5+vec2(0.,.0016)).g;vec3 k=normalize(vec3((h0-hx)*3.2,(h0-hy)*3.2,1.));float d=max(0.,dot(k,normalize(vec3(-.45,.65,.62)))),b=pow(d,14.);vec3 y=vec3(.80,.64,.25)*(.10+1.15*d*(.25+.75*h0))+vec3(1.1,.95,.5)*b*.9;y+=vec3(1.0,.85,.4)*smoothstep(.055,.03,r)*.9;y*=(.75+.4*n2);c=mix(c,y*(1.+go*.8),v);}
@@ -337,5 +337,9 @@ export function dung({ renderer }) {
   }
   /** Tâm và khoảng cách hợp lý khi người xem tự xoay máy ở từng cảnh. */
   const xoayQuanh = () => K.canh === 0 ? { tam: V(0, .8, 0), r: 12 } : K.canh < 4 ? { tam: V(0, CAO, 0), r: 24 } : { tam: V(0, 6, mayZ(K.f) - 34), r: 46 };
-  return { scene, camera, capNhat, xuat, co, rung, mayMau: () => mayMau(), xoayQuanh, theoMau: v => { trongMau = v; } };
+  // Đồ nghề cho bản góc người chơi (nguoi-choi.js): dùng lại vật liệu và hậu kỳ, không chạy nhịp phim.
+  const kho = { V, S, E, kep, tron, ra, MAU, luoi, tamMay, NAM, TAM, vl, vlNang, vlNo, vlSong, vet, hat, nguoiAo, taoKhanh, vlChuy, G1, tran, chan, lua, uK, denGo, denTran, hau, xanh, datDen, troi, dat,
+    dau: () => { nv = nh = 0; for (const L of lopBong) L.n = 0; for (const d of den) d.m.set(0, 0, 0); },
+    cuoi: () => { for (const a of [vA, hA]) for (const k in a) a[k].needsUpdate = true; vetG.instanceCount = nv; hatG.instanceCount = nh; } };
+  return { kho, scene, camera, capNhat, xuat, co, rung, mayMau: () => mayMau(), xoayQuanh, theoMau: v => { trongMau = v; } };
 }
