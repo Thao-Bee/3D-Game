@@ -1,5 +1,6 @@
 /* Ngũ Lôi Chính Pháp · one breath, five empty talismans, five spirit drums. */
 export const meta={id:'ngu-loi-chinh-phap',ten:'Ngũ Lôi Chính Pháp',he:'Lôi',loai:'Công pháp',bo:'don',giay:6,tha:5,moTa:'Vận khí trong kinh mạch, tự vẽ năm bùa; năm trống thần ứng từng nhịp rồi thu trở về.',nhip:[[0,'Sơ'],[1.5,'Bán'],[3,'Đại'],[5,'Thu']]};
+import {quang,vl,luoi,U as Uu} from '../../bo-khung/cong-cu.js';
 export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
  const E=new T.Group();E.name='Ngũ Lôi Chính Pháp';scene.add(E);
  const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),C=x=>new T.Color(x),rand=rng(seed^0xc84851),rr=(a,b)=>a+(b-a)*rand(),pi=Math.PI,tau=pi*2,cl=x=>Math.min(1,Math.max(0,x)),sm=(a,b,t)=>{let u=cl((t-a)/(b-a));return u*u*(3-2*u)},mix=(a,b,u)=>a+(b-a)*u,pulse=(a,b,c,d,t)=>sm(a,b,t)*(1-sm(c,d,t)),sq=x=>x*x;
@@ -35,7 +36,7 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
   const tal=mesh(talG,talM,E,'Bùa trống '+(j+1));tal.frustumCulled=false;tal.renderOrder=3;talismans.push({tal,U,j});
  }
  // Real drum shells with two faces and a row of hand-shaped studs on both edges.
- const metal=new T.MeshStandardMaterial({color:0x5b4f70,metalness:.49,roughness:.43,transparent:true}),lacquer=new T.MeshStandardMaterial({color:0x2d233f,metalness:.22,roughness:.63,transparent:true}),studM=new T.MeshStandardMaterial({color:0x9988ad,metalness:.58,roughness:.43,transparent:true});
+ const metal=new T.MeshStandardMaterial({color:0x8a6a44,metalness:.62,roughness:.38,transparent:true}),lacquer=new T.MeshStandardMaterial({color:0x3a1f22,metalness:.22,roughness:.63,transparent:true}),studM=new T.MeshStandardMaterial({color:0xc39a5c,metalness:.66,roughness:.43,transparent:true});
  const FACE=54,RAD=16,faceG=new T.BufferGeometry(),fp=[],fn=[],fu=[],fi=[];for(let i=0;i<=RAD;i++)for(let k=0;k<=FACE;k++){let a=k*tau/FACE,r=i/RAD,y=.050*(1-r*r);fp.push(r*Math.cos(a),r*Math.sin(a),y);fn.push(.10*r*Math.cos(a),.10*r*Math.sin(a),1);fu.push(r*Math.cos(a),r*Math.sin(a));if(i<RAD&&k<FACE){let q=i*(FACE+1)+k,r=q+FACE+1;fi.push(q,r,q+1,r,r+1,q+1);}}
  faceG.setAttribute('position',new T.Float32BufferAttribute(fp,3));faceG.setAttribute('normal',new T.Float32BufferAttribute(fn,3));faceG.setAttribute('mark',new T.Float32BufferAttribute(fu,2));faceG.setIndex(fi);faceG.computeVertexNormals();
  function drumFace(j){const uniform={tm:{value:0},power:{value:0},pulseF:{value:0},wavePos:{value:0},draw:{value:1},id:{value:j}};
@@ -44,8 +45,8 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
  void main(){vec2 xy=P;float r=length(xy),a=atan(xy.y,xy.x),n=fb(vec3(xy*6.,id*.84)),h=n3(vec3(xy*18.,id));float f=abs(dot(normalize(cameraPosition-W),normalize(N)));float pR=smoothstep(.0,1.,r);vec2 p=xy*vec2(1.25,1.17);
  float progress=draw,dd=100.,d=100.;`+sCode(j)+`
  float sig=exp(-dd*dd*1850.)*(.54+.46*n);float ring=exp(-pow((r-.84)*34.,2.));float ring2=exp(-pow((r-.94)*91.,2.));float etched=pow(max(0.,sin(a*9.+id*2.+n*2.)),8.)*exp(-pow((r-.77)*15.,2.));float rh=pow(max(0.,sin(r*28.+6.*n-tm*2.)),12.);float energy=pow(max(0.,1.-r),.9);float wave=exp(-sq((r-wavePos)*10.));
- vec3 dark=mix(vec3(.025,.017,.067),vec3(.079,.042,.179),n);dark+=vec3(.017,.011,.052)*rh;dark=mix(dark,vec3(.16,.10,.29),ring*.51+etched*.37);
- vec3 col=dark+vec3(.24,.13,.65)*(ring2*.55+ring*.30)+vec3(.28,.18,1.13)*exp(-dd*dd*170.)*.30+vec3(.41,.26,1.08)*sig;
+ vec3 dark=mix(vec3(.050,.032,.040),vec3(.215,.150,.135),n*.75+.25*h)*(.22+1.0*pow(max(0.,1.-r*r*.86),.8))*(.55+.75*max(0.,dot(normalize(N),normalize(vec3(-.3,.75,.6)))));dark*=1.-.55*exp(-pow((r-.60)*9.,2.))*n;dark+=vec3(.017,.011,.052)*rh;dark=mix(dark,vec3(.30,.21,.17),ring*.45+etched*.40);float ngu=.30+.70*pulseF+.10*sin(tm*2.3+id*1.7);
+ vec3 col=dark+vec3(.24,.13,.65)*(ring2*.55+ring*.10)*ngu+vec3(.28,.18,1.13)*exp(-dd*dd*170.)*.34*ngu+vec3(.46,.32,1.12)*sig*(.35+.65*ngu);
  col+=pulseF*(vec3(.50,.31,1.34)*wave*.89+vec3(.27,.18,.98)*energy*.42+vec3(.70,.54,1.5)*ring2*.88+vec3(.81,.64,1.6)*sig*.72);
  gl_FragColor=vec4(col,power*(.87+.12*f));
  `.replace('exp(-sq((r-wavePos)*10.))','exp(-pow((r-wavePos)*10.,2.))')+end+'}'});
@@ -102,8 +103,9 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
  for(let j=0;j<5;j++){const a=t-hitTimes[j],f=pulse(0,.025,.063,.13,a);if(f<.002)continue;const g=drums[j].g,p=g.position.clone();
  const a0=p.clone().addScaledVector(up,1.23).addScaledVector(forward,.48),a1=p.clone().addScaledVector(right,.27*Math.cos(j*2.1)).addScaledVector(forward,.17);
  lightning(a0,a1,17+j,t,.050,f,.21);for(let z=0;z<3;z++){const ang=z*tau/3+j,tail=p.clone().addScaledVector(right,Math.cos(ang)*.83).addScaledVector(up,Math.sin(ang)*.83).addScaledVector(forward,.14);lightning(a1,tail,25+j*3+z,t,.023,f*.73,.13);}}
- let last=hitTimes[4],peak=pulse(last,last+.035,last+.10,last+.36,t);if(peak>.002){const top=at(0,8.10,-.95),bottom=anchors[2].clone();lightning(bottom,top,54,t,.104,peak*.97,.055);
+ let last=hitTimes[4],peak=pulse(last,last+.035,last+.16,last+.52,t);if(peak>.002){const top=at(.5,12.5,-1.2),bottom=anchors[2].clone();for(let z=0;z<3;z++)lightning(bottom,top,54,t,.17,peak,.55);lightning(bottom,top,57,t,.09,peak,.95);for(let z=0;z<3;z++)lightning(bottom,at(0,.05,-.8),58,t,.13,peak,.34);for(let k=0;k<5;k++){const a=k*1.257+.4;lightning(at(0,.06,-.8),at(Math.cos(a)*2.6,.05,-.8+Math.sin(a)*2.6),90+k,t,.055,peak*.9,.20);}
  for(let j of [0,1,3,4])lightning(anchors[j],bottom,j+61,t,.034,peak*.76,.18);for(let k=0;k<3;k++){let h=bottom.clone().lerp(top,.34+.20*k),d=V().copy(h).addScaledVector(right,(k%2?1:-1)*(.23+.15*k)).addScaledVector(up,.36);lightning(h,d,72+k,t,.019,peak*.62,.11);}}
+ {const L=hitTimes[4],k=pulse(L,L+.03,L+.10,L+.60,t);cotU.k.value=k;cotU.t.value=t;cot.visible=k>.003;san5.a.value=k*.34;}
  doneLines(t);}
 
  // Small clear charge motes, followed by edge-born dark fragments. They follow the talisman positions, never attack.
@@ -120,6 +122,7 @@ export function createEffect({THREE:T,scene,camera,caster,enemies,seed,rng}){
  const washMat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{tm:{value:0},strength:{value:0}},vertexShader:'varying vec2 U;void main(){U=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform float tm,strength;varying vec2 U;`+n3+`void main(){float r=length(U),n=fb(vec3(U*2.4,tm*.24)),gate=exp(-3.75*r*r)*(1.-smoothstep(.69,1.,r));float a=gate*strength*(.61+.39*n);gl_FragColor=vec4(.11,.062,.32,a);`+end+'}'});
  const wash=mesh(new T.PlaneGeometry(7.8,7.8),washMat,E);wash.position.copy(at(0,.014,-.14));wash.rotation.x=-pi/2;
  const handLamp=new T.PointLight(0x8e6cfa,0,3.4,2),drumLamp=new T.PointLight(0xa18bff,0,8.0,2);E.add(handLamp,drumLamp);
+ const cotU={k:Uu(0),t:Uu(0)},cot=luoi(E,new T.CylinderGeometry(1.5,.55,12,40,1,true),vl('float n=fb(vec3(vUv.x*6.,vUv.y*7.+t*9.,2.));o=vec4(vec3(.42,.27,1.)*(.5+n),k*pow(1.-F,4.)*(.05+.22*n*n)*smoothstep(1.,.55,vUv.y)*smoothstep(0.,.35,vUv.y));',cotU,{cong:true})),san5=quang(E,0x7a5cff,4.6);cot.position.copy(at(.1,6.1,-1));san5.position.copy(at(0,.03,-.8));
  let dim=0;const rec=[],b4=scene.onBeforeRender,a4=scene.onAfterRender;scene.onBeforeRender=function(...args){b4?.apply(this,args);rec.length=0;let env=scene.children.find(o=>o.userData?.key?.isDirectionalLight);if(dim>0&&env)for(const o of env.children)if(o.isDirectionalLight||o.isHemisphereLight){rec.push([o,o.intensity]);o.intensity*=1-dim;}};scene.onAfterRender=function(...args){for(const [o,v] of rec)o.intensity=v;rec.length=0;a4?.apply(this,args);};
  function ritualPose(t){const inhale=sm(0,.42,t),still=sm(.47,1.5,t),release=sm(4.8,5.87,t),open=pulse(1.27,2.75,4.82,5.75,t),breathe=.5+.5*Math.sin(t*2.6-.65),react=hitTimes.reduce((p,a)=>p+pulse(a,a+.038,a+.065,a+.20,t),0);
  caster.pose({y:-.035*inhale*(1-release),cui:.045*inhale+.04*breathe*(1-release),cuiDau:-.11*still+.05*breathe,van:.027*Math.sin(t*1.7)*still*(1-release),vaiP:[-.60-.12*inhale-.16*open+.16*release,.10+.34*open,.49*inhale*(1-.48*open)*(1-.50*release)],vaiT:[-.60-.12*inhale-.16*open+.16*release,.10+.34*open,-.49*inhale*(1-.48*open)*(1-.50*release)],khuyuP:.72+.48*inhale+.10*open-.40*release,khuyuT:.72+.48*inhale+.10*open-.40*release,duiP:-.16*inhale*(1-release),duiT:-.14*inhale*(1-release),goiP:.26*inhale*(1-release),goiT:.24*inhale*(1-release)});

@@ -146,9 +146,10 @@ export default [
   "loai": "Chiêu cuối Q",
   "giay": 6,
   "moTa": "Biển rút trước khi biển tới; trăng ở trong ngọn triều và còn lại trên mặt hồ.",
-  "tinhTrang": "dat",
+  "tinhTrang": "chua",
   "thuTu": 14,
   "cao": 4,
+  "ghiChu": "đang sửa, lòng sóng nhìn từ phía trước còn trơn",
   "anh": true
  },
  {

@@ -87,6 +87,19 @@ export function createEffect({THREE:T,scene,caster,enemies,seed,rng}){
  function mkGeo(p,uv,ix){let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();return g}
  const strokeFS=`uniform float tm,fade,opening,layer;varying vec2 UV;varying vec3 LP,NW;`+noise+eraseGL+`void main(){float keep=keepInk(UV,LP,fade,opening);if(keep<.04)discard;float n=fb(vec3(LP.x*19.,LP.y*11.,LP.z*16.)),g=noiseInk;
  vec3 i=mix(vec3(.012,.020,.021),vec3(.18,.22,.19),n*.81+layer*.02);float dry=smoothstep(.12,.34,n);gl_FragColor=vec4(i,keep*(.56+.37*n)*dry);`.replace('g=noiseInk','g=0.');
+ // Núi thuỷ mặc: ngọn đậm, chân tan vào sương; ba lần mực chồng nhau tạo bề dày, không phải khối đá.
+ const mucFS=`uniform float tm,fade,opening,layer,lop;varying vec2 UV;varying vec3 LP,NW;`+noise+`
+ float ngon(float x,float s){float h=0.;for(int i=0;i<5;i++){float f=float(i),c=-.82+.41*f+.16*sin(s*3.1+f*2.7),w=.17+.09*fract(sin(s*7.3+f*5.1)*43.7),a=(.42+.55*fract(sin(s*3.7+f*9.3)*17.3))*(1.-.45*c*c),d=(x-c)/w;d*=d<0.?1.18:.82;h=max(h,a*(exp(-1.5*pow(abs(d),1.45))+.16*exp(-pow((abs(d)-1.15)/.35,2.))));}
+  return h*.86+.10*(nn(vec3(x*7.,s,1.))-.4)*smoothstep(.1,.5,h)+.045*(nn(vec3(x*23.,s,4.))-.5);}
+ void main(){float x=UV.x*2.-1.,y=UV.y,s=layer*2.3+lop*1.7+1.;float n=fb(vec3(x*3.4,y*2.6-tm*.05,s)),m=fb(vec3(x*11.+n,y*7.,s+3.));float loang=.022*(n-.5)+fade*.30*(n-.35);
+  float h=ngon(x,s)*(.80+.13*lop)*smoothstep(1.,.72,abs(x))-loang,d=h-y;float trong=smoothstep(-.004-.05*fade,.012+.10*fade,d);if(trong<.01)discard;
+  float sau=d/max(h,.05);float dam=exp(-sau*3.1);
+  float suon=ngon(x+.05*sau+.02*m,s+.0)-ngon(x-.05,s);float nep=fb(vec3(x*17.+suon*9.+y*3.,y*2.2+x*2.,s*2.));float cau=smoothstep(.50,.66,nep)*smoothstep(.95,.15,sau);
+  float vien=smoothstep(.040,.004,d)*(.55+.45*smoothstep(.3,.6,m));float kho=smoothstep(.30,.55,fb(vec3(x*40.,y*9.,s)));
+  float muc=clamp(dam*(.42+.35*n)+.50*cau*(.35+.65*kho)*(1.-.4*sau)+.62*vien+.22*step(0.,suon)*dam,0.,1.);muc*=layer<.5?.55:layer<1.5?1.:.85;muc*=1.-.18*lop;
+  vec3 giay=mix(vec3(.80,.83,.79),vec3(.50,.58,.57),smoothstep(.1,.75,sau)),k=mix(giay,mix(vec3(.13,.19,.20),vec3(.012,.018,.020),muc),smoothstep(.04,.62,muc));
+  float sgn=smoothstep(.98,.42,sau+.35*(n-.5));float a=trong*mix(.13+.30*smoothstep(.30,.0,sau),.97,smoothstep(.05,.55,muc))*sgn;
+  float mo=smoothstep(fade*1.25-.10,fade*1.25+.12,.12+.75*n+.35*(1.-sau)*.6),ra=smoothstep(-.05,.10,opening*1.3-abs(x)*.8-.2*n);gl_FragColor=vec4(k,a*mo*ra*(layer<.5?.72:.93));`;
  for(let j=0;j<3;j++){const ridge=G(root,['Núi xa · mực nhạt','Núi giữa · sườn bút đậm','Núi gần · nét khoẻ'][j]);ridge.rotation.y=forwardYaw-P;
  const p=[],uv=[],ix=[],A=156,B=22;for(let a=0;a<=A;a++)for(let b=0;b<=B;b++){let x=-1+2*a/A,v=-1+2*b/B;p.push(...geop(j,x,v).toArray());uv.push(a/A,b/B);if(a<A&&b<B){let k=a*(B+1)+b;ix.push(k,k+1,k+B+1,k+1,k+B+2,k+B+1)}}
  const mat=sMat(j,landFS),m=M(ridge,mkGeo(p,uv,ix),mat,'Thân núi nổi cả hai sườn');m.renderOrder=j*2;
@@ -103,7 +116,10 @@ export function createEffect({THREE:T,scene,caster,enemies,seed,rng}){
  let uv0=[(xu+1)*.5,(dep+1)*.5],kink=p0.clone().add(V(-.045,H*.66,.014)),top=p0.clone().add(V(.047,H,0));twig(p0,kink,.018,.013,uv0);twig(kink,top,.013,.003,uv0);
  for(let n=0;n<3;n++){let r=H*(.49-.084*n),baseY=.42+.21*n,dir=(n+a)%2?1:-1,at=p0.clone().lerp(top,baseY),tip=at.clone().add(V(dir*r,.038,(n-1)*.035));twig(at,tip,.012,.006,uv0);
  const seg=9,b=sp.length/3;for(let k=0;k<seg;k++){let t=Q*k/seg,rx=r*(1.+.22*Math.sin(3.*t+n)),pt=tip.clone().add(V(rx*Math.cos(t),.019*Math.sin(t*3.2+a),rx*.62*Math.sin(t)));sp.push(...pt.toArray());sv.push(...uv0)}let peak=sp.length/3;sp.push(tip.x,tip.y+.037,r*.04+tip.z);sv.push(...uv0);for(let k=0;k<seg;k++)si.push(b+k,b+(k+1)%seg,peak)}}
- const im=sMat(j,strokeFS);const st=M(ridge,mkGeo(sp,sv,si),im,'Cán bút và nét tách ra');st.renderOrder=j*2+1;mountains.push({j,ridge,mat,im})}
+ const im=sMat(j,strokeFS);const st=M(ridge,mkGeo(sp,sv,si),im,'Cán bút và nét tách ra');st.renderOrder=j*2+1;st.visible=m.visible=false;
+ const NX=90,NY=26,rong=widths[j]*1.12,cao3=[4.3,5.2,2.9][j],g3=new T.PlaneGeometry(1,1,NX,NY),q3=g3.attributes.position;for(let i=0;i<q3.count;i++){const x=q3.getX(i)*2,y=q3.getY(i)+.5;q3.setXYZ(i,x*rong,y*cao3,[-1.1,0,1.15][j]-.75*x*x+.16*Math.sin(x*5.+j*2.)*(1-y))}g3.computeVertexNormals();
+ const lan=[0,.25,.5].map((d,l)=>{const u3={fade:mat.uniforms.fade,opening:mat.uniforms.opening,layer:{value:j},lop:{value:l}};const mm=shader(landV,mucFS,u3,{side:T.DoubleSide,transparent:true,depthWrite:false});const o=M(ridge,g3,mm,'Lớp mực loang');o.position.z=-d*1.1+.25;o.position.x=(l-1)*.22;o.renderOrder=j*6+2-l;return o});
+ mountains.push({j,ridge,mat,im})}
  // Low ink-wash cloud banks. Soft rolled bodies, open ends and calligraphic lines; no square sprites, no smoke balls.
  const clouds=[];const cv=`varying vec2 UV;varying vec3 LP,NW;void main(){UV=uv;LP=position;NW=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
  const cloudFS=`uniform float tm,fade,seedC;varying vec2 UV;varying vec3 LP,NW;`+noise+`void main(){
