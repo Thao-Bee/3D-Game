@@ -31,7 +31,10 @@ Lưỡi chém trúng địch trong 3,6 m ở giây 0,66. Rồng lao thẳng qua 
 v1 đủ lớp đúng nhịp. v2 rồng rực hơn, quầng đỏ, sét liền nét, sàn sáng. v3 mực rách, lõi hẹp, sọc thân rồng, rồng to dần khi lao. v4 rồng trong vòng quay ngang mặt người chơi, bỏ bóng sàn khi chơi. Bản đang dùng: sửa nhịp tan, tia, màu lúc rồng tan, quầng theo cỡ rồng khi chơi. 8 vòng sửa.
 So mọi khung (111 khung): giống .168, hình .657, màu .839, sáng .898, nét .557. Số `giống` thấp vì nền sàn khác vân, người khác dáng và hạt ngẫu nhiên.
 
+v6 (đang dùng, đợt 2, 6 vòng): rồng lõi cháy sáng viền cam đỏ, quầng đặt sau thân, đầu ngoảnh về máy (chỉ góc mẫu), mõm ngắn, hốc mắt sẫm, gai thưa và to; mảng lửa nhoè và tia hình thoi mềm ở giây 1,07 đến 1,2; mép nửa cầu mảnh; ô sàn bớt gắt; hình nhân gọn riêng cho góc mẫu; vết đất tàn nhanh hơn; khi chơi chỉ còn một ống cột lửa.
+So 111 khung: giống .201, hình .654, màu .827, sáng .831, nét .571. Giờ thêm mỗi khung ở góc chơi, 1280×720: 1,6 đến 5 ms, máy đang chạy việc khác nên số dao động.
+
 ## Còn khác mẫu
-1. 70,56–70,66: mẫu có làn khí bẻ cong ảnh và mảng cam nhoè; bản dựng không có lớp khúc xạ, tia mới phóng cứng hơn.
-2. Đầu rồng: mẫu ngoảnh về máy, hốc mắt sẫm, thân cháy trắng hơn; bản dựng nghiêng, mõm dài.
-3. Người mặc áo choàng đứng cao, mẫu là hình nhân khuỵu gối; chữ và ấn rồng trong trận chỉ giống kiểu, không đúng từng nét.
+1. Đầu rồng: mẫu là khối cháy trắng gần như không thấy miệng; bản dựng còn thấy hàm, răng, mặt hơi phẳng. Chân trước duỗi, mẫu co lại.
+2. Giây 1,0 đến 1,07: chưa có làn khí bẻ cong ảnh và mảnh lửa vụn bên trái; mảng nhoè gọn hơn mẫu.
+3. Vết đất từ giây 2,9: lõi liền và vàng hơn, mẫu đứt khúc, ngả hồng cam. Rìu lúc đứng yên khác dáng cầm của mẫu.

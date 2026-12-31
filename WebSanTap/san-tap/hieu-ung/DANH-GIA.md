@@ -18,3 +18,10 @@ Mốc đạt (người dùng chốt 2026-12-31): giống trên 90%. Các chỉ s
 | V10 | xong đợt 1 (v4), ước lượng bằng mắt đã trên 90% | nhỏ: vành và ba cánh mỏng hơn, mép có nan quạt tím; lúc bùng vành trắng rách lòng rỗng; địch sáng mép sắc khi trúng sét |
 
 Tệp chung nên làm: hình nhân gọn (không áo choàng) cho góc mẫu; màu nhuộm hình nhân đổi theo giây.
+
+## Sau đợt 2 (2027-01-01), ước lượng bằng mắt
+
+- Đã quanh hoặc trên 90%: V02 (v9), V03, V04 (v4), V05 (v14), V07 (v7), V08, V09, V10, V11 (v6).
+- Chưa tới 90%: V12 (v7, khoảng 80 đến 85: phễu tối và đỏ hơn mẫu, quầng cam yếu, sợi vàng lúc tan dày), V01 (đá vụn dạng hộp, vệt nhoè lúc bùng, mặt tan ngả hồng), V06 (cụm nổ đầu dính nhau, quầng đỏ yếu).
+- Cả 12 chạy trong trang thật ở 1280x720, Intel UHD: trung bình 53 đến 88 hình/giây, 0 lỗi shader, không khung đen.
+- V08 từng ra một ảnh chụp đen khi máy đang chạy nhiều việc, thử lại 8 lần không lặp lại, chưa rõ nguyên nhân.

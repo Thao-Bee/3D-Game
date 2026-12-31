@@ -44,9 +44,12 @@ Ném hạt đen, chạm giữa đám địch lúc 0,5 giây: choáng, hút vào 
 - v3 (đang dùng): vân nứt than dạng đường, vành đĩa liền nét, khói hồng đậm ở chân, đoạn tắt 5,5 đến 6,05, màu đỏ ngả thẫm.
 - Đo `deu` 208 khung: giống 0,177, hình 0,575, màu 0,703, sáng 0,722, nét 0,493.
 - Giờ mỗi khung 1280×720 trong Chrome ẩn: nền 15,2 ms, huyết địa 20,2 ms (thêm 5), khung đảo màu 24,2 ms (thêm 9, chỉ 0,06 giây).
+- v4 (đang dùng, đợt 2, 4 vòng): khói đỏ có sợi tím trắng, mảng cam, hai khối trắng hồng hai bên lúc mới bùng; sao gai 130 tia dài ngắn lệch; đĩa lần một nở tới 4,06 m, viền dày mỏng, cụm đất ở rìa sau, sợi khói tím; vành than mảnh, đỏ. Góc chơi: khói mờ dần khi gần ống kính, thấp đi khi nhìn từ phía đối diện, khoét lỗ quanh người chơi, còn hai lớp khói.
+- Đo `deu` 208 khung: giống 0,172, hình 0,586, màu 0,765, sáng 0,779, nét 0,513.
+- Giờ thêm mỗi khung ở góc chơi 1280×720: 3,4 đến 4,8 ms khi máy rảnh hơn; lúc máy bận đo tới 10 đến 18 ms, cần đo lại khi máy rảnh.
 
 ## Còn khác mẫu
-1. Khói đỏ: mẫu có mảng tím trắng lớn cạnh mảng cam rực, tương phản mạnh; bản dựng đều màu hơn, sợi toả hơn.
-2. Đĩa lần một: mẫu có tảng đất bị bốc lên ở rìa sau, khói tím như sợi ở lòng, viền dày mỏng rõ; bản dựng viền đều, tảng nhỏ.
-3. Khung đảo màu 2,12 đến 2,6: mép vùng trắng của mẫu xơ, có vạch sáng dài hơn; ở 2,72 đến 2,8 màn khói mẫu hẹp hơn.
-4. Hình nhân to và thô hơn người mẫu, không có viền tím; sét gãy góc hơn; hố đá tím sau lưng ở giây đầu chưa dựng.
+1. Khói đỏ: mẫu có khối trắng hồng lớn, mềm, tương phản mạnh, tối dần về hai bên; bản dựng còn nhiều sợi nhỏ và đều hơn.
+2. Đĩa lần một: lòng còn ngả nâu đỏ, mẫu tối và trong hơn; viền sau và tảng đất mẫu sáng, lớn hơn; khói hồng mẫu đậm ở chân.
+3. Khung đảo màu 2,12 đến 2,6 chưa sửa; đoạn tắt 5,5 đến 5,9 thiếu khói đỏ và mảng than cháy.
+4. Hình nhân thô hơn mẫu; sét gãy góc hơn.
