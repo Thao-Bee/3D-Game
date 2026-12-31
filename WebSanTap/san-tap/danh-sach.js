@@ -2,7 +2,7 @@
 export const BO = [
   { ma: 'mau12', ten: '12 video mẫu', ds: [
     { ma: 'V01-nui-lua-phun', ten: 'V01 Núi Lửa Phun', tep: './hieu-ung/V01-nui-lua-phun/chieu.js' },
-    { ma: 'V02-vong-lua-xoay', ten: 'V02 Vòng Lửa Xoáy', chua: 1, tep: './hieu-ung/V02-vong-lua-xoay/chieu.js' },
+    { ma: 'V02-vong-lua-xoay', ten: 'V02 Vòng Lửa Xoáy', tep: './hieu-ung/V02-vong-lua-xoay/chieu.js' },
     { ma: 'V03-bang-tinh-no', ten: 'V03 Băng Tinh Nổ', tep: './hieu-ung/V03-bang-tinh-no/chieu.js' },
     { ma: 'V04-ho-den-huyet-dia', ten: 'V04 Hố Đen Huyết Địa', tep: './hieu-ung/V04-ho-den-huyet-dia/chieu.js' },
     { ma: 'V05-riu-lua-xoay', ten: 'V05 Rìu Lửa Xoay', chua: 1, tep: './hieu-ung/V05-riu-lua-xoay/chieu.js' },

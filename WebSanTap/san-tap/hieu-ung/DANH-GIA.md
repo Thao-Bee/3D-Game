@@ -12,5 +12,6 @@ Mốc đạt (người dùng chốt 2026-12-31): giống trên 90%. Các chỉ s
 | V04 | xong đợt 1 (v3), rất gần mẫu, cần đợt 2 ngắn | 1. màn khói có mảng tím trắng và cam rực xen đỏ, sợi mềm hơn; 2. sao gai lúc nổ đầu bớt đều, đĩa lần một có tảng đất bốc ở rìa sau và khói tím bên trong; 3. vành than cuối mảnh và thưa hơn, đỏ hơn; 4. góc chơi nhìn từ phía đối diện khói che kín: khoét khi gần máy |
 | V07 | xong đợt 1 (v6), gần mẫu, cần đợt 2 ngắn | 1. vòng chém 0,4 giây đầu: hai lưỡi dày hai bên như mẫu; 2. giữa đoá: cánh lông đen nhiều tầng toả rộng, khung gãy đỏ thay vì vàng; 3. gai dày, thân đen đỏ đậm hơn, nhiều mảng dung nham nhỏ; 4. ba tia vàng nhạt thay vì trắng; 5. sàn góc mẫu bớt sọc |
 | V09 | xong đợt 1 (v9), rất gần mẫu | 1. nổ hồng đầu: nhiều lưỡi lửa nhỏ trắng loá trên nền hồng đỏ; 2. vòng hoa dày hơn, lòng hẹp hơn, thuỳ có cánh và đốm loá mảnh; 3. mây tím sẫm còn ánh sáng bên trong; 4. bản chơi: vòng hoa thấp và xa, cho to cao hơn |
+| V02 | xong đợt 1 (v8), rất gần mẫu | 1. lửa vụn quanh vành trông như cánh hoa mập: phải là lưỡi lửa nhọn, sợi mảnh, rìa hồng tím; 2. mâm bên trong đỏ đậm hơn, các vòng to nhỏ không đều, phần phải dày; 3. lửa lớn có vân sợi và chóp nhọn, không tròn |
 
 Tệp chung nên làm: hình nhân gọn (không áo choàng) cho góc mẫu; màu nhuộm hình nhân đổi theo giây.
